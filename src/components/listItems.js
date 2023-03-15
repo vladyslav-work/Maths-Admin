@@ -1,0 +1,102 @@
+import * as React from 'react';
+import ListItemButton from '@mui/material/ListItemButton';
+
+import ListItemIcon from '@mui/material/ListItemIcon';
+import ListItemText from '@mui/material/ListItemText';
+import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import { Link } from 'react-router-dom';
+import SchoolRoundedIcon from '@mui/icons-material/SchoolRounded';
+import SupervisorAccountRoundedIcon from '@mui/icons-material/SupervisorAccountRounded';
+import ChildCareRoundedIcon from '@mui/icons-material/ChildCareRounded';
+import ImportContactsRoundedIcon from '@mui/icons-material/ImportContactsRounded';
+import AlternateEmailRoundedIcon from '@mui/icons-material/AlternateEmailRounded';
+import HandshakeRoundedIcon from '@mui/icons-material/HandshakeRounded';
+import LocalLibraryRoundedIcon from '@mui/icons-material/LocalLibraryRounded';
+import Groups2RoundedIcon from '@mui/icons-material/Groups2Rounded';
+import MiscellaneousServicesIcon from '@mui/icons-material/MiscellaneousServices';
+
+export const mainListItems = (
+  <>
+    <Link to="/class">
+      <ListItemButton>
+        <ListItemIcon>
+  <ImportContactsRoundedIcon/>
+          </ListItemIcon>
+        <ListItemText primary="Classes" />
+      </ListItemButton>
+    </Link>
+    <Link to="/course">
+      <ListItemButton>
+        <ListItemIcon>
+          <SchoolRoundedIcon/>
+        </ListItemIcon>
+        <ListItemText primary="Courses" />
+      </ListItemButton>
+    </Link>
+    <Link to="/timetable">
+      <ListItemButton>
+        <ListItemIcon>
+          <AccessTimeIcon />
+        </ListItemIcon>
+        <ListItemText primary="Timetable" />
+      </ListItemButton>
+    </Link>
+    <Link to="/resource">
+      <ListItemButton>
+        <ListItemIcon>
+          <LocalLibraryRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="Resources" />
+      </ListItemButton>
+    </Link>
+    <Link to="/testimonial">
+      <ListItemButton>
+        <ListItemIcon>
+          <HandshakeRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="Testimonials" />
+      </ListItemButton>
+    </Link>
+    <Link to="/teacher">
+      <ListItemButton>
+        <ListItemIcon>
+          <Groups2RoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="Meet the Team" />
+      </ListItemButton>
+    </Link>
+    <Link to="/contact">
+      <ListItemButton>
+        <ListItemIcon>
+          <AlternateEmailRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="Contact Us" />
+      </ListItemButton>
+    </Link>
+    <Link to="/childprofile">
+      <ListItemButton>
+        <ListItemIcon>
+          {/* <ForumIcon /> */}
+          <ChildCareRoundedIcon/>
+        </ListItemIcon>
+        <ListItemText primary="Child Form" />
+      </ListItemButton>
+    </Link>
+    <Link to="/user">
+      <ListItemButton>
+        <ListItemIcon>
+          <SupervisorAccountRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="Users" />
+      </ListItemButton>
+    </Link>
+    <Link to="/settings">
+      <ListItemButton>
+        <ListItemIcon>
+          <MiscellaneousServicesIcon />
+        </ListItemIcon>
+        <ListItemText primary="Settings" />
+      </ListItemButton>
+    </Link>
+  </>
+);
