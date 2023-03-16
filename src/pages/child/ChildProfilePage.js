@@ -36,6 +36,7 @@ const TABLE_HEAD = [
   { id: 'childName', label: 'Child Name', alignRight: false },
   { id: 'currentSchool', label: 'Current School', alignRight: false },
   { id: 'yearGroup', label: 'Year Group', alignRight: false },
+  { id: 'reference', label: 'Reference', alignRight: false },
 
   { id: '', label:'Actions', alignRight: true },
 ];
@@ -199,7 +200,7 @@ export default function ChildProfilePage() {
                   </Box> : 
                 <TableBody>
                   {filteredChildProfiles?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row) => {
-                    const { _id, parentName, email, childName, school, group } = row;
+                    const { _id, parentName, email, childName, school, group, reference} = row;
                     const selectedChildProfile = selected?.indexOf(_id) !== -1;
 
                     return (
@@ -217,6 +218,7 @@ export default function ChildProfilePage() {
                         <TableCell align="left" sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{school}</TableCell>
 
                         <TableCell align="left" sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{group}</TableCell>
+                        <TableCell align="left" sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{reference}</TableCell>
 
                         <TableCell align="right">
                             <MenuItem onClick={() => deleteChild(_id)} sx={{ color: 'error.main' }}>
