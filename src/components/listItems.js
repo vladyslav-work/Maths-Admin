@@ -20,15 +20,15 @@ export const mainListItems = (
     <Link to="/class">
       <ListItemButton>
         <ListItemIcon>
-  <ImportContactsRoundedIcon/>
-          </ListItemIcon>
+          <ImportContactsRoundedIcon />
+        </ListItemIcon>
         <ListItemText primary="Classes" />
       </ListItemButton>
     </Link>
     <Link to="/course">
       <ListItemButton>
         <ListItemIcon>
-          <SchoolRoundedIcon/>
+          <SchoolRoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Courses" />
       </ListItemButton>
@@ -70,16 +70,16 @@ export const mainListItems = (
         <ListItemIcon>
           <AlternateEmailRoundedIcon />
         </ListItemIcon>
-        <ListItemText primary="Contact Us" />
+        <ListItemText primary="Contact Us OLD" />
       </ListItemButton>
     </Link>
     <Link to="/childprofile">
       <ListItemButton>
         <ListItemIcon>
           {/* <ForumIcon /> */}
-          <ChildCareRoundedIcon/>
+          <ChildCareRoundedIcon />
         </ListItemIcon>
-        <ListItemText primary="Child Form" />
+        <ListItemText primary="Contact Us NEW" />
       </ListItemButton>
     </Link>
     <Link to="/user">
