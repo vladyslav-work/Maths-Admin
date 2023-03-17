@@ -68,7 +68,7 @@ export const mainListItems = (
     <Link to="/contact">
       <ListItemButton>
         <ListItemIcon>
-          <AlternateEmailRoundedIcon />
+          < />
         </ListItemIcon>
         <ListItemText primary="Contact Us OLD" />
       </ListItemButton>
@@ -77,9 +77,9 @@ export const mainListItems = (
       <ListItemButton>
         <ListItemIcon>
           {/* <ForumIcon /> */}
-          <ChildCareRoundedIcon />
+          <AlternateEmailRoundedIcon />
         </ListItemIcon>
-        <ListItemText primary="Contact Us NEW" />
+        <ListItemText primary="Contact Us New" />
       </ListItemButton>
     </Link>
     <Link to="/user">
