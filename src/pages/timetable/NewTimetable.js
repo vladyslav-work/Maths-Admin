@@ -1,9 +1,9 @@
-import { toast } from "react-toastify"
-import { Box, Button, ButtonGroup, Container, Stack, TextField, Typography } from "@mui/material"
-import { createStyles, makeStyles } from "@mui/styles"
-import axios from "axios";
-import React, { useState } from "react"
-import { useNavigate } from "react-router-dom";
+import { toast } from 'react-toastify';
+import { Box, Button, ButtonGroup, Container, Stack, TextField, Typography } from '@mui/material';
+import { createStyles, makeStyles } from '@mui/styles';
+import axios from 'axios';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 
@@ -14,12 +14,13 @@ function NewTimetable() {
   const navigate = useNavigate();
 
   const createTimetable = (timetable) => {
-    axios.post(`${API_URL}/api/timetable`, timetable)
+    axios
+      .post(`${API_URL}/api/timetable`, timetable)
       .then((res) => {
-        navigate('/timetable')
+        navigate('/timetable');
       })
       .catch((err) => console.log(err));
-  }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -37,12 +38,12 @@ function NewTimetable() {
       return;
     }
     createTimetable(timetable);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
-    navigate('/timetable')
-  }
+    navigate('/timetable');
+  };
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
@@ -55,7 +56,7 @@ function NewTimetable() {
         onSubmit={handleSubmit}
         className={classes.form}
         sx={{
-          "& > :not(style)": { m: 1, width: "" },
+          '& > :not(style)': { m: 1, width: '' },
         }}
       >
         <TextField
@@ -83,8 +84,12 @@ function NewTimetable() {
           margin="normal"
         />
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type="submit" style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>
@@ -96,19 +101,19 @@ export default NewTimetable;
 const useStyles = makeStyles((theme) =>
   createStyles({
     form: {
-      display: "flex",
-      flexWrap: "wrap",
+      display: 'flex',
+      flexWrap: 'wrap',
     },
     formFields: {
-      flexBasis: "45%",
-      margin: "10px",
-      [theme.breakpoints.down("sm")]: {
-        flexBasis: "90%",
+      flexBasis: '45%',
+      margin: '10px',
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '90%',
       },
     },
     buttons: {
-      flexBasis: "91.5%",
-      justifyContent: 'flex-end'
+      flexBasis: '91.5%',
+      justifyContent: 'flex-end',
     },
   })
 );
