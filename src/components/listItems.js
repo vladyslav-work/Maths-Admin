@@ -77,7 +77,7 @@ export const mainListItems = (
       <ListItemButton>
         <ListItemIcon>
           {/* <ForumIcon /> */}
-          <AlternateEmailRoundedIcon />
+          <ChildCareRoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Contact Us NEW" />
       </ListItemButton>
