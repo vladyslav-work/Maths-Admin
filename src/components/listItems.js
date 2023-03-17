@@ -68,7 +68,7 @@ export const mainListItems = (
     <Link to="/contact">
       <ListItemButton>
         <ListItemIcon>
-          < />
+          <AlternateEmailRoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Contact Us OLD" />
       </ListItemButton>
