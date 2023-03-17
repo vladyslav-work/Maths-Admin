@@ -1,5 +1,15 @@
-import { toast } from "react-toastify"
-import { Box, Button, ButtonGroup, ClickAwayListener, Container, imageListClasses, Stack, TextField, Typography } from '@mui/material';
+import { toast } from 'react-toastify';
+import {
+  Box,
+  Button,
+  ButtonGroup,
+  ClickAwayListener,
+  Container,
+  imageListClasses,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import FileBase from 'react-file-base64';
 import 'quill/dist/quill.snow.css';
@@ -9,10 +19,9 @@ import { useNavigate } from 'react-router-dom';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
 import axios from 'axios';
-import { MdCloudUpload } from 'react-icons/md'
+import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
-
 
 function NewClasses() {
   const classes = useStyles();
@@ -24,6 +33,7 @@ function NewClasses() {
   const [description, setDescription] = useState('');
   const [details, setDetails] = useState('');
   const [background, setBackground] = useState('#FF5733');
+  const [background2, setBackground2] = useState('');
   const [img, setImg] = useState('');
   const navigate = useNavigate();
 
@@ -96,19 +106,18 @@ function NewClasses() {
       return;
     }
 
-
-    createClass({ title, classHours, pricing, description, details, background, img });
+    // createClass({ title, classHours, pricing, description, details, background, img });
   };
 
   const back = (e) => {
     e.preventDefault();
-    navigate('/class')
+    navigate('/class');
   };
 
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-        <Typography variant="h4" gutterBottom font sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
+        <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
           New Class
         </Typography>
       </Stack>
@@ -128,7 +137,7 @@ function NewClasses() {
             label="Title"
             type="text"
             margin="normal"
-            style={{ width: "82%" }}
+            style={{ width: '82%' }}
           />
         </>
         <br />
@@ -143,7 +152,7 @@ function NewClasses() {
                 label="Day"
                 type="text"
                 margin="normal"
-                style={{ width: "40%" }}
+                style={{ width: '40%' }}
               />
               <TextField
                 // className={classes.formFields}
@@ -153,7 +162,7 @@ function NewClasses() {
                 name="time"
                 type="text"
                 margin="normal"
-                style={{ width: "40%" }}
+                style={{ width: '40%' }}
               />
               {index ? (
                 <Button variant="outlined" color="error" onClick={() => removeclassHoursFields(index)}>
@@ -163,7 +172,9 @@ function NewClasses() {
             </>
           ))}
           <br />
-          <Button variant='contained' onClick={() => addclassHoursFields()}><AddRoundedIcon /></Button>
+          <Button variant="contained" onClick={() => addclassHoursFields()}>
+            <AddRoundedIcon />
+          </Button>
         </>
         <br />
         <>
@@ -177,7 +188,7 @@ function NewClasses() {
                 type="text"
                 name="classname"
                 margin="normal"
-                style={{ width: "40%" }}
+                style={{ width: '40%' }}
               />
               <TextField
                 // className={classes.formFields}
@@ -187,7 +198,7 @@ function NewClasses() {
                 name="price"
                 type="text"
                 margin="normal"
-                style={{ width: "40%" }}
+                style={{ width: '40%' }}
               />
               {index ? (
                 <Button variant="outlined" color="error" onClick={() => removePricingFields(index)}>
@@ -195,52 +206,99 @@ function NewClasses() {
                 </Button>
               ) : null}
             </>
-          ))}<br />
-          <Button variant='contained' onClick={() => addPricingFields()}><AddRoundedIcon /></Button>
-        </><br />
+          ))}
+          <br />
+          <Button variant="contained" onClick={() => addPricingFields()}>
+            <AddRoundedIcon />
+          </Button>
+        </>
+        <br />
 
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Front Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Front Description</p>
           <QuillEditor value={description} setDesc={setDescription} />
         </div>
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Description</p>
           <QuillEditor value={details} setDesc={setDetails} />
         </div>
-        <div className={classes.formFields}
-          style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', border: '2px dashed #1475cf', borderRadius: '10px', height: '260px', width: '380px' }}
+        <div
+          className={classes.formFields}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            border: '2px dashed #1475cf',
+            borderRadius: '10px',
+            height: '260px',
+            width: '380px',
+          }}
         >
-          {img ?
-            <img src={img} width='200px' height='200px' alt="preview" />
-            :
-            <MdCloudUpload color='#1475cf' size={60} />
-          }
+          {img ? (
+            <img src={img} width="200px" height="200px" alt="preview" />
+          ) : (
+            <MdCloudUpload color="#1475cf" size={60} />
+          )}
           <div>
-            <FileBase type="file" id="images" accept="image/*" required multiple={false} onDone={({ base64 }) => setImg(base64)} />
+            <FileBase
+              type="file"
+              id="images"
+              accept="image/*"
+              required
+              multiple={false}
+              onDone={({ base64 }) => setImg(base64)}
+            />
           </div>
         </div>
 
-
-        <div className={classes.formFields} style={{ fontFamily: 'Open Sans' }}>
-          Choose Color
-          {open ?
-            <ClickAwayListener onClickAway={() => setOpen(false)}>
+        <div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
+          Change Color
+          {open ? (
+            <div style={{ display: '-webkit-box' }}>
               <SketchPicker
-                color={background}
+                color={background2}
                 onChangeComplete={(color) => {
-                  setBackground(color.hex);
+                  setBackground2(color.hex);
                 }}
               />
-            </ClickAwayListener>
-            :
+              <ButtonGroup
+                className={classes.buttons}
+                aria-label="outlined primary button group"
+                style={{ marginLeft: '10px' }}
+              >
+                <Button
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground2(background);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground(background2);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Save
+                </Button>
+              </ButtonGroup>
+            </div>
+          ) : (
             <Button onClick={() => setOpen(true)}>
               <div style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: background }} />
             </Button>
-          }
+          )}
         </div>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type="submit" style={{ fontFamily: "Open Sans", minWidth: "90px" }}>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
             Publish
           </Button>
         </ButtonGroup>
@@ -256,7 +314,6 @@ const useStyles = makeStyles((theme) =>
     form: {
       display: 'flex',
       flexWrap: 'wrap',
-
     },
     formFields: {
       flexBasis: '45%',

@@ -2,13 +2,13 @@ import { toast } from 'react-toastify';
 import { Box, Button, ButtonGroup, ClickAwayListener, Container, Stack, TextField, Typography } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
-import { SketchPicker } from "react-color";
+import { SketchPicker } from 'react-color';
 import FileBase from 'react-file-base64';
 
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { MdCloudUpload } from 'react-icons/md'
+import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 
 function UpdateTestimonial() {
@@ -18,16 +18,18 @@ function UpdateTestimonial() {
 
   const [title, setTitle] = useState('');
   const [background, setBackground] = useState('');
+  const [background2, setBackground2] = useState('');
   const [img, setImg] = useState('');
   const [open, setOpen] = useState(false);
 
   const updateTesti = (title, background, img) => {
-    axios.patch(`${API_URL}/api/testimonial/${id}`, { title, background, img })
+    axios
+      .patch(`${API_URL}/api/testimonial/${id}`, { title, background, img })
       .then((res) => {
         navigate('/testimonial');
       })
       .catch((err) => console.log(err));
-  }
+  };
 
   const getBase64FromUrl = async (url) => {
     const data = await fetch(url);
@@ -39,23 +41,23 @@ function UpdateTestimonial() {
         const base64data = reader.result;
         resolve(base64data);
         setImg(base64data);
-      }
+      };
     });
-  }
+  };
 
   useEffect(() => {
     fetch(`${API_URL}/api/testimonial/${id}`, {
-      method: "GET",
+      method: 'GET',
     })
       .then((response) => response.json())
       .then((result) => {
         setTitle(result?.title);
         setBackground(result?.background);
         // setImg(result?.img);
-        getBase64FromUrl(result?.img?.url)
+        getBase64FromUrl(result?.img?.url);
       })
-      .catch((error) => console.log("error", error));
-  }, [id])
+      .catch((error) => console.log('error', error));
+  }, [id]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -68,7 +70,7 @@ function UpdateTestimonial() {
       return;
     }
     updateTesti(title, background, img);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -78,7 +80,7 @@ function UpdateTestimonial() {
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-        <Typography variant="h4" gutterBottom style={{ fontFamily: "Open Sans", fontWeight: '600' }}>
+        <Typography variant="h4" gutterBottom style={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
           New Testimonial
         </Typography>
       </Stack>
@@ -90,45 +92,99 @@ function UpdateTestimonial() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField className={classes.formFields} value={title} onChange={(e) => setTitle(e.target.value)} label="Title" type="text" margin="normal" />
-        <div className={classes.textEditor} style={{ fontFamily: "Open Sans" }}>
-          Change Color{' '}
-          {open ? <ClickAwayListener onClickAway={() => setOpen(false)}>
-            <SketchPicker
-              color={background}
-              onChangeComplete={color => {
-                setBackground(color.hex);
-              }}
-            />
-          </ClickAwayListener>
-            :
+        <TextField
+          className={classes.formFields}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          label="Title"
+          type="text"
+          margin="normal"
+        />
+        <div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
+          Change Color
+          {open ? (
+            <div style={{ display: '-webkit-box' }}>
+              <SketchPicker
+                color={background2}
+                onChangeComplete={(color) => {
+                  setBackground2(color.hex);
+                }}
+              />
+              <ButtonGroup
+                className={classes.buttons}
+                aria-label="outlined primary button group"
+                style={{ marginLeft: '10px' }}
+              >
+                <Button
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground2(background);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground(background2);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Save
+                </Button>
+              </ButtonGroup>
+            </div>
+          ) : (
             <Button onClick={() => setOpen(true)}>
               <div style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: background }} />
             </Button>
-          }
+          )}
         </div>
         {/* <div className={classes.formFields}>
         <img src={img} width='200px' height='200px' alt="preview" />
         <div>Choose Image<br/><FileBase type="file" multiple={false} value={img} onDone={({ base64 }) => setImg(base64)} /></div>
       </div> */}
 
-
-        <div className={classes.formFields}
-          style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', border: '2px dashed #1475cf', borderRadius: '10px', height: '260px', width: '380px' }}
+        <div
+          className={classes.formFields}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            border: '2px dashed #1475cf',
+            borderRadius: '10px',
+            height: '260px',
+            width: '380px',
+          }}
         >
-          {img ?
-            <img src={img} width='200px' height='200px' alt="preview" />
-            :
-            <MdCloudUpload color='#1475cf' size={60} />
-          }
+          {img ? (
+            <img src={img} width="200px" height="200px" alt="preview" />
+          ) : (
+            <MdCloudUpload color="#1475cf" size={60} />
+          )}
           <div>
-            <FileBase type="file" id="images" accept="image/*" required multiple={false} value={img} onDone={({ base64 }) => setImg(base64)} />
+            <FileBase
+              type="file"
+              id="images"
+              accept="image/*"
+              required
+              multiple={false}
+              value={img}
+              onDone={({ base64 }) => setImg(base64)}
+            />
           </div>
         </div>
 
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type='submit' style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>
