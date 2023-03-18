@@ -265,7 +265,7 @@ export default function ClassPage() {
           <DataGrid dataSource={clas} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
             <LoadPanel enabled={true} />
             <SearchPanel visible={true} highlightCaseSensitive={true} />
-            <Export enabled={true} allowExportSelectedData={true} />
+            <Export enabled={true} />
             <FilterRow visible={true} />
             <HeaderFilter visible={true} />
             <GroupPanel visible={true} />
