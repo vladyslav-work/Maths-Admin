@@ -17,7 +17,16 @@ export default function App() {
     <ThemeProvider>
       <ScrollToTop />
       <Router />
-      <ToastContainer />
+      <ToastContainer
+        position="top-right"
+        autoClose={1000}
+        newestOnTop
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+      />    
     </ThemeProvider>
   );
 }

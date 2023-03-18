@@ -106,6 +106,7 @@ export default function TimetablePage() {
 
   const [titleData, setTitleData] = useState([]);
   const [pageTitle, setPageTitle] = useState('');
+  const [pageSubTitle, setPageSubTitle] = useState('');
 
   const deletetimetable = (id) => {
     axios.delete(`${API_URL}/api/timetable/${id}`).then(
@@ -133,7 +134,10 @@ export default function TimetablePage() {
       .get(`${API_URL}/api/timetable/title`)
       .then((res) => {
         setTitleData(res.data);
-        if (res.data?.length > 0) setPageTitle(res.data[0]?.title);
+        if (res.data?.length > 0) {
+          setPageTitle(res.data[0]?.title);
+          setPageSubTitle(res.data[0]?.subTitle);
+        }
       })
       .catch((error) => console.log(error));
   }, []);
@@ -234,10 +238,14 @@ export default function TimetablePage() {
       toast.error('Title is required');
       return;
     }
-    if (titleData?.length > 0 && titleData[0]?._id) {
-      return updatePageTitle({ title: pageTitle, _id: titleData[0]?._id });
+    if (pageSubTitle === '') {
+      toast.error('Sub Title is required');
+      return;
     }
-    return createPageTitle({ title: pageTitle });
+    if (titleData?.length > 0 && titleData[0]?._id) {
+      return updatePageTitle({ title: pageTitle, subTitle: pageSubTitle, _id: titleData[0]?._id });
+    }
+    return createPageTitle({ title: pageTitle, subTitle: pageSubTitle });
   };
 
   const handleModal = () => {
@@ -308,6 +316,14 @@ export default function TimetablePage() {
               value={pageTitle}
               onChange={(e) => setPageTitle(e.target.value)}
               label="Page Title"
+              type="text"
+              margin="normal"
+            />
+             <TextField
+              fullWidth
+              value={pageSubTitle}
+              onChange={(e) => setPageSubTitle(e.target.value)}
+              label="Page Sub Title"
               type="text"
               margin="normal"
             />

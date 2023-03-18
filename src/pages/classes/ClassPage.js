@@ -32,7 +32,30 @@ import { ClassListHead, ClassListToolbar } from '../../sections/@dashboard/class
 
 // mock
 import { API_URL } from '../../api';
-
+import {
+  LoadPanel,
+  SearchPanel,
+  Paging,
+  Pager,
+  FilterPanel,
+  FilterBuilderPopup,
+  Column,
+  DataGrid,
+  FilterRow,
+  HeaderFilter,
+  GroupPanel,
+  Scrolling,
+  Editing,
+  Summary,
+  GroupItem,
+  TotalItem,
+  ValueFormat,
+  Export,
+  Button as DevBtn,
+  Lookup,
+  RowDragging,
+} from 'devextreme-react/data-grid';
+import { toast } from 'react-toastify';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -95,14 +118,14 @@ export default function ClassPage() {
 
   const [loading, setLoading] = useState(true);
 
-  const [currentId , setCurrentId] = useState(null);
+  const [currentId, setCurrentId] = useState(null);
 
   const [plus, setPlus] = useState(0);
 
   const deleteClass = (id) => {
-    axios.delete(`${API_URL}/api/classes/${id}`).then(() =>
-    setPlus(plus + 1),
-    setOpen(false),
+    axios.delete(`${API_URL}/api/classes/${id}`).then(
+      () => setPlus(plus + 1),
+      setOpen(false),
       axios
         .get(`${API_URL}/api/classes/`)
         .then((res) => setClas(res.data))
@@ -122,7 +145,7 @@ export default function ClassPage() {
 
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
-    setCurrentId(rowId)
+    setCurrentId(rowId);
   };
 
   const handleCloseMenu = () => {
@@ -184,6 +207,39 @@ export default function ClassPage() {
     navigate('/class/newClass');
   };
 
+  const onReorder = async (e) => {
+    const visibleRows = e.component.getVisibleRows();
+    const newData = [...clas];
+
+    const toIndex = newData.findIndex((item) => item._id === visibleRows[e.toIndex].data._id);
+    const fromIndex = newData.findIndex((item) => item._id === e.itemData._id);
+
+    newData.splice(fromIndex, 1);
+    newData.splice(toIndex, 0, e.itemData);
+
+    await changePriority(newData.map((i) => i._id));
+    setClas(newData);
+  };
+
+  const changePriority = async (data) => {
+    return axios
+      .post(
+        `${API_URL}/api/classes/priority`,
+        { data: data },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
+      .then((res) => {
+        // getAllCourseCategoryData();
+      })
+      .catch((err) => {
+        console.log('err', err);
+        toast.error('Something went wrong. Please try again later!');
+      });
+  };
   return (
     <>
       <Helmet>
@@ -191,25 +247,78 @@ export default function ClassPage() {
       </Helmet>
 
       <Container>
-        <Stack className='stacky' >
-          <Typography variant="h4" gutterBottom sx={{ fontFamily:'Open Sans', fontWeight:'600'}}>
+        <Stack className="stacky">
+          <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Classes
           </Typography>
           <Button
             onClick={(e) => createNew(e)}
             variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily:'Open Sans', fontWeight:'500'}}
+            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
             startIcon={<Iconify icon="eva:plus-fill" />}
           >
             Add a New Class
           </Button>
         </Stack>
 
-        <Card sx={{borderRadius: '12px'}}>
-          <ClassListToolbar selected={selected} setClas={setClas} numSelected={selected.length} filterName={filterName} onFilterName={handleFilterByName} />
+        <Card sx={{ borderRadius: '12px' }}>
+          <DataGrid dataSource={clas} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
+            <LoadPanel enabled={true} />
+            <SearchPanel visible={true} highlightCaseSensitive={true} />
+            <Export enabled={true} allowExportSelectedData={true} />
+            <FilterRow visible={true} />
+            <HeaderFilter visible={true} />
+            <GroupPanel visible={true} />
+            <FilterPanel visible={true} />
+            <FilterBuilderPopup position={{ of: window, at: 'top', my: 'top', offset: { y: 10 } }} />
+            <Scrolling mode="standard" />
+            <Editing mode="row" allowDeleting={true} allowUpdating={true} />
+            <Paging defaultPageSize={10} />
+            <Pager
+              visible={true}
+              allowedPageSizes={[10, 25, 50, 100]}
+              showPageSizeSelector={true}
+              displayMode="full"
+              showInfo={true}
+              showNavigationButtons={true}
+            />
+            <RowDragging allowReordering={true} onReorder={onReorder} showDragIcons={true} />
+            <Column type="buttons" caption="Action" width={200}>
+              <DevBtn onClick={(e) => navigate(`/class/updateClass/${e.row?.data?._id}`)} icon="trash">
+                <Button className="btn">
+                  <Iconify icon="mdi:pencil" />
+                </Button>
+              </DevBtn>
+              <DevBtn onClick={(e) => deleteClass(e.row?.data?._id)} icon="info">
+                <Button className="btn">
+                  <Iconify icon="mdi:trash-outline" />
+                </Button>
+              </DevBtn>
+            </Column>
 
-          <Scrollbar>
-            <TableContainer sx={{ minWidth: 800 }}>
+            <Column dataField="title" caption="Title" />
+            <Column dataField="classHours" caption="Class Hours" calculateCellValue={(e) => e?.classHours[0]?.days} />
+            <Column dataField="pricing" caption="Pricing" calculateCellValue={(e) => e?.pricing[0].price} />
+            <Column
+              dataField="background"
+              caption="Background"
+              cellRender={(e) => {
+                return (
+                  <div
+                    style={{
+                      width: '30px',
+                      height: '30px',
+                      borderRadius: '50%',
+                      border: '1px solid',
+                      backgroundColor: e?.row?.data?.background,
+                    }}
+                  />
+                );
+              }}
+            />
+          </DataGrid>
+          {/* <Scrollbar> */}
+          {/* <TableContainer sx={{ minWidth: 800 }}>
               <Table>
                 <ClassListHead
                   order={order}
@@ -227,7 +336,6 @@ export default function ClassPage() {
                 :
                 <TableBody>
                   {filteredClasss.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => {
-                    const { _id, title, classHours, pricing, background } = row;
                     const selectedClass = selected.indexOf(_id) !== -1;
 
                     return (
@@ -254,10 +362,6 @@ export default function ClassPage() {
                         <TableCell align="left" sx={{ fontFamily:'Open Sans', fontWeight:'400'}}>
                       {pricing[0].price} 
                           </TableCell>
-
-                        <TableCell align="left" >
-                          <div style={{width: '30px', height: '30px', borderRadius: '50%', border: '1px solid', backgroundColor: background }}/>
-                        </TableCell>
 
                         <TableCell align="right">
                           <IconButton size="large" color="inherit" onClick={(e)=>handleOpenMenu(e, _id)}>
@@ -329,10 +433,10 @@ export default function ClassPage() {
                   </TableBody>
                 )}
               </Table>
-            </TableContainer>
-          </Scrollbar>
+            </TableContainer> */}
+          {/* </Scrollbar> */}
 
-          <TablePagination
+          {/* <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
             count={clas?.length}
@@ -340,7 +444,7 @@ export default function ClassPage() {
             page={page}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
-          />
+          /> */}
         </Card>
       </Container>
     </>
