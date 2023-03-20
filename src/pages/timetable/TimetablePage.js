@@ -37,6 +37,22 @@ import { TimetableListHead, TimetableListToolbar } from '../../sections/@dashboa
 // mock
 import { API_URL } from '../../api';
 import { toast } from 'react-toastify';
+import { DataGrid, LoadPanel } from 'devextreme-react';
+import {
+  Column,
+  Editing,
+  FilterBuilderPopup,
+  FilterPanel,
+  FilterRow,
+  GroupPanel,
+  HeaderFilter,
+  Pager,
+  Paging,
+  RowDragging,
+  Scrolling,
+  SearchPanel,
+  Button as DevBtn,
+} from 'devextreme-react/data-grid';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -123,6 +139,7 @@ export default function TimetablePage() {
     axios
       .get(`${API_URL}/api/timetable/`)
       .then((res) => {
+        console.log('ressss', res.data);
         setTimetable(res.data);
         setLoading(false);
       })
@@ -204,6 +221,40 @@ export default function TimetablePage() {
   const createNew = (e) => {
     e.preventDefault();
     navigate('/timetable/NewTimetable');
+  };
+
+  const onReorder = async (e) => {
+    const visibleRows = e.component.getVisibleRows();
+    const newData = [...timetable];
+
+    const toIndex = newData.findIndex((item) => item._id === visibleRows[e.toIndex].data._id);
+    const fromIndex = newData.findIndex((item) => item._id === e.itemData._id);
+
+    newData.splice(fromIndex, 1);
+    newData.splice(toIndex, 0, e.itemData);
+
+    await changePriority(newData.map((i) => i._id));
+    setTimetable(newData);
+  };
+
+  const changePriority = async (data) => {
+    return axios
+      .post(
+        `${API_URL}/api/timetable/priority`,
+        { data: data },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
+      .then((res) => {
+        // getAllCourseCategoryData();
+      })
+      .catch((err) => {
+        console.log('err', err);
+        toast.error('Something went wrong. Please try again later!');
+      });
   };
 
   const createPageTitle = (data) => {
@@ -319,7 +370,7 @@ export default function TimetablePage() {
               type="text"
               margin="normal"
             />
-             <TextField
+            <TextField
               fullWidth
               value={pageSubTitle}
               onChange={(e) => setPageSubTitle(e.target.value)}
@@ -338,15 +389,15 @@ export default function TimetablePage() {
           </Box>
         </Modal>
         <Card sx={{ borderRadius: '12px' }}>
-          <TimetableListToolbar
+          {/* <TimetableListToolbar
             selected={selected}
             setTimetable={setTimetable}
             numSelected={selected.length}
             filterName={filterName}
             onFilterName={handleFilterByName}
-          />
+          /> */}
 
-          <Scrollbar>
+          {/* <Scrollbar>
             <TableContainer sx={{ minWidth: 800 }}>
               <Table>
                 <TimetableListHead
@@ -462,9 +513,47 @@ export default function TimetablePage() {
                 )}
               </Table>
             </TableContainer>
-          </Scrollbar>
+          </Scrollbar> */}
 
-          <TablePagination
+          <DataGrid dataSource={timetable} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
+            <LoadPanel enabled={true} />
+            <SearchPanel visible={true} highlightCaseSensitive={true} />
+            <FilterRow visible={true} />
+            <HeaderFilter visible={true} />
+            <GroupPanel visible={true} />
+            <FilterPanel visible={true} />
+            <FilterBuilderPopup position={{ of: window, at: 'top', my: 'top', offset: { y: 10 } }} />
+            <Scrolling mode="standard" />
+            <Editing mode="row" allowDeleting={true} allowUpdating={true} />
+            <Paging defaultPageSize={10} />
+            <Pager
+              visible={true}
+              allowedPageSizes={[10, 25, 50, 100]}
+              showPageSizeSelector={true}
+              displayMode="full"
+              showInfo={true}
+              showNavigationButtons={true}
+            />
+            <RowDragging allowReordering={true} onReorder={onReorder} showDragIcons={true} />
+            <Column type="buttons" caption="Action" width={200}>
+              <DevBtn onClick={(e) => navigate(`/timetable/updateTimetable/${e.row?.data?._id}`)} icon="trash">
+                <Button className="btn">
+                  <Iconify icon="mdi:pencil" />
+                </Button>
+              </DevBtn>
+              <DevBtn onClick={(e) => deletetimetable(e.row?.data?._id)} icon="info">
+                <Button className="btn">
+                  <Iconify icon="mdi:trash-outline" />
+                </Button>
+              </DevBtn>
+            </Column>
+
+            <Column dataField="tutoringClass" caption="Tutoring Class" />
+            <Column dataField="day" caption="Day" />
+            <Column dataField="time" caption="Time" />
+          </DataGrid>
+
+          {/* <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
             count={timetable?.length}
@@ -472,7 +561,7 @@ export default function TimetablePage() {
             page={page}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
-          />
+          /> */}
         </Card>
       </Container>
     </>

@@ -31,6 +31,23 @@ import Scrollbar from '../../components/scrollbar';
 import { TestimonialListHead, TestimonialListToolbar } from '../../sections/@dashboard/testimonial';
 // mock
 import { API_URL } from '../../api';
+
+import { DataGrid, LoadPanel } from 'devextreme-react';
+import {
+  Column,
+  Editing,
+  FilterBuilderPopup,
+  FilterPanel,
+  FilterRow,
+  GroupPanel,
+  HeaderFilter,
+  Pager,
+  Paging,
+  RowDragging,
+  Scrolling,
+  SearchPanel,
+  Button as DevBtn,
+} from 'devextreme-react/data-grid';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -96,9 +113,9 @@ export default function TestimonialPage() {
   const [plus, setPlus] = useState(0);
 
   const deleteTesti = (id) => {
-    axios.delete(`${API_URL}/api/testimonial/${id}`).then(() =>
-    setPlus(plus + 1),
-    setOpen(false),
+    axios.delete(`${API_URL}/api/testimonial/${id}`).then(
+      () => setPlus(plus + 1),
+      setOpen(false),
       axios
         .get(`${API_URL}/api/testimonial/`)
         .then((res) => setTesti(res.data))
@@ -110,7 +127,7 @@ export default function TestimonialPage() {
     axios
       .get(`${API_URL}/api/testimonial/`)
       .then((res) => {
-        setTesti(res.data)
+        setTesti(res.data);
         setLoading(false);
       })
       .catch((error) => console.log(error));
@@ -118,7 +135,7 @@ export default function TestimonialPage() {
 
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
-    setCurrentId(rowId)
+    setCurrentId(rowId);
   };
 
   const handleCloseMenu = () => {
@@ -180,34 +197,104 @@ export default function TestimonialPage() {
     navigate('/testimonial/newTestimonial');
   };
 
+  const onReorder = async (e) => {
+    const visibleRows = e.component.getVisibleRows();
+    const newData = [...testi];
+
+    const toIndex = newData.findIndex((item) => item._id === visibleRows[e.toIndex].data._id);
+    const fromIndex = newData.findIndex((item) => item._id === e.itemData._id);
+
+    newData.splice(fromIndex, 1);
+    newData.splice(toIndex, 0, e.itemData);
+
+    await changePriority(newData.map((i) => i._id));
+    setTesti(newData);
+  };
+
+  const changePriority = async (data) => {
+    return axios
+      .post(
+        `${API_URL}/api/testimonial/priority`,
+        { data: data },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
+      .then((res) => {
+        // getAllCourseCategoryData();
+      })
+      .catch((err) => {
+        console.log('err', err);
+        toast.error('Something went wrong. Please try again later!');
+      });
+  };
+
   return (
     <>
       <Helmet>
         <title> Testimonials | English Teacher </title>
       </Helmet>
       <Container>
-        <Stack className='stacky' >
-          <Typography variant="h4" gutterBottom sx={{ fontFamily:'Open Sans', fontWeight:'600'}}>
+        <Stack className="stacky">
+          <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Testimonials
           </Typography>
           <Button
             onClick={(e) => createNew(e)}
             variant="contained"
-            style={{ padding: '8px px', borderRadius: '35px', fontFamily:'Open Sans', fontWeight:'500' }}
+            style={{ padding: '8px px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
             startIcon={<Iconify icon="eva:plus-fill" />}
           >
             Add a New Testimonial
           </Button>
         </Stack>
-        <Card sx={{borderRadius: '12px'}}>
-          <TestimonialListToolbar
+        <Card sx={{ borderRadius: '12px' }}>
+          {/* <TestimonialListToolbar
             selected={selected}
             setTesti={setTesti}
             numSelected={selected.length}
             filterName={filterName}
             onFilterName={handleFilterByName}
-          />
-          <Scrollbar>
+          /> */}
+
+          <DataGrid dataSource={testi} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
+            <LoadPanel enabled={true} />
+            <SearchPanel visible={true} highlightCaseSensitive={true} />
+            <FilterRow visible={true} />
+            <HeaderFilter visible={true} />
+            <GroupPanel visible={true} />
+            <FilterPanel visible={true} />
+            <FilterBuilderPopup position={{ of: window, at: 'top', my: 'top', offset: { y: 10 } }} />
+            <Scrolling mode="standard" />
+            <Editing mode="row" allowDeleting={true} allowUpdating={true} />
+            <Paging defaultPageSize={10} />
+            <Pager
+              visible={true}
+              allowedPageSizes={[10, 25, 50, 100]}
+              showPageSizeSelector={true}
+              displayMode="full"
+              showInfo={true}
+              showNavigationButtons={true}
+            />
+            <RowDragging allowReordering={true} onReorder={onReorder} showDragIcons={true} />
+            <Column type="buttons" caption="Action" width={200}>
+              <DevBtn onClick={(e) => navigate(`/testimonial/updateTestimonial/${e.row?.data?._id}`)} icon="trash">
+                <Button className="btn">
+                  <Iconify icon="mdi:pencil" />
+                </Button>
+              </DevBtn>
+              <DevBtn onClick={(e) => deleteTesti(e.row?.data?._id)} icon="info">
+                <Button className="btn">
+                  <Iconify icon="mdi:trash-outline" />
+                </Button>
+              </DevBtn>
+            </Column>
+
+            <Column dataField="title" caption="Title" />
+          </DataGrid>
+          {/* <Scrollbar>
             <TableContainer sx={{ minWidth: 800 }}>
               <Table>
                 <TestimonialListHead
@@ -219,76 +306,92 @@ export default function TestimonialPage() {
                   onRequestSort={handleRequestSort}
                   onSelectAllClick={handleSelectAllClick}
                 />
-                {loading ?
-                <Box sx={{display: 'flex', justifyContent: 'center'}}>
-                  <CircularProgress/>
-                </Box> :
-                <TableBody>
-                  {filteredTestimonials.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => {
-                    const { _id, title, background } = row;
-                    const selectedTestimonial = selected.indexOf(_id) !== -1;
+                {loading ? (
+                  <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                    <CircularProgress />
+                  </Box>
+                ) : (
+                  <TableBody>
+                    {filteredTestimonials.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => {
+                      const { _id, title, background } = row;
+                      const selectedTestimonial = selected.indexOf(_id) !== -1;
 
-                    return (
-                      <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedTestimonial}>
-                        <TableCell padding="checkbox">
-                          <Checkbox
-                            size="medium"
-                            checked={selectedTestimonial}
-                            onChange={(event) => handleClick(event, _id)}
-                            sx={{ mr: 4 }}
-                          />
-                        </TableCell>
+                      return (
+                        <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedTestimonial}>
+                          <TableCell padding="checkbox">
+                            <Checkbox
+                              size="medium"
+                              checked={selectedTestimonial}
+                              onChange={(event) => handleClick(event, _id)}
+                              sx={{ mr: 4 }}
+                            />
+                          </TableCell>
 
-                        <TableCell align="left" sx={{ fontFamily:'Open Sans', fontWeight:'600'}}>{title}</TableCell>
+                          <TableCell align="left" sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
+                            {title}
+                          </TableCell>
 
-                        <TableCell align="left">
-                          <div style={{width: '30px', height: '30px', borderRadius: '50%', border: '1px solid', backgroundColor: background, fontFamily:'Open Sans', fontWeight:'400'}}/>
-                        </TableCell>
+                          <TableCell align="left">
+                            <div
+                              style={{
+                                width: '30px',
+                                height: '30px',
+                                borderRadius: '50%',
+                                border: '1px solid',
+                                backgroundColor: background,
+                                fontFamily: 'Open Sans',
+                                fontWeight: '400',
+                              }}
+                            />
+                          </TableCell>
 
-                        <TableCell align="right">
-                          <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id)}>
-                            <Iconify icon={'eva:more-vertical-fill'} />
-                          </IconButton>
-                        </TableCell>
-                        <Popover
-                          open={Boolean(open)}
-                          anchorEl={open}
-                          onClose={handleCloseMenu}
-                          anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
-                          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-                          PaperProps={{
-                            sx: {
-                              p: 1,
-                              width: 140,
-                              '& .MuiMenuItem-root': {
-                                px: 1,
-                                typography: 'body2',
-                                borderRadius: 0.75,
+                          <TableCell align="right">
+                            <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id)}>
+                              <Iconify icon={'eva:more-vertical-fill'} />
+                            </IconButton>
+                          </TableCell>
+                          <Popover
+                            open={Boolean(open)}
+                            anchorEl={open}
+                            onClose={handleCloseMenu}
+                            anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+                            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                            PaperProps={{
+                              sx: {
+                                p: 1,
+                                width: 140,
+                                '& .MuiMenuItem-root': {
+                                  px: 1,
+                                  typography: 'body2',
+                                  borderRadius: 0.75,
+                                },
                               },
-                            },
-                          }}
-                        >
-                          <Link to={`/testimonial/updateTestimonial/${currentId}`}>
-                          <MenuItem style={{fontFamily:'Open Sans'}}>
-                            <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
-                            Edit
-                          </MenuItem>
-                          </Link>
-                          <MenuItem onClick={() => deleteTesti(currentId)} sx={{ color: 'error.main' , fontFamily:'Open Sans'}}>
-                            <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
-                            Delete
-                          </MenuItem>
-                        </Popover>
+                            }}
+                          >
+                            <Link to={`/testimonial/updateTestimonial/${currentId}`}>
+                              <MenuItem style={{ fontFamily: 'Open Sans' }}>
+                                <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
+                                Edit
+                              </MenuItem>
+                            </Link>
+                            <MenuItem
+                              onClick={() => deleteTesti(currentId)}
+                              sx={{ color: 'error.main', fontFamily: 'Open Sans' }}
+                            >
+                              <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
+                              Delete
+                            </MenuItem>
+                          </Popover>
+                        </TableRow>
+                      );
+                    })}
+                    {emptyRows > 0 && (
+                      <TableRow style={{ height: 53 * emptyRows }}>
+                        <TableCell colSpan={6} />
                       </TableRow>
-                    );
-                  })}
-                  {emptyRows > 0 && (
-                    <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} />
-                    </TableRow>
-                  )}
-                </TableBody>
-                }
+                    )}
+                  </TableBody>
+                )}
                 {isNotFound && (
                   <TableBody>
                     <TableRow>
@@ -298,11 +401,11 @@ export default function TestimonialPage() {
                             textAlign: 'center',
                           }}
                         >
-                          <Typography variant="h6" paragraph sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="h6" paragraph sx={{ fontFamily: 'Open Sans' }}>
                             Not found
                           </Typography>
 
-                          <Typography variant="body2" sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="body2" sx={{ fontFamily: 'Open Sans' }}>
                             No results found for &nbsp;
                             <strong>&quot;{filterName}&quot;</strong>.
                             <br /> Try checking for typos or using complete words.
@@ -314,9 +417,9 @@ export default function TestimonialPage() {
                 )}
               </Table>
             </TableContainer>
-          </Scrollbar>
+          </Scrollbar> */}
 
-          <TablePagination
+          {/* <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
             count={testi?.length}
@@ -324,7 +427,7 @@ export default function TestimonialPage() {
             page={page}
             onPageChange={handleChangePage}
             onRowsPerPageChange={handleChangeRowsPerPage}
-          />
+          /> */}
         </Card>
       </Container>
     </>
