@@ -17,15 +17,16 @@ function NewResource() {
   const [description, setDescription] = useState('')
   const [longDescription, setLongDescription] = useState('')
   const [background, setBackground] = useState('#FF5733')
-
+  const [background2, setBackground2] = useState('#FF5733')
   const [open, setOpen] = useState(false);
 
   const createResource = (title, description, longDescription, background) => {
-    axios.post(`${API_URL}/api/resources`, { title, description, longDescription, background })
-      .then((res) => {
-        navigate('/resource');
-      })
-      .catch((err) => console.log(err));
+
+    // axios.post(`${API_URL}/api/resources`, { title, description, longDescription, background })
+    //   .then((res) => {
+    //     navigate('/resource');
+    //   })
+    //   .catch((err) => console.log(err));
   }
 
   const handleSubmit = (e) => {
@@ -75,8 +76,8 @@ function NewResource() {
           <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Description</p>
           <QuillEditor value={longDescription} setDesc={setLongDescription} />
         </div>
-        <div className={classes.formFields} style={{ fontFamily: 'Open Sans' }}>
-          Choose Color{' '}
+        {/* <div className={classes.formFields} style={{ fontFamily: 'Open Sans' }}>
+          Choose Color
           {open ?
             <ClickAwayListener onClickAway={() => setOpen(false)}>
               <SketchPicker
@@ -91,6 +92,49 @@ function NewResource() {
               <div style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: background }} />
             </Button>
           }
+        </div> */}
+
+<div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
+          Change Color
+          {open ? (
+            <div style={{ display: '-webkit-box' }}>
+              <SketchPicker
+                color={background2}
+                onChangeComplete={(color) => {
+                  setBackground2(color.hex);
+                }}
+              />
+              <ButtonGroup
+                className={classes.buttons}
+                aria-label="outlined primary button group"
+                style={{ marginLeft: '10px' }}
+              >
+                <Button
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground2(background);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground(background2);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Save
+                </Button>
+              </ButtonGroup>
+            </div>
+          ) : (
+            <Button onClick={() => setOpen(true)}>
+              <div style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: background }} />
+            </Button>
+          )}
         </div>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>

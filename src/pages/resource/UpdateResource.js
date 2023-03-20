@@ -18,6 +18,8 @@ function UpdateResource() {
   const [description, setDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
   const [background, setBackground] = useState('')
+  const [background2, setBackground2] = useState('');
+
 
   const [open, setOpen] = useState(false);
 
@@ -39,6 +41,7 @@ function UpdateResource() {
         setDescription(result?.description);
         setLongDescription(result?.longDescription);
         setBackground(result?.background);
+        setBackground2(result?.background);
       })
       .catch((error) => console.log("error", error));
   }, [id])
@@ -91,13 +94,13 @@ function UpdateResource() {
           {longDescription !== '' ? <QuillEditor value={longDescription} setDesc={setLongDescription} /> : ''}
         </div>
         <div className={classes.formFields} style={{ fontFamily: 'Open Sans' }}>
-          Change Color{' '}
-          {open ?
+          Change Color
+          {/* {open ?
             <ClickAwayListener onClickAway={() => setOpen(false)}>
               <SketchPicker
                 color={background}
                 onChangeComplete={color => {
-                  setBackground(color.hex);
+                  setBackground2(color.hex);
                 }}
               />
             </ClickAwayListener>
@@ -105,7 +108,47 @@ function UpdateResource() {
             <Button onClick={() => setOpen(true)}>
               <div style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: background }} />
             </Button>
-          }
+          } */}
+            {open ? (
+            <div style={{ display: '-webkit-box' }}>
+              <SketchPicker
+                color={background2}
+                onChangeComplete={(color) => {
+                  setBackground2(color.hex);
+                }}
+              />
+              <ButtonGroup
+                className={classes.buttons}
+                aria-label="outlined primary button group"
+                style={{ marginLeft: '10px' }}
+              >
+                <Button
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground2(background);
+
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground(background2);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Save
+                </Button>
+              </ButtonGroup>
+            </div>
+          ) : (
+            <Button onClick={() => setOpen(true)}>
+              <div style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: background2 }} />
+            </Button>
+          )}
         </div>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
