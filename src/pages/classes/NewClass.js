@@ -22,6 +22,7 @@ import axios from 'axios';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
+import { Fragment } from 'react';
 
 function NewClasses() {
   const classes = useStyles();
@@ -106,7 +107,7 @@ function NewClasses() {
       return;
     }
 
-    // createClass({ title, classHours, pricing, description, details, background, img });
+    createClass({ title, classHours, pricing, description, details, background, img });
   };
 
   const back = (e) => {
@@ -143,7 +144,7 @@ function NewClasses() {
         <br />
         <>
           {classHours?.map((element, index) => (
-            <>
+            <Fragment key={index}>
               <TextField
                 // className={classes.formFields}
                 onChange={(e) => handleclassHoursChange(index, e)}
@@ -169,7 +170,7 @@ function NewClasses() {
                   <RemoveRoundedIcon />
                 </Button>
               ) : null}
-            </>
+            </Fragment>
           ))}
           <br />
           <Button variant="contained" onClick={() => addclassHoursFields()}>
@@ -179,7 +180,7 @@ function NewClasses() {
         <br />
         <>
           {pricing?.map((element, index) => (
-            <>
+            <Fragment key={index}>
               <TextField
                 // className={classes.formFields}
                 onChange={(e) => handlePriceChange(index, e)}
@@ -205,7 +206,7 @@ function NewClasses() {
                   <RemoveRoundedIcon />
                 </Button>
               ) : null}
-            </>
+            </Fragment>
           ))}
           <br />
           <Button variant="contained" onClick={() => addPricingFields()}>

@@ -28,6 +28,7 @@ import Scrollbar from '../../components/scrollbar';
 import { ChildProfileListHead, ChildProfileListToolbar } from '../../sections/@dashboard/childprofile';
 // mock
 import { API_URL } from '../../api';
+import { DeleteModal } from './DeleteModal';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -38,7 +39,7 @@ const TABLE_HEAD = [
   { id: 'yearGroup', label: 'Year Group', alignRight: false },
   { id: 'reference', label: 'Reference', alignRight: false },
 
-  { id: '', label:'Actions', alignRight: true },
+  { id: '', label: 'Actions', alignRight: true },
 ];
 
 // ----------------------------------------------------------------------
@@ -74,41 +75,41 @@ function applySortFilter(array, comparator, query) {
 
 export default function ChildProfilePage() {
   const [page, setPage] = useState(0);
-
   const [order, setOrder] = useState('asc');
-
   const [selected, setSelected] = useState([]);
-
   const [orderBy, setOrderBy] = useState('name');
-
   const [filterName, setFilterName] = useState('');
-
   const [rowsPerPage, setRowsPerPage] = useState(25);
-
   const [loading, setLoading] = useState(true);
-
   const [child, setChild] = useState();
-
   const [plus, setPlus] = useState(0);
 
   const navigate = useNavigate();
 
-  const deleteChild = (id) => {
-    axios.delete(`${API_URL}/api/child/${id}`).then(() =>
-      setPlus(plus + 1),
-      axios
-        .get(`${API_URL}/api/child/`)
-        .then((res) => setChild(res.data))
-        .catch((error) => console.log(error))
-    );
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState();
+
+  const handleDeleteModal = (id) => {
+    deleteId ? setDeleteId() : setDeleteId(id);
+    setDeleteModal(!deleteModal);
   };
+
+  // const deleteChild = (id) => {
+  //   axios.delete(`${API_URL}/api/child/${id}`).then(
+  //     () => setPlus(plus + 1),
+  //     axios
+  //       .get(`${API_URL}/api/child/`)
+  //       .then((res) => setChild(res.data))
+  //       .catch((error) => console.log(error))
+  //   );
+  // };
 
   useEffect(() => {
     axios
       .get(`${API_URL}/api/child/`)
       .then((res) => {
-        setChild(res.data)
-        setLoading(false)
+        setChild(res.data);
+        setLoading(false);
       })
       .catch((error) => console.log(error));
   }, [plus]);
@@ -163,8 +164,8 @@ export default function ChildProfilePage() {
 
   const isNotFound = !filteredChildProfiles?.length && !!filterName;
 
-  function detailsPage(id){
-    navigate(`/childprofile/details/${id}`)
+  function detailsPage(id) {
+    navigate(`/childprofile/details/${id}`);
   }
   return (
     <>
@@ -173,14 +174,20 @@ export default function ChildProfilePage() {
       </Helmet>
 
       <Container>
-      <Stack className='stacky' >
+        <Stack className="stacky">
           <Typography variant="h4" gutterBottom>
-          Child Profile Form
+            Child Profile Form
           </Typography>
         </Stack>
 
-        <Card sx={{borderRadius: '12px'}}>
-          <ChildProfileListToolbar selected={selected} setChild={setChild} numSelected={selected.length} filterName={filterName} onFilterName={handleFilterByName} />
+        <Card sx={{ borderRadius: '12px' }}>
+          <ChildProfileListToolbar
+            selected={selected}
+            setChild={setChild}
+            numSelected={selected.length}
+            filterName={filterName}
+            onFilterName={handleFilterByName}
+          />
 
           <Scrollbar>
             <TableContainer sx={{ minWidth: 800 }}>
@@ -194,47 +201,86 @@ export default function ChildProfilePage() {
                   onRequestSort={handleRequestSort}
                   onSelectAllClick={handleSelectAllClick}
                 />
-                {loading ?
-                  <Box sx={{display: 'flex', justifyContent: 'center'}}>
-                    <CircularProgress/>
-                  </Box> : 
-                <TableBody>
-                  {filteredChildProfiles?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row) => {
-                    const { _id, parentName, email, childName, school, group, reference} = row;
-                    const selectedChildProfile = selected?.indexOf(_id) !== -1;
+                {loading ? (
+                  <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                    <CircularProgress />
+                  </Box>
+                ) : (
+                  <TableBody>
+                    {filteredChildProfiles?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row) => {
+                      const { _id, parentName, email, childName, school, group, reference } = row;
+                      const selectedChildProfile = selected?.indexOf(_id) !== -1;
 
-                    return (
-                      <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedChildProfile}>
-                        <TableCell padding="checkbox">
-                          <Checkbox checked={selectedChildProfile} onChange={(event) => handleClick(event, _id)} sx={{mr:4}}/>
-                        </TableCell>
-                        
-                        <TableCell align='left' sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'600'}} onClick={() => detailsPage(_id)}>
-                           {parentName}
-                        </TableCell>
-                        <TableCell align="left"  sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{email}</TableCell>
+                      return (
+                        <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedChildProfile}>
+                          <TableCell padding="checkbox">
+                            <Checkbox
+                              checked={selectedChildProfile}
+                              onChange={(event) => handleClick(event, _id)}
+                              sx={{ mr: 4 }}
+                            />
+                          </TableCell>
 
-                        <TableCell align="left" sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{childName}</TableCell>
-                        <TableCell align="left" sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{school}</TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '600' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {parentName}
+                          </TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {email}
+                          </TableCell>
 
-                        <TableCell align="left" sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{group}</TableCell>
-                        <TableCell align="left" sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{reference}</TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {childName}
+                          </TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {school}
+                          </TableCell>
 
-                        <TableCell align="right">
-                            <MenuItem onClick={() => deleteChild(_id)} sx={{ color: 'error.main' }}>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {group}
+                          </TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {reference}
+                          </TableCell>
+
+                          <TableCell align="right">
+                            <MenuItem onClick={() => handleDeleteModal(_id)} sx={{ color: 'error.main' }}>
                               <Iconify icon={'eva:trash-2-outline'} />
                             </MenuItem>
-                        </TableCell>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                    {emptyRows > 0 && (
+                      <TableRow style={{ height: 53 * emptyRows }}>
+                        <TableCell colSpan={6} />
                       </TableRow>
-                    );
-                  })}
-                  {emptyRows > 0 && (
-                    <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} />
-                    </TableRow>
-                  )}
-                </TableBody>
-                }
+                    )}
+                  </TableBody>
+                )}
                 {isNotFound && (
                   <TableBody>
                     <TableRow>
@@ -244,11 +290,11 @@ export default function ChildProfilePage() {
                             textAlign: 'center',
                           }}
                         >
-                          <Typography variant="h6" paragraph  sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="h6" paragraph sx={{ fontFamily: 'Open Sans' }}>
                             Not found
                           </Typography>
 
-                          <Typography variant="body2" sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="body2" sx={{ fontFamily: 'Open Sans' }}>
                             No results found for &nbsp;
                             <strong>&quot;{filterName}&quot;</strong>.
                             <br /> Try checking for typos or using complete words.
@@ -272,6 +318,14 @@ export default function ChildProfilePage() {
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
         </Card>
+        <DeleteModal
+          deleteModal={deleteModal}
+          handleDeleteModal={handleDeleteModal}
+          deleteId={deleteId}
+          setChild={setChild}
+          setPlus={setPlus}
+          plus={plus}
+        />
       </Container>
     </>
   );

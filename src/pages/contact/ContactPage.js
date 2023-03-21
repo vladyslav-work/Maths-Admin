@@ -28,6 +28,7 @@ import Scrollbar from '../../components/scrollbar';
 // sections
 import { ContactListHead, ContactListToolbar } from '../../sections/@dashboard/contact';
 import { API_URL } from '../../api';
+import { DeleteModal } from './DeleteModal';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -37,7 +38,7 @@ const TABLE_HEAD = [
   // { id: 'howDidYou', label: 'How did you hear about us?', alignRight: false },
   // { id: 'enquiry', label: 'Enquiry', alignRight: false },
   { id: 'enquiryAbout', label: 'Enquiry About', alignRight: false },
-  { id: '', label:'Actions', alignRight: true },
+  { id: '', label: 'Actions', alignRight: true },
 ];
 
 // ----------------------------------------------------------------------
@@ -73,41 +74,40 @@ function applySortFilter(array, comparator, query) {
 
 export default function ContactPage() {
   const [page, setPage] = useState(0);
-
   const [order, setOrder] = useState('asc');
-
   const [selected, setSelected] = useState([]);
-
   const [orderBy, setOrderBy] = useState('name');
-
   const [filterName, setFilterName] = useState('');
-
   const [rowsPerPage, setRowsPerPage] = useState(25);
-
   const [loading, setLoading] = useState(true);
-
   const [contact, setContact] = useState();
-
   const [plus, setPlus] = useState(0);
 
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState();
+
+  const handleDeleteModal = (id) => {
+    deleteId ? setDeleteId() : setDeleteId(id);
+    setDeleteModal(!deleteModal);
+  };
   const navigate = useNavigate();
 
-  const deleteContact = (id) => {
-    axios.delete(`${API_URL}/api/messages/${id}`).then(() =>
-      setPlus(plus + 1),
-      axios
-        .get(`${API_URL}/api/messages/`)
-        .then((res) => setContact(res.data))
-        .catch((error) => console.log(error))
-    );
-  };
+  // const deleteContact = (id) => {
+  //   axios.delete(`${API_URL}/api/messages/${id}`).then(
+  //     () => setPlus(plus + 1),
+  //     axios
+  //       .get(`${API_URL}/api/messages/`)
+  //       .then((res) => setContact(res.data))
+  //       .catch((error) => console.log(error))
+  //   );
+  // };
 
   useEffect(() => {
     axios
       .get(`${API_URL}/api/messages/`)
       .then((res) => {
-        setContact(res.data)
-        setLoading(false)
+        setContact(res.data);
+        setLoading(false);
       })
       .catch((error) => console.log(error));
   }, [plus]);
@@ -162,8 +162,8 @@ export default function ContactPage() {
 
   const isNotFound = !filteredContacts?.length && !!filterName;
 
-  function detailsPage(id){
-    navigate(`/contact/details/${id}`)
+  function detailsPage(id) {
+    navigate(`/contact/details/${id}`);
   }
 
   const enquiryList = (e) => {
@@ -179,21 +179,27 @@ export default function ContactPage() {
 
       <Container>
         <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-          <Typography variant="h4" gutterBottom sx={{fontFamily:'Open Sans', fontWeight:'600'}}>
-          Contact Form
+          <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
+            Contact Form
           </Typography>
           <Button
             onClick={(e) => enquiryList(e)}
             variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily:'Open Sans', fontWeight:'500'}}
+            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
             startIcon={<Iconify icon="eva:plus-fill" />}
           >
             Enquiry List
           </Button>
         </Stack>
 
-        <Card sx={{borderRadius: '12px'}}>
-          <ContactListToolbar selected={selected} setContact={setContact} numSelected={selected?.length} filterName={filterName} onFilterName={handleFilterByName} />
+        <Card sx={{ borderRadius: '12px' }}>
+          <ContactListToolbar
+            selected={selected}
+            setContact={setContact}
+            numSelected={selected?.length}
+            filterName={filterName}
+            onFilterName={handleFilterByName}
+          />
 
           <Scrollbar>
             <TableContainer sx={{ minWidth: 800 }}>
@@ -207,44 +213,72 @@ export default function ContactPage() {
                   onRequestSort={handleRequestSort}
                   onSelectAllClick={handleSelectAllClick}
                 />
-                {loading ?
+                {loading ? (
                   <Box>
-                    <CircularProgress sx={{display: 'flex', justifyContent: 'center'}}/>
+                    <CircularProgress sx={{ display: 'flex', justifyContent: 'center' }} />
                   </Box>
-                  :
-                <TableBody>
-                  {filteredContacts?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row) => {
-                    const { _id, name, email, phone, aboutEnquiry } = row;
-                    const selectedContact = selected?.indexOf(_id) !== -1;
+                ) : (
+                  <TableBody>
+                    {filteredContacts?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row) => {
+                      const { _id, name, email, phone, aboutEnquiry } = row;
+                      const selectedContact = selected?.indexOf(_id) !== -1;
 
-                    return (
-                      <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedContact}>
-                        <TableCell padding="checkbox">
-                          <Checkbox checked={selectedContact} onChange={(event) => handleClick(event, _id)} sx={{mr:4}}/>
-                        </TableCell>
+                      return (
+                        <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedContact}>
+                          <TableCell padding="checkbox">
+                            <Checkbox
+                              checked={selectedContact}
+                              onChange={(event) => handleClick(event, _id)}
+                              sx={{ mr: 4 }}
+                            />
+                          </TableCell>
 
-                        <TableCell align='left' sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'600'}} onClick={() => detailsPage(_id)}>{name}</TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '600' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {name}
+                          </TableCell>
 
-                        <TableCell align="left"  sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{email}</TableCell>
-                        <TableCell align="left"  sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{phone}</TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {email}
+                          </TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {phone}
+                          </TableCell>
 
-                        <TableCell align="left"  sx={{cursor: 'pointer', fontFamily:'Open Sans', fontWeight:'400'}} onClick={() => detailsPage(_id)}>{aboutEnquiry?.slice(0, 15)}</TableCell>
+                          <TableCell
+                            align="left"
+                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                            onClick={() => detailsPage(_id)}
+                          >
+                            {aboutEnquiry?.slice(0, 15)}
+                          </TableCell>
 
-                        <TableCell align="left">
-                          <MenuItem onClick={() => deleteContact(_id)} sx={{ color: 'error.main' }}>
-                            <Iconify icon={'eva:trash-2-outline'} />
+                          <TableCell align="left">
+                            <MenuItem onClick={() => handleDeleteModal(_id)} sx={{ color: 'error.main' }}>
+                              <Iconify icon={'eva:trash-2-outline'} />
                             </MenuItem>
-                        </TableCell>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                    {emptyRows > 0 && (
+                      <TableRow style={{ height: 53 * emptyRows }}>
+                        <TableCell colSpan={6} />
                       </TableRow>
-                    );
-                  })}
-                  {emptyRows > 0 && (
-                    <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} />
-                    </TableRow>
-                  )}
-                </TableBody>
-                }
+                    )}
+                  </TableBody>
+                )}
                 {isNotFound && (
                   <TableBody>
                     <TableRow>
@@ -254,11 +288,11 @@ export default function ContactPage() {
                             textAlign: 'center',
                           }}
                         >
-                          <Typography variant="h6" paragraph  sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="h6" paragraph sx={{ fontFamily: 'Open Sans' }}>
                             Not found
                           </Typography>
 
-                          <Typography variant="body2" sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="body2" sx={{ fontFamily: 'Open Sans' }}>
                             No results found for &nbsp;
                             <strong>&quot;{filterName}&quot;</strong>.
                             <br /> Try checking for typos or using complete words.
@@ -282,6 +316,14 @@ export default function ContactPage() {
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
         </Card>
+        <DeleteModal
+          deleteModal={deleteModal}
+          handleDeleteModal={handleDeleteModal}
+          deleteId={deleteId}
+          setContact={setContact}
+          setPlus={setPlus}
+          plus={plus}
+        />
       </Container>
     </>
   );

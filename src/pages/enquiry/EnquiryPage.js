@@ -31,6 +31,7 @@ import Scrollbar from '../../components/scrollbar';
 import { EnquiryListHead, EnquiryListToolbar } from '../../sections/@dashboard/enquiry';
 // mock
 import { API_URL } from '../../api';
+import { DeleteModal } from './DeleteModal';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -71,45 +72,42 @@ function applySortFilter(array, comparator, query) {
 
 export default function EnquiryPage() {
   const navigate = useNavigate();
-
   const [open, setOpen] = useState(null);
-
   const [page, setPage] = useState(0);
-
   const [order, setOrder] = useState('asc');
-
   const [selected, setSelected] = useState([]);
-
   const [orderBy, setOrderBy] = useState('enquiry');
-
   const [filterName, setFilterName] = useState('');
-
   const [rowsPerPage, setRowsPerPage] = useState(25);
-
   const [loading, setLoading] = useState(true);
-
   const [enq, setEnq] = useState([]);
-
   const [currentId, setCurrentId] = useState(null);
-
   const [plus, setPlus] = useState(0);
 
-  const deleteEnq = (id) => {
-    axios.delete(`${API_URL}/api/enquiry/${id}`).then(() =>
-    setPlus(plus + 1),
-    setOpen(false),
-      axios
-        .get(`${API_URL}/api/enquiry/`)
-        .then((res) => setEnq(res.data))
-        .catch((error) => console.log(error))
-    );
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState();
+
+  const handleDeleteModal = (id) => {
+    deleteId ? setDeleteId() : setDeleteId(id);
+    setDeleteModal(!deleteModal);
   };
+
+  // const deleteEnq = (id) => {
+  //   axios.delete(`${API_URL}/api/enquiry/${id}`).then(
+  //     () => setPlus(plus + 1),
+  //     setOpen(false),
+  //     axios
+  //       .get(`${API_URL}/api/enquiry/`)
+  //       .then((res) => setEnq(res.data))
+  //       .catch((error) => console.log(error))
+  //   );
+  // };
 
   useEffect(() => {
     axios
       .get(`${API_URL}/api/enquiry/`)
       .then((res) => {
-        setEnq(res.data)
+        setEnq(res.data);
         setLoading(false);
       })
       .catch((error) => console.log(error));
@@ -117,7 +115,7 @@ export default function EnquiryPage() {
 
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
-    setCurrentId(rowId)
+    setCurrentId(rowId);
   };
 
   const handleCloseMenu = () => {
@@ -185,20 +183,20 @@ export default function EnquiryPage() {
         <title> Enquiry | English Teacher </title>
       </Helmet>
       <Container>
-        <Stack className='stacky' >
-          <Typography variant="h4" gutterBottom sx={{ fontFamily:'Open Sans', fontWeight:'600'}}>
+        <Stack className="stacky">
+          <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Enquiry
           </Typography>
           <Button
             onClick={(e) => createNew(e)}
             variant="contained"
-            style={{ padding: '8px px', borderRadius: '35px', fontFamily:'Open Sans', fontWeight:'500' }}
+            style={{ padding: '8px px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
             startIcon={<Iconify icon="eva:plus-fill" />}
           >
             Add a New Enquiry
           </Button>
         </Stack>
-        <Card sx={{borderRadius: '12px'}}>
+        <Card sx={{ borderRadius: '12px' }}>
           <EnquiryListToolbar
             selected={selected}
             setEnq={setEnq}
@@ -218,72 +216,85 @@ export default function EnquiryPage() {
                   onRequestSort={handleRequestSort}
                   onSelectAllClick={handleSelectAllClick}
                 />
-                {loading ?
-                <Box sx={{display: 'flex', justifyContent: 'center'}}>
-                  <CircularProgress/>
-                </Box> :
-                <TableBody>
-                  {filteredEnquiry?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row) => {
-                    const { _id, enquiry } = row;
-                    const selectedEnquiry = selected.indexOf(_id) !== -1;
+                {loading ? (
+                  <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+                    <CircularProgress />
+                  </Box>
+                ) : (
+                  <TableBody>
+                    {filteredEnquiry?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row) => {
+                      const { _id, enquiry } = row;
+                      const selectedEnquiry = selected.indexOf(_id) !== -1;
 
-                    return (
-                      <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedEnquiry}>
-                        <TableCell padding="checkbox">
-                          <Checkbox
-                            size="medium"
-                            checked={selectedEnquiry}
-                            onChange={(event) => handleClick(event, _id)}
-                            sx={{ mr: 4 }}
-                          />
-                        </TableCell>
+                      return (
+                        <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedEnquiry}>
+                          <TableCell padding="checkbox">
+                            <Checkbox
+                              size="medium"
+                              checked={selectedEnquiry}
+                              onChange={(event) => handleClick(event, _id)}
+                              sx={{ mr: 4 }}
+                            />
+                          </TableCell>
 
-                        <TableCell align="left" sx={{ fontFamily:'Open Sans', fontWeight:'600'}}>{enquiry}</TableCell>
+                          <TableCell align="left" sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
+                            {enquiry}
+                          </TableCell>
 
-                        <TableCell align="right">
-                          <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id)}>
-                            <Iconify icon={'eva:more-vertical-fill'} />
-                          </IconButton>
-                        </TableCell>
-                        <Popover
-                          open={Boolean(open)}
-                          anchorEl={open}
-                          onClose={handleCloseMenu}
-                          anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
-                          transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-                          PaperProps={{
-                            sx: {
-                              p: 1,
-                              width: 140,
-                              '& .MuiMenuItem-root': {
-                                px: 1,
-                                typography: 'body2',
-                                borderRadius: 0.75,
+                          <TableCell align="right">
+                            <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id)}>
+                              <Iconify icon={'eva:more-vertical-fill'} />
+                            </IconButton>
+                          </TableCell>
+                          <Popover
+                            open={Boolean(open)}
+                            anchorEl={open}
+                            onClose={handleCloseMenu}
+                            anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+                            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                            PaperProps={{
+                              sx: {
+                                p: 1,
+                                width: 140,
+                                '& .MuiMenuItem-root': {
+                                  px: 1,
+                                  typography: 'body2',
+                                  borderRadius: 0.75,
+                                },
                               },
-                            },
-                          }}
-                        >
-                          <Link to={`/enquiry/updateEnquiry/${currentId}`}>
-                          <MenuItem style={{fontFamily:'Open Sans'}}>
-                            <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
-                            Edit
-                          </MenuItem>
-                          </Link>
-                          <MenuItem onClick={() => deleteEnq(currentId)} sx={{ color: 'error.main' , fontFamily:'Open Sans'}}>
-                            <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
-                            Delete
-                          </MenuItem>
-                        </Popover>
+                            }}
+                          >
+                            <Link to={`/enquiry/updateEnquiry/${currentId}`}>
+                              <MenuItem style={{ fontFamily: 'Open Sans' }}>
+                                <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
+                                Edit
+                              </MenuItem>
+                            </Link>
+                            {/* <MenuItem
+                              onClick={() => deleteEnq(currentId)}
+                              sx={{ color: 'error.main', fontFamily: 'Open Sans' }}
+                            >
+                              <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
+                              Delete
+                            </MenuItem> */}
+                            <MenuItem
+                              onClick={() => handleDeleteModal(currentId)}
+                              sx={{ color: 'error.main', fontFamily: 'Open Sans' }}
+                            >
+                              <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
+                              Delete
+                            </MenuItem>
+                          </Popover>
+                        </TableRow>
+                      );
+                    })}
+                    {emptyRows > 0 && (
+                      <TableRow style={{ height: 53 * emptyRows }}>
+                        <TableCell colSpan={6} />
                       </TableRow>
-                    );
-                  })}
-                  {emptyRows > 0 && (
-                    <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} />
-                    </TableRow>
-                  )}
-                </TableBody>
-                }
+                    )}
+                  </TableBody>
+                )}
                 {isNotFound && (
                   <TableBody>
                     <TableRow>
@@ -293,11 +304,11 @@ export default function EnquiryPage() {
                             textAlign: 'center',
                           }}
                         >
-                          <Typography variant="h6" paragraph sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="h6" paragraph sx={{ fontFamily: 'Open Sans' }}>
                             Not found
                           </Typography>
 
-                          <Typography variant="body2" sx={{fontFamily:'Open Sans'}}>
+                          <Typography variant="body2" sx={{ fontFamily: 'Open Sans' }}>
                             No results found for &nbsp;
                             <strong>&quot;{filterName}&quot;</strong>.
                             <br /> Try checking for typos or using complete words.
@@ -321,6 +332,14 @@ export default function EnquiryPage() {
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
         </Card>
+        <DeleteModal
+          deleteModal={deleteModal}
+          handleDeleteModal={handleDeleteModal}
+          deleteId={deleteId}
+          setEnq={setEnq}
+          setPlus={setPlus}
+          plus={plus}
+        />
       </Container>
     </>
   );

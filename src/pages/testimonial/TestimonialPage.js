@@ -21,6 +21,7 @@ import {
   IconButton,
   TableContainer,
   TablePagination,
+  Tooltip,
 } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -49,7 +50,7 @@ import {
   Button as DevBtn,
 } from 'devextreme-react/data-grid';
 import { toast } from 'react-toastify';
-
+import { DeleteModal } from './DeleteModal';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -91,39 +92,36 @@ function applySortFilter(array, comparator, query) {
 
 export default function TestimonialPage() {
   const navigate = useNavigate();
-
   const [open, setOpen] = useState(null);
-
   const [page, setPage] = useState(0);
-
   const [order, setOrder] = useState('asc');
-
   const [selected, setSelected] = useState([]);
-
   const [orderBy, setOrderBy] = useState('title');
-
   const [filterName, setFilterName] = useState('');
-
   const [rowsPerPage, setRowsPerPage] = useState(25);
-
   const [loading, setLoading] = useState(true);
-
   const [testi, setTesti] = useState([]);
-
   const [currentId, setCurrentId] = useState(null);
-
   const [plus, setPlus] = useState(0);
 
-  const deleteTesti = (id) => {
-    axios.delete(`${API_URL}/api/testimonial/${id}`).then(
-      () => setPlus(plus + 1),
-      setOpen(false),
-      axios
-        .get(`${API_URL}/api/testimonial/`)
-        .then((res) => setTesti(res.data))
-        .catch((error) => console.log(error))
-    );
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState();
+
+  const handleDeleteModal = (id) => {
+    deleteId ? setDeleteId() : setDeleteId(id);
+    setDeleteModal(!deleteModal);
   };
+
+  // const deleteTesti = (id) => {
+  //   axios.delete(`${API_URL}/api/testimonial/${id}`).then(
+  //     () => setPlus(plus + 1),
+  //     setOpen(false),
+  //     axios
+  //       .get(`${API_URL}/api/testimonial/`)
+  //       .then((res) => setTesti(res.data))
+  //       .catch((error) => console.log(error))
+  //   );
+  // };
 
   useEffect(() => {
     axios
@@ -284,12 +282,26 @@ export default function TestimonialPage() {
             <Column type="buttons" caption="Action" width={200}>
               <DevBtn onClick={(e) => navigate(`/testimonial/updateTestimonial/${e.row?.data?._id}`)} icon="trash">
                 <Button className="btn">
-                  <Iconify icon="mdi:pencil" />
+                  <Tooltip title="Edit" placement="top-start" arrow>
+                    <Iconify icon="mdi:pencil" />
+                  </Tooltip>
                 </Button>
               </DevBtn>
-              <DevBtn onClick={(e) => deleteTesti(e.row?.data?._id)} icon="info">
+              {/* <DevBtn onClick={(e) => deleteTesti(e.row?.data?._id)} icon="info">
                 <Button className="btn">
                   <Iconify icon="mdi:trash-outline" />
+                </Button>
+              </DevBtn> */}
+              <DevBtn
+                icon="delete"
+                onClick={(e) => {
+                  handleDeleteModal(e?.row?.data?._id);
+                }}
+              >
+                <Button className="btn">
+                  <Tooltip title="Delete" placement="top-start" arrow>
+                    <Iconify icon="mdi:trash-outline" />
+                  </Tooltip>
                 </Button>
               </DevBtn>
             </Column>
@@ -431,6 +443,14 @@ export default function TestimonialPage() {
             onRowsPerPageChange={handleChangeRowsPerPage}
           /> */}
         </Card>
+        <DeleteModal
+          deleteModal={deleteModal}
+          handleDeleteModal={handleDeleteModal}
+          deleteId={deleteId}
+          setTesti={setTesti}
+          setPlus={setPlus}
+          plus={plus}
+        />
       </Container>
     </>
   );

@@ -1,0 +1,59 @@
+import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
+import React from 'react';
+import axios from 'axios';
+import { toast } from 'react-toastify';
+// mock
+import { API_URL } from '../../api';
+export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTimetable, setPlus, plus }) => {
+  // ** Function to delete single role
+  const deletetimetable = async (id) => {
+    await axios.delete(`${API_URL}/api/timetable/${id}`).then(
+      () => {
+        setPlus(plus + 1);
+      },
+      axios
+        .get(`${API_URL}/api/timetable/`)
+        .then((res) => {
+          handleDeleteModal();
+          setTimetable(res?.data);
+          toast.success(res?.data?.message || 'TimeTable Deleted Successfully.');
+        })
+        .catch((error) => {
+          console.log(error);
+          handleDeleteModal();
+          toast.error(err?.response?.data?.message || 'Something went wrong');
+        })
+    );
+  };
+
+  return (
+    <Dialog open={deleteModal}>
+      <DialogTitle>Delete TimeTable</DialogTitle>
+      <DialogContent dividers>
+        <Typography variant="subtitle1">Are you sure? </Typography>
+        <Typography variant="subtitle1">Once deleted data cannot be recovered.</Typography>
+      </DialogContent>
+
+      <DialogActions>
+        <Button
+          variant="contained"
+          type="submit"
+          style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+          onClick={() => {
+            deletetimetable(deleteId);
+          }}
+        >
+          Confirm
+        </Button>
+        <Button
+          variant="contained"
+          type="submit"
+          style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+          onClick={handleDeleteModal}
+        >
+          Cancel
+        </Button>
+      </DialogActions>
+    </Dialog>
+  );
+};

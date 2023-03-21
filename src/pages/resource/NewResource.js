@@ -1,7 +1,7 @@
 import { toast } from 'react-toastify';
 import { Box, Button, ButtonGroup, ClickAwayListener, Container, Stack, TextField, Typography } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
-import { SketchPicker } from "react-color";
+import { SketchPicker } from 'react-color';
 import axios from 'axios';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -13,21 +13,21 @@ function NewResource() {
   const classes = useStyles();
   const navigate = useNavigate();
 
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [longDescription, setLongDescription] = useState('')
-  const [background, setBackground] = useState('#FF5733')
-  const [background2, setBackground2] = useState('#FF5733')
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [longDescription, setLongDescription] = useState('');
+  const [background, setBackground] = useState('#FF5733');
+  const [background2, setBackground2] = useState('#FF5733');
   const [open, setOpen] = useState(false);
 
   const createResource = (title, description, longDescription, background) => {
-
-    // axios.post(`${API_URL}/api/resources`, { title, description, longDescription, background })
-    //   .then((res) => {
-    //     navigate('/resource');
-    //   })
-    //   .catch((err) => console.log(err));
-  }
+    axios
+      .post(`${API_URL}/api/resources`, { title, description, longDescription, background })
+      .then((res) => {
+        navigate('/resource');
+      })
+      .catch((err) => console.log(err));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -46,7 +46,7 @@ function NewResource() {
       return;
     }
     createResource(title, description, longDescription, background);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -67,13 +67,20 @@ function NewResource() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField className={classes.formFields} value={title} onChange={(e) => setTitle(e.target.value)} label="Title" type="text" margin="normal" />
+        <TextField
+          className={classes.formFields}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          label="Title"
+          type="text"
+          margin="normal"
+        />
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Front Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Front Description</p>
           <QuillEditor value={description} setDesc={setDescription} />
         </div>
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Description</p>
           <QuillEditor value={longDescription} setDesc={setLongDescription} />
         </div>
         {/* <div className={classes.formFields} style={{ fontFamily: 'Open Sans' }}>
@@ -94,7 +101,7 @@ function NewResource() {
           }
         </div> */}
 
-<div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
+        <div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
           Change Color
           {open ? (
             <div style={{ display: '-webkit-box' }}>
@@ -137,8 +144,12 @@ function NewResource() {
           )}
         </div>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type='submit' style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>

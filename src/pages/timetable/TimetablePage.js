@@ -24,6 +24,7 @@ import {
   Modal,
   TextField,
   ButtonGroup,
+  Tooltip,
 } from '@mui/material';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
@@ -53,6 +54,7 @@ import {
   SearchPanel,
   Button as DevBtn,
 } from 'devextreme-react/data-grid';
+import { DeleteModal } from './DeleteModal';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -96,50 +98,45 @@ function applySortFilter(array, comparator, query) {
 export default function TimetablePage() {
   const navigate = useNavigate();
   const classes = useStyles();
-
   const [open, setOpen] = useState(null);
   const [modal, setModal] = useState(false);
-
   const [page, setPage] = useState(0);
-
   const [order, setOrder] = useState('asc');
-
   const [selected, setSelected] = useState([]);
-
   const [orderBy, setOrderBy] = useState('title');
-
   const [filterName, setFilterName] = useState('');
-
   const [rowsPerPage, setRowsPerPage] = useState(25);
-
   const [loading, setLoading] = useState(true);
-
   const [timetable, setTimetable] = useState();
-
   const [currentId, setCurrentId] = useState(null);
-
   const [plus, setPlus] = useState(0);
-
   const [titleData, setTitleData] = useState([]);
   const [pageTitle, setPageTitle] = useState('');
   const [pageSubTitle, setPageSubTitle] = useState('');
 
-  const deletetimetable = (id) => {
-    axios.delete(`${API_URL}/api/timetable/${id}`).then(
-      () => setPlus(plus + 1),
-      setOpen(false),
-      axios
-        .get(`${API_URL}/api/timetable/`)
-        .then((res) => setTimetable(res.data))
-        .catch((error) => console.log(error))
-    );
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState();
+
+  const handleDeleteModal = (id) => {
+    deleteId ? setDeleteId() : setDeleteId(id);
+    setDeleteModal(!deleteModal);
   };
+
+  // const deletetimetable = (id) => {
+  //   axios.delete(`${API_URL}/api/timetable/${id}`).then(
+  //     () => setPlus(plus + 1),
+  //     setOpen(false),
+  //     axios
+  //       .get(`${API_URL}/api/timetable/`)
+  //       .then((res) => setTimetable(res.data))
+  //       .catch((error) => console.log(error))
+  //   );
+  // };
 
   useEffect(() => {
     axios
       .get(`${API_URL}/api/timetable/`)
       .then((res) => {
-        console.log('ressss', res.data);
         setTimetable(res.data);
         setLoading(false);
       })
@@ -538,12 +535,26 @@ export default function TimetablePage() {
             <Column type="buttons" caption="Action" width={200}>
               <DevBtn onClick={(e) => navigate(`/timetable/updateTimetable/${e.row?.data?._id}`)} icon="trash">
                 <Button className="btn">
-                  <Iconify icon="mdi:pencil" />
+                  <Tooltip title="Delete" placement="top-start" arrow>
+                    <Iconify icon="mdi:pencil" />
+                  </Tooltip>
                 </Button>
               </DevBtn>
-              <DevBtn onClick={(e) => deletetimetable(e.row?.data?._id)} icon="info">
+              {/* <DevBtn onClick={(e) => deletetimetable(e.row?.data?._id)} icon="info">
                 <Button className="btn">
                   <Iconify icon="mdi:trash-outline" />
+                </Button>
+              </DevBtn> */}
+              <DevBtn
+                icon="delete"
+                onClick={(e) => {
+                  handleDeleteModal(e?.row?.data?._id);
+                }}
+              >
+                <Button className="btn">
+                  <Tooltip title="Delete" placement="top-start" arrow>
+                    <Iconify icon="mdi:trash-outline" />
+                  </Tooltip>
                 </Button>
               </DevBtn>
             </Column>
@@ -563,6 +574,14 @@ export default function TimetablePage() {
             onRowsPerPageChange={handleChangeRowsPerPage}
           /> */}
         </Card>
+        <DeleteModal
+          deleteModal={deleteModal}
+          handleDeleteModal={handleDeleteModal}
+          deleteId={deleteId}
+          setTimetable={setTimetable}
+          setPlus={setPlus}
+          plus={plus}
+        />
       </Container>
     </>
   );

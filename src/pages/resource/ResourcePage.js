@@ -21,6 +21,7 @@ import {
   TablePagination,
   Box,
   CircularProgress,
+  Tooltip,
 } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import ReactHtmlParser from 'react-html-parser';
@@ -48,6 +49,7 @@ import {
   SearchPanel,
   Button as DevBtn,
 } from 'devextreme-react/data-grid';
+import { DeleteModal } from './DeleteModal';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -91,53 +93,49 @@ function applySortFilter(array, comparator, query) {
 
 export default function ResourcePage() {
   const navigate = useNavigate();
-
   const [open, setOpen] = useState(null);
-
   const [page, setPage] = useState(0);
-
   const [order, setOrder] = useState('asc');
-
   const [selected, setSelected] = useState([]);
-
   const [orderBy, setOrderBy] = useState('title');
-
   const [filterName, setFilterName] = useState('');
-
   const [rowsPerPage, setRowsPerPage] = useState(25);
-
   const [loading, setLoading] = useState(true);
-
   const [resources, setResources] = useState([]);
-
-  const [currentId, setCurrentId] = useState(null)
-
+  const [currentId, setCurrentId] = useState(null);
   const [plus, setPlus] = useState(0);
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState();
 
-  const deleteResource = (id) => {
-    axios.delete(`${API_URL}/api/resources/${id}`).then(() =>
-    setPlus(plus + 1),
-    setOpen(false),
-      axios
-        .get(`${API_URL}/api/resources/`)
-        .then((res) => setResources(res.data))
-        .catch((error) => console.log(error))
-    );
+  const handleDeleteModal = (id) => {
+    deleteId ? setDeleteId() : setDeleteId(id);
+    setDeleteModal(!deleteModal);
   };
+
+  // const deleteResource = (id) => {
+  //   axios.delete(`${API_URL}/api/resources/${id}`).then(
+  //     () => setPlus(plus + 1),
+  //     setOpen(false),
+  //     axios
+  //       .get(`${API_URL}/api/resources/`)
+  //       .then((res) => setResources(res.data))
+  //       .catch((error) => console.log(error))
+  //   );
+  // };
 
   useEffect(() => {
     axios
       .get(`${API_URL}/api/resources/`)
       .then((res) => {
-        setResources(res.data)
-        setLoading(false)
+        setResources(res.data);
+        setLoading(false);
       })
       .catch((error) => console.log(error));
   }, [plus]);
 
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
-    setCurrentId(rowId)
+    setCurrentId(rowId);
   };
 
   const handleCloseMenu = () => {
@@ -239,20 +237,20 @@ export default function ResourcePage() {
       </Helmet>
 
       <Container>
-        <Stack className='stacky' >
-          <Typography variant="h4" gutterBottom style={{fontFamily:"Open Sans", fontWeight:'600'}}>
+        <Stack className="stacky">
+          <Typography variant="h4" gutterBottom style={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Resources
           </Typography>
           <Button
             onClick={(e) => createNew(e)}
             variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px' ,fontFamily:"Open Sans", fontWeight:'600' }}
+            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '600' }}
             startIcon={<Iconify icon="eva:plus-fill" />}
           >
             Add a New Resource
           </Button>
         </Stack>
-        <Card sx={{borderRadius: '12px'}}>
+        <Card sx={{ borderRadius: '12px' }}>
           {/* <ResourceListToolbar
             selected={selected}
             setResources={setResources}
@@ -370,7 +368,7 @@ export default function ResourcePage() {
             </TableContainer>
           </Scrollbar> */}
 
-<DataGrid dataSource={resources} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
+          <DataGrid dataSource={resources} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
             <LoadPanel enabled={true} />
             <SearchPanel visible={true} highlightCaseSensitive={true} />
             <FilterRow visible={true} />
@@ -393,12 +391,26 @@ export default function ResourcePage() {
             <Column type="buttons" caption="Action" width={200}>
               <DevBtn onClick={(e) => navigate(`/resource/updateResource/${e.row?.data?._id}`)} icon="trash">
                 <Button className="btn">
-                  <Iconify icon="mdi:pencil" />
+                  <Tooltip title="Edit" placement="top-start" arrow>
+                    <Iconify icon="mdi:pencil" />
+                  </Tooltip>
                 </Button>
               </DevBtn>
-              <DevBtn onClick={(e) => deleteResource(e.row?.data?._id)} icon="info">
+              {/* <DevBtn onClick={(e) => deleteResource(e.row?.data?._id)} icon="info">
                 <Button className="btn">
                   <Iconify icon="mdi:trash-outline" />
+                </Button>
+              </DevBtn> */}
+              <DevBtn
+                icon="delete"
+                onClick={(e) => {
+                  handleDeleteModal(e?.row?.data?._id);
+                }}
+              >
+                <Button className="btn">
+                  <Tooltip title="Delete" placement="top-start" arrow>
+                    <Iconify icon="mdi:trash-outline" />
+                  </Tooltip>
                 </Button>
               </DevBtn>
             </Column>
@@ -418,6 +430,14 @@ export default function ResourcePage() {
             onRowsPerPageChange={handleChangeRowsPerPage}
           /> */}
         </Card>
+        <DeleteModal
+          deleteModal={deleteModal}
+          handleDeleteModal={handleDeleteModal}
+          deleteId={deleteId}
+          setResources={setResources}
+          setPlus={setPlus}
+          plus={plus}
+        />
       </Container>
     </>
   );
