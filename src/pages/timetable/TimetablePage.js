@@ -535,7 +535,7 @@ export default function TimetablePage() {
             <Column type="buttons" caption="Action" width={200}>
               <DevBtn onClick={(e) => navigate(`/timetable/updateTimetable/${e.row?.data?._id}`)} icon="trash">
                 <Button className="btn">
-                  <Tooltip title="Delete" placement="top-start" arrow>
+                  <Tooltip title="Edit" placement="top-start" arrow>
                     <Iconify icon="mdi:pencil" />
                   </Tooltip>
                 </Button>
