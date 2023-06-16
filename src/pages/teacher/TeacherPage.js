@@ -405,7 +405,7 @@ export default function TeacherPage() {
             />
             <RowDragging allowReordering={true} onReorder={onReorder} showDragIcons={true} />
             <Column type="buttons" caption="Action" width={200}>
-              <DevBtn onClick={(e) => navigate(`/teachers/updateTeacher/${e.row?.data?._id}`)} icon="trash">
+              <DevBtn onClick={(e) => navigate(`/teacher/updateTeacher/${e.row?.data?._id}`)} icon="trash">
                 <Button className="btn">
                   <Tooltip title="Edit" placement="top-start" arrow>
                     <Iconify icon="mdi:pencil" />
