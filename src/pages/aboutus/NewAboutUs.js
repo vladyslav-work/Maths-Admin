@@ -291,6 +291,8 @@ function NewAboutUs() {
           label="Paragraph"
           type="text"
           margin="normal"
+          multiline
+          rows={6}
         />
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
