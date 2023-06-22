@@ -9,6 +9,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewFAQ() {
   const classes = useStyles();
@@ -22,7 +24,11 @@ function NewFAQ() {
 
   const createTesti = (testi) => {
     axios
-      .post(`${API_URL}/api/FAQ`, testi)
+      .post(`${API_URL}/api/FAQ`, testi, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
       .then((res) => {
         navigate('/FAQ');
 
