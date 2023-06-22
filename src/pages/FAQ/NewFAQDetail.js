@@ -1,0 +1,242 @@
+import { toast } from 'react-toastify';
+import { Box, Button, ButtonGroup, ClickAwayListener, Container, Stack, TextField, Typography } from '@mui/material';
+import { createStyles, makeStyles } from '@mui/styles';
+import axios from 'axios';
+import { SketchPicker } from 'react-color';
+import FileBase from 'react-file-base64';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+
+import { MdCloudUpload } from 'react-icons/md';
+import { API_URL } from '../../api';
+
+function NewFAQDetail() {
+  const classes = useStyles();
+  const navigate = useNavigate();
+  const { id } = useParams();
+
+  const [FAQDetailData, setFAQDetailData] = useState({
+    bannerText: '',
+    bannerColor: '#FF5733',
+    bannerImg: '',
+  });
+
+  console.log('FAQDetailData', FAQDetailData);
+  const [background2, setBackground2] = useState('');
+  const [open, setOpen] = useState(false);
+
+  const createFAQDetailData = () => {
+    axios
+      .post(`${API_URL}/api/FAQ-detail`, FAQDetailData)
+      .then((res) => {
+        navigate('/FAQ');
+
+        toast.success('About Us created successfully.');
+      })
+      .catch((err) => console.log(err));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (FAQDetailData.bannerText === '') {
+      toast.error('Banner text is required');
+      return;
+    }
+    if (FAQDetailData.bannerColor === '') {
+      toast.error('Banner Color is required');
+      return;
+    }
+    if (FAQDetailData.bannerImg === '') {
+      toast.error('Banner Img is required');
+      return;
+    }
+
+    createFAQDetailData(FAQDetailData);
+  };
+
+  const back = (e) => {
+    e.preventDefault();
+    navigate('/FAQ');
+  };
+
+  const getBase64FromUrl = async (url) => {
+    return new Promise(async (resolve) => {
+      const data = await fetch(url);
+      const blob = await data.blob();
+      const reader = new FileReader();
+      reader.readAsDataURL(blob);
+      reader.onloadend = () => {
+        const base64data = reader.result;
+        return resolve(base64data);
+      };
+    });
+  };
+  useEffect(() => {
+    fetch(`${API_URL}/api/FAQ-detail`, {
+      method: 'GET',
+    })
+      .then((response) => response.json())
+      .then(async (result) => {
+        console.log('result ------------', result);
+        let data = {
+          bannerText: result.bannerText,
+          bannerColor: result.bannerColor,
+        };
+
+        console;
+        if (result?.bannerImg?.url) {
+          console.log('hererere');
+          data.bannerImg = await getBase64FromUrl(result?.bannerImg?.url);
+        }
+        setFAQDetailData(data);
+      })
+      .catch((error) => console.log('error', error));
+  }, [id]);
+
+  return (
+    <Container>
+      <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
+        <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
+          FAQ Details
+        </Typography>
+      </Stack>
+      <Box
+        component="form"
+        className={classes.form}
+        onSubmit={handleSubmit}
+        sx={{
+          '& > :not(style)': { m: 1, width: '' },
+        }}
+      >
+        <TextField
+          className={classes.formFields}
+          value={FAQDetailData.bannerText}
+          onChange={(e) => setFAQDetailData({ ...FAQDetailData, bannerText: e.target.value })}
+          label="Banner Text"
+          type="text"
+          margin="normal"
+        />
+        <div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
+          Choose Color
+          {open ? (
+            <div style={{ display: '-webkit-box' }}>
+              <SketchPicker
+                color={background2}
+                onChangeComplete={(color) => {
+                  setBackground2(color.hex);
+                }}
+              />
+              <ButtonGroup
+                className={classes.buttons}
+                aria-label="outlined primary button group"
+                style={{ marginLeft: '10px' }}
+              >
+                <Button
+                  onClick={(e) => {
+                    setOpen(false);
+                    setBackground2(FAQDetailData.bannerColor);
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  onClick={(e) => {
+                    setOpen(false);
+                    setFAQDetailData({ ...FAQDetailData, bannerColor: background2 });
+                  }}
+                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+                >
+                  Save
+                </Button>
+              </ButtonGroup>
+            </div>
+          ) : (
+            <Button onClick={() => setOpen(true)}>
+              <div
+                style={{
+                  width: '30px',
+                  height: '30px',
+                  borderRadius: '50%',
+                  backgroundColor: FAQDetailData.bannerColor,
+                }}
+              />
+            </Button>
+          )}
+        </div>
+        {/* <div className={classes.formFields}>
+      <img src={FAQDetailData?.img || avatar9} width='200px' height='200px' alt="preview" />
+        <div>Choose Image<br/><FileBase type="file" multiple={false} onDone={({ base64 }) => setFAQDetailData({ ...FAQDetailData, img: base64 })} /></div>
+      </div> */}
+
+        <div
+          className={classes.formFields}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            border: '2px dashed #1475cf',
+            borderRadius: '10px',
+            height: '260px',
+            width: '380px',
+          }}
+        >
+          {FAQDetailData?.bannerImg ? (
+            <img src={FAQDetailData?.bannerImg} width="200px" height="200px" alt="preview" />
+          ) : (
+            <MdCloudUpload color="#1475cf" size={60} />
+          )}
+          <div>
+            <FileBase
+              type="file"
+              id="images"
+              accept="image/*"
+              required
+              multiple={false}
+              onDone={({ base64 }) => setFAQDetailData({ ...FAQDetailData, bannerImg: base64 })}
+            />
+          </div>
+        </div>
+
+        <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
+        </ButtonGroup>
+      </Box>
+    </Container>
+  );
+}
+
+export default NewFAQDetail;
+
+const useStyles = makeStyles((theme) =>
+  createStyles({
+    form: {
+      display: 'flex',
+      flexWrap: 'wrap',
+    },
+    formFields: {
+      flexBasis: '45%',
+      margin: '10px',
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '90%',
+      },
+    },
+    textEditor: {
+      flexBasis: '91.5%',
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '90%',
+      },
+    },
+    buttons: {
+      flexBasis: '91.5%',
+      justifyContent: 'flex-end',
+    },
+  })
+);

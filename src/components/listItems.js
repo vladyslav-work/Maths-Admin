@@ -57,6 +57,22 @@ export const mainListItems = (
         <ListItemText primary="Testimonials" />
       </ListItemButton>
     </Link>
+    <Link to="/about-us">
+      <ListItemButton>
+        <ListItemIcon>
+          <HandshakeRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="About Us" />
+      </ListItemButton>
+    </Link>
+    <Link to="/FAQ">
+      <ListItemButton>
+        <ListItemIcon>
+          <HandshakeRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="FAQ" />
+      </ListItemButton>
+    </Link>
     <Link to="/teacher">
       <ListItemButton>
         <ListItemIcon>

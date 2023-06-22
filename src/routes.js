@@ -1,5 +1,5 @@
 import { Navigate, useRoutes } from 'react-router-dom';
-import Cookies from "universal-cookie";
+import Cookies from 'universal-cookie';
 
 import UserPage from './pages/users/UserPage';
 import TeacherPage from './pages/teacher/TeacherPage';
@@ -36,46 +36,51 @@ import NewEnquiry from './pages/enquiry/NewEnquiry';
 import UpdateEnquiry from './pages/enquiry/UpdateEnquiry';
 import ChangePassword from './pages/ChangePassword';
 import Settings from './pages/settings/Settings';
+import NewAboutUs from './pages/aboutus/NewAboutUs';
+import FAQPage from './pages/FAQ/FAQPage';
+import NewFAQ from './pages/FAQ/NewFAQ';
+import NewFAQDetail from './pages/FAQ/NewFAQDetail';
+import UpdateFAQ from './pages/FAQ/UpdateFAQ';
 
 // ----------------------------------------------------------------------
 
 const cookies = new Cookies();
-const token = cookies.get("TOKEN");
+const token = cookies.get('TOKEN');
 
 export default function Router() {
   const routes = useRoutes([
     {
       path: '/',
-      element: token ? <Dashboard/> : <Navigate to='/login'/>,
+      element: token ? <Dashboard /> : <Navigate to="/login" />,
       children: [
         { element: <Navigate to="/class" />, index: true },
         {
           path: '/user',
-          element: <UserPage />,   
+          element: <UserPage />,
         },
         {
           path: '/user/newUser',
-          element: <AddNewUser />,   
+          element: <AddNewUser />,
         },
         {
           path: '/user/updateUser/:id',
-          element: <UpdateUser />,   
+          element: <UpdateUser />,
         },
         {
           path: '/changePassword',
-          element: <ChangePassword />,   
+          element: <ChangePassword />,
         },
         {
           path: '/enquiry',
-          element: <EnquiryPage />,   
+          element: <EnquiryPage />,
         },
         {
           path: '/enquiry/newEnquiry',
-          element: <NewEnquiry />,   
+          element: <NewEnquiry />,
         },
         {
           path: '/enquiry/updateEnquiry/:id',
-          element: <UpdateEnquiry />,   
+          element: <UpdateEnquiry />,
         },
         {
           path: '/teacher',
@@ -97,7 +102,7 @@ export default function Router() {
           path: '/class/newClass',
           element: <NewClasses />,
         },
-      
+
         {
           path: '/class/updateClass/:id',
           element: <UpdateClasses />,
@@ -105,15 +110,14 @@ export default function Router() {
         {
           path: '/course',
           element: <CoursePage />,
-         
         },
         {
           path: '/course/newCourse',
-          element: <NewCourse/>,
+          element: <NewCourse />,
         },
         {
           path: '/course/updateCourse/:id',
-          element: <UpdateCourse/>,
+          element: <UpdateCourse />,
         },
         {
           path: '/contact',
@@ -167,20 +171,41 @@ export default function Router() {
           path: '/testimonial/updateTestimonial/:id',
           element: <UpdateTestimonial />,
         },
+
         {
           path: '/settings',
           element: <Settings />,
+        },
+        {
+          path: '/about-us',
+          element: <NewAboutUs />,
+        },
+        {
+          path: '/FAQ',
+          element: <FAQPage />,
+        },
+        {
+          path: '/FAQ/newFAQ',
+          element: <NewFAQ />,
+        },
+        {
+          path: '/FAQ/updateFAQ/:id',
+          element: <UpdateFAQ />,
+        },
+        {
+          path: '/FAQ/newFAQDetail',
+          element: <NewFAQDetail />,
         },
       ],
     },
 
     {
       path: '/login',
-      element: token ? <Navigate to='/class'/> : <LoginPage />,
+      element: token ? <Navigate to="/class" /> : <LoginPage />,
     },
     {
       path: '/register',
-      element: <RegisterPage/>,
+      element: <RegisterPage />,
     },
     {
       element: <Dashboard />,
