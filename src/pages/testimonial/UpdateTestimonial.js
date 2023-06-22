@@ -10,6 +10,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function UpdateTestimonial() {
   const classes = useStyles();
@@ -24,7 +26,15 @@ function UpdateTestimonial() {
 
   const updateTesti = (title, background, img) => {
     axios
-      .patch(`${API_URL}/api/testimonial/${id}`, { title, background, img })
+      .patch(
+        `${API_URL}/api/testimonial/${id}`,
+        { title, background, img },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         navigate('/testimonial');
       })

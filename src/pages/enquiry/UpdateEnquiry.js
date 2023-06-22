@@ -7,6 +7,8 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function UpdateEnquiry() {
   const classes = useStyles();
@@ -20,28 +22,37 @@ function UpdateEnquiry() {
       toast.error('Enquiry is required');
       return;
     }
-    axios.patch(`${API_URL}/api/enquiry/${id}`, { enquiry })
+    axios
+      .patch(
+        `${API_URL}/api/enquiry/${id}`,
+        { enquiry },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         navigate('/enquiry');
       })
       .catch((err) => console.log(err));
-  }
+  };
 
   useEffect(() => {
     fetch(`${API_URL}/api/enquiry/${id}`, {
-      method: "GET",
+      method: 'GET',
     })
       .then((response) => response.json())
       .then((result) => {
         setEnquiry(result?.enquiry);
       })
-      .catch((error) => console.log("error", error));
-  }, [id])
+      .catch((error) => console.log('error', error));
+  }, [id]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     updateEnq(enquiry);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -51,7 +62,7 @@ function UpdateEnquiry() {
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-        <Typography variant="h4" gutterBottom style={{ fontFamily: "Open Sans", fontWeight: '600' }}>
+        <Typography variant="h4" gutterBottom style={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
           Edit Enquiry
         </Typography>
       </Stack>
@@ -63,11 +74,22 @@ function UpdateEnquiry() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField className={classes.formFields} value={enquiry} onChange={(e) => setEnquiry(e.target.value)} label="Enquiry" type="text" margin="normal" />
+        <TextField
+          className={classes.formFields}
+          value={enquiry}
+          onChange={(e) => setEnquiry(e.target.value)}
+          label="Enquiry"
+          type="text"
+          margin="normal"
+        />
 
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type='submit' style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>

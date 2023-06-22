@@ -6,6 +6,8 @@ import { Toolbar, Tooltip, IconButton, Typography, OutlinedInput, InputAdornment
 // component
 import { API_URL } from '../../../api';
 import Iconify from '../../../components/iconify';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 // ----------------------------------------------------------------------
 
@@ -18,8 +20,8 @@ const StyledRoot = styled(Toolbar)(({ theme }) => ({
 
 const StyledSearch = styled(OutlinedInput)(({ theme }) => ({
   width: 240,
-  borderRadius:'30px',
-  maxHeight:50,
+  borderRadius: '30px',
+  maxHeight: 50,
   transition: theme.transitions.create(['box-shadow', 'width'], {
     easing: theme.transitions.easing.easeInOut,
     duration: theme.transitions.duration.shorter,
@@ -46,15 +48,20 @@ CourseListToolbar.propTypes = {
 
 export default function CourseListToolbar({ numSelected, filterName, onFilterName, selected, setCourses }) {
   const deleteMany = (selected) => {
-    axios.post(`${API_URL}/api/courses/deletemany`, selected)
-    .then(() => {
-      axios
-        .get(`${API_URL}/api/courses/`)
-        .then((res) => setCourses(res.data))
-        .catch((error) => console.log(error))
-    })
-    .catch((err) => console.log(err));
-  }
+    axios
+      .post(`${API_URL}/api/courses/deletemany`, selected, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
+      .then(() => {
+        axios
+          .get(`${API_URL}/api/courses/`)
+          .then((res) => setCourses(res.data))
+          .catch((error) => console.log(error));
+      })
+      .catch((err) => console.log(err));
+  };
   return (
     <StyledRoot
       sx={{

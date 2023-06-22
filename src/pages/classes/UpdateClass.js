@@ -12,6 +12,8 @@ import axios from 'axios';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function UpdateClasses() {
   const { id } = useParams();
@@ -64,7 +66,15 @@ function UpdateClasses() {
 
   const updateClass = (title, classHours, pricing, description, details, background, img) => {
     axios
-      .patch(`${API_URL}/api/classes/${id}`, { title, classHours, pricing, description, details, background, img })
+      .patch(
+        `${API_URL}/api/classes/${id}`,
+        { title, classHours, pricing, description, details, background, img },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         navigate('/class');
       })
@@ -258,7 +268,6 @@ function UpdateClasses() {
                   onClick={(e) => {
                     setOpen(false);
                     setBackground2(background);
-
                   }}
                   style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
                 >

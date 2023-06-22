@@ -10,6 +10,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function UpdateFAQ() {
   const classes = useStyles();
@@ -21,7 +23,15 @@ function UpdateFAQ() {
 
   const updateTesti = (question, answer) => {
     axios
-      .patch(`${API_URL}/api/FAQ/${id}`, { question, answer })
+      .patch(
+        `${API_URL}/api/FAQ/${id}`,
+        { question, answer },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         navigate('/FAQ');
       })

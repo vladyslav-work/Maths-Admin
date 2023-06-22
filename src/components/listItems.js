@@ -13,7 +13,10 @@ import AlternateEmailRoundedIcon from '@mui/icons-material/AlternateEmailRounded
 import HandshakeRoundedIcon from '@mui/icons-material/HandshakeRounded';
 import LocalLibraryRoundedIcon from '@mui/icons-material/LocalLibraryRounded';
 import Groups2RoundedIcon from '@mui/icons-material/Groups2Rounded';
+import QuizIcon from '@mui/icons-material/Quiz';
+import HomeIcon from '@mui/icons-material/Home';
 import MiscellaneousServicesIcon from '@mui/icons-material/MiscellaneousServices';
+import { Menu, MenuItem } from '@mui/material';
 
 export const mainListItems = (
   <>
@@ -60,19 +63,21 @@ export const mainListItems = (
     <Link to="/about-us">
       <ListItemButton>
         <ListItemIcon>
-          <HandshakeRoundedIcon />
+          <HomeIcon />
         </ListItemIcon>
         <ListItemText primary="About Us" />
       </ListItemButton>
     </Link>
+
     <Link to="/FAQ">
       <ListItemButton>
         <ListItemIcon>
-          <HandshakeRoundedIcon />
+          <QuizIcon />
         </ListItemIcon>
         <ListItemText primary="FAQ" />
       </ListItemButton>
     </Link>
+
     <Link to="/teacher">
       <ListItemButton>
         <ListItemIcon>

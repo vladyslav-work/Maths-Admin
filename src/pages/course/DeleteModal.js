@@ -4,26 +4,34 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 // mock
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setCourses, setPlus, plus }) => {
   // ** Function to delete single role
   const deleteCourse = async (id) => {
-    await axios.delete(`${API_URL}/api/courses/${id}`).then(
-      () => {
-        setPlus(plus + 1);
-      },
-      axios
-        .get(`${API_URL}/api/courses/`)
-        .then((res) => {
-          handleDeleteModal();
-          setCourses(res?.data);
-          toast.success(res?.data?.message || 'Course Deleted Successfully.');
-        })
-        .catch((error) => {
-          console.log(error);
-          handleDeleteModal();
-          toast.error(err?.response?.data?.message || 'Something went wrong');
-        })
-    );
+    await axios
+      .delete(`${API_URL}/api/courses/${id}`, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
+      .then(
+        () => {
+          setPlus(plus + 1);
+        },
+        axios
+          .get(`${API_URL}/api/courses/`)
+          .then((res) => {
+            handleDeleteModal();
+            setCourses(res?.data);
+            toast.success(res?.data?.message || 'Course Deleted Successfully.');
+          })
+          .catch((error) => {
+            console.log(error);
+            handleDeleteModal();
+            toast.error(err?.response?.data?.message || 'Something went wrong');
+          })
+      );
   };
 
   return (

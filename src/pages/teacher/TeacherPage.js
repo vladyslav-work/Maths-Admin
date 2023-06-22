@@ -218,7 +218,7 @@ export default function TeacherPage() {
         { data: data },
         {
           headers: {
-            'Content-Type': 'application/json',
+            Authorization: cookies.get('TOKEN'),
           },
         }
       )

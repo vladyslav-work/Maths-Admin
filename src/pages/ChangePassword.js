@@ -6,6 +6,7 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../api';
+import { toast } from 'react-toastify';
 
 const cookies = new Cookies();
 
@@ -17,8 +18,8 @@ function ChangePassword() {
 
   const userId = decode?.userId;
 
-  const [password, setPassword] = useState('')
-  const [newPassword, setNewPassword] = useState('')
+  const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
   const [open, setOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [userName, setUserName] = useState('');
@@ -29,48 +30,74 @@ function ChangePassword() {
   const handleClose = () => setModalOpen(false);
 
   const checkPassword = (userId, password) => {
-    axios.post(`${API_URL}/api/auth/passwordCheck`, {userId, password})
-    .then((res) => {
-      if(res?.data?.message === "Password matched"){
-        setOpen(true)
-      } else {
-        setModalOpen(true)
-        setError(res?.data?.message)
-      }
-    })
-  }
+    axios
+      .post(
+        `${API_URL}/api/auth/passwordCheck`,
+        { userId, password },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
+      .then((res) => {
+        if (res?.data?.message === 'Password matched') {
+          setOpen(true);
+        } else {
+          setModalOpen(true);
+          setError(res?.data?.message);
+        }
+      });
+  };
   const handleCheck = (e) => {
     e.preventDefault();
-    checkPassword(userId, password)
-  }
+    if (password === '') {
+      toast.error('Password is required');
+      return;
+    }
+    checkPassword(userId, password);
+  };
 
   useEffect(() => {
-    fetch(`${API_URL}/api/auth/${userId}`,{
-      method: "GET",
+    fetch(`${API_URL}/api/auth/${userId}`, {
+      method: 'GET',
     })
-    .then((response) => response.json())
-    .then((result) => {
+      .then((response) => response.json())
+      .then((result) => {
         setUserName(result?.userName);
         setEmail(result?.email);
         setImage(result?.img);
         setStatus(result?.status);
       })
-    .catch((error) => console.log("error", error));
-  }, [userId])
+      .catch((error) => console.log('error', error));
+  }, [userId]);
 
   const updatePassword = (userName, email, password, img, status) => {
-    axios.post(`${API_URL}/api/auth/updatePassword/${userId}`, {userName, email, password, img, status})
-    .then((res) => {
-      navigate('/class')
-    })
-    .catch((err) => {
-      console.log(err)
-    })
-  }
+    axios
+      .post(
+        `${API_URL}/api/auth/updatePassword/${userId}`,
+        { userName, email, password, img, status },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
+      .then((res) => {
+        navigate('/class');
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
   const handleSubmit = (e) => {
     e.preventDefault();
-    updatePassword(userName, email ,newPassword, img, status)
-  }
+    if (newPassword === '') {
+      toast.error('New Password is required');
+      return;
+    }
+    updatePassword(userName, email, newPassword, img, status);
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -91,7 +118,7 @@ function ChangePassword() {
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-        <Typography variant="h4" gutterBottom sx={{ fontFamily:'Open Sans', fontWeight:'600'}}>
+        <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
           Change Password
         </Typography>
       </Stack>
@@ -103,33 +130,53 @@ function ChangePassword() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        {!open ? 
-        <>
-          <TextField className={classes.formFields} value={password} onChange={(e) => setPassword(e.target.value)} label="Old Password" type="text" margin="normal" />
-          <Button variant="contained" onClick={handleCheck}  style={{fontFamily:"Open Sans", minWidth:"90px"}}>Check</Button>
-        </>
-        : 
-        <>
-          <TextField className={classes.formFields} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} label="New Password" type="text" margin="normal" />
-        </>
-        }
+        {!open ? (
+          <>
+            <TextField
+              className={classes.formFields}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              label="Old Password"
+              type="text"
+              margin="normal"
+            />
+            <Button variant="contained" onClick={handleCheck} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+              Check
+            </Button>
+          </>
+        ) : (
+          <>
+            <TextField
+              className={classes.formFields}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              label="New Password"
+              type="text"
+              margin="normal"
+            />
+          </>
+        )}
         {modalOpen ? (
-        <Modal
-          open={modalOpen}
-          onClose={handleClose}
-          aria-labelledby="modal-modal-title"
-          aria-describedby="modal-modal-description"
-        >
-          <Box sx={style}>
-            <Alert severity="error">{error}</Alert>
-          </Box>
-        </Modal>
-      ) : (
-        ''
-      )}
+          <Modal
+            open={modalOpen}
+            onClose={handleClose}
+            aria-labelledby="modal-modal-title"
+            aria-describedby="modal-modal-description"
+          >
+            <Box sx={style}>
+              <Alert severity="error">{error}</Alert>
+            </Box>
+          </Modal>
+        ) : (
+          ''
+        )}
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)}  style={{fontFamily:"Open Sans", minWidth:"90px"}}>Back</Button>
-          <Button variant="contained" type='submit'  style={{fontFamily:"Open Sans", minWidth:"90px"}}>Update</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Update
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>

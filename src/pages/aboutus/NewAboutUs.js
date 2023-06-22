@@ -20,6 +20,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import { useEffect } from 'react';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewAboutUs() {
   const classes = useStyles();
@@ -40,7 +42,11 @@ function NewAboutUs() {
 
   const createAboutData = () => {
     axios
-      .post(`${API_URL}/api/about-us`, aboutData)
+      .post(`${API_URL}/api/about-us`, aboutData, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
       .then((res) => {
         // navigate('/aboutDatamonial');
 

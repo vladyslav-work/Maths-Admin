@@ -1,13 +1,15 @@
 import { toast } from 'react-toastify';
 import { Box, Button, ButtonGroup, ClickAwayListener, Container, Stack, TextField, Typography } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
-import { SketchPicker } from "react-color";
+import { SketchPicker } from 'react-color';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function UpdateResource() {
   const { id } = useParams();
@@ -17,23 +19,31 @@ function UpdateResource() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
-  const [background, setBackground] = useState('')
+  const [background, setBackground] = useState('');
   const [background2, setBackground2] = useState('');
-
 
   const [open, setOpen] = useState(false);
 
   const updateInterest = (title, description, longDescription, background) => {
-    axios.patch(`${API_URL}/api/resources/${id}`, { title, description, longDescription, background })
+    axios
+      .patch(
+        `${API_URL}/api/resources/${id}`,
+        { title, description, longDescription, background },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         navigate('/resource');
       })
-      .catch((err) => console.log("err-", err));
-  }
+      .catch((err) => console.log('err-', err));
+  };
 
   useEffect(() => {
     fetch(`${API_URL}/api/resources/${id}`, {
-      method: "GET",
+      method: 'GET',
     })
       .then((response) => response.json())
       .then((result) => {
@@ -43,8 +53,8 @@ function UpdateResource() {
         setBackground(result?.background);
         setBackground2(result?.background);
       })
-      .catch((error) => console.log("error", error));
-  }, [id])
+      .catch((error) => console.log('error', error));
+  }, [id]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -63,7 +73,7 @@ function UpdateResource() {
       return;
     }
     updateInterest(title, description, longDescription, background);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -72,7 +82,7 @@ function UpdateResource() {
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
-        <Typography variant="h4" gutterBottom style={{ fontFamily: "Open Sans", fontWeight: '600' }}>
+        <Typography variant="h4" gutterBottom style={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
           New Resource
         </Typography>
       </Stack>
@@ -84,13 +94,20 @@ function UpdateResource() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField className={classes.formFields} value={title} onChange={(e) => setTitle(e.target.value)} label="Title" type="text" margin="normal" />
+        <TextField
+          className={classes.formFields}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          label="Title"
+          type="text"
+          margin="normal"
+        />
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Front Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Front Description</p>
           {description !== '' ? <QuillEditor value={description} setDesc={setDescription} /> : ''}
         </div>
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Description</p>
           {longDescription !== '' ? <QuillEditor value={longDescription} setDesc={setLongDescription} /> : ''}
         </div>
         <div className={classes.formFields} style={{ fontFamily: 'Open Sans' }}>
@@ -109,7 +126,7 @@ function UpdateResource() {
               <div style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: background }} />
             </Button>
           } */}
-            {open ? (
+          {open ? (
             <div style={{ display: '-webkit-box' }}>
               <SketchPicker
                 color={background2}
@@ -126,7 +143,6 @@ function UpdateResource() {
                   onClick={(e) => {
                     setOpen(false);
                     setBackground2(background);
-
                   }}
                   style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
                 >
@@ -151,8 +167,12 @@ function UpdateResource() {
           )}
         </div>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type='submit' style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>

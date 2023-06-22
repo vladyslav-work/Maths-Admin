@@ -23,6 +23,8 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import { Fragment } from 'react';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewClasses() {
   const classes = useStyles();
@@ -72,7 +74,15 @@ function NewClasses() {
 
   const createClass = ({ title, classHours, pricing, description, details, background, img }) => {
     axios
-      .post(`${API_URL}/api/classes`, { title, classHours, pricing, description, details, background, img })
+      .post(
+        `${API_URL}/api/classes`,
+        { title, classHours, pricing, description, details, background, img },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         navigate('/class');
       })

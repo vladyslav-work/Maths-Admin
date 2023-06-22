@@ -50,6 +50,8 @@ import {
   Button as DevBtn,
 } from 'devextreme-react/data-grid';
 import { DeleteModal } from './DeleteModal';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -218,7 +220,7 @@ export default function ResourcePage() {
         { data: data },
         {
           headers: {
-            'Content-Type': 'application/json',
+            Authorization: cookies.get('TOKEN'),
           },
         }
       )

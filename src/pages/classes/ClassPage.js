@@ -226,7 +226,7 @@ export default function ClassPage() {
         { data: data },
         {
           headers: {
-            'Content-Type': 'application/json',
+            Authorization: cookies.get('TOKEN'),
           },
         }
       )

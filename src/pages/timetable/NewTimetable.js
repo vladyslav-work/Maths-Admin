@@ -6,6 +6,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewTimetable() {
   const classes = useStyles();
@@ -15,7 +17,11 @@ function NewTimetable() {
 
   const createTimetable = (timetable) => {
     axios
-      .post(`${API_URL}/api/timetable`, timetable)
+      .post(`${API_URL}/api/timetable`, timetable, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
       .then((res) => {
         navigate('/timetable');
       })

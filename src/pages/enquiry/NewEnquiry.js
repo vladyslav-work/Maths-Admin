@@ -6,6 +6,8 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewEnquiry() {
   const classes = useStyles();
@@ -14,12 +16,21 @@ function NewEnquiry() {
   const [enq, setEnq] = useState('');
 
   const createEnq = (enquiry) => {
-    axios.post(`${API_URL}/api/enquiry`, { enquiry })
+    axios
+      .post(
+        `${API_URL}/api/enquiry`,
+        { enquiry },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
-        navigate('/enquiry')
+        navigate('/enquiry');
       })
       .catch((err) => console.log(err));
-  }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -28,7 +39,7 @@ function NewEnquiry() {
       return;
     }
     createEnq(enq);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -50,11 +61,22 @@ function NewEnquiry() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField className={classes.formFields} value={enq} onChange={(e) => setEnq(e.target.value)} label="Enquiry" type="text" margin="normal" />
+        <TextField
+          className={classes.formFields}
+          value={enq}
+          onChange={(e) => setEnq(e.target.value)}
+          label="Enquiry"
+          type="text"
+          margin="normal"
+        />
 
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type='submit' style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Add</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Add
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>

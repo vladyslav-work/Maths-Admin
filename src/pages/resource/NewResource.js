@@ -8,6 +8,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewResource() {
   const classes = useStyles();
@@ -22,7 +24,15 @@ function NewResource() {
 
   const createResource = (title, description, longDescription, background) => {
     axios
-      .post(`${API_URL}/api/resources`, { title, description, longDescription, background })
+      .post(
+        `${API_URL}/api/resources`,
+        { title, description, longDescription, background },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         navigate('/resource');
       })

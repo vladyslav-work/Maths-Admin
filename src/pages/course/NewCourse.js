@@ -1,4 +1,4 @@
-import { toast } from "react-toastify"
+import { toast } from 'react-toastify';
 import { Box, Button, ButtonGroup, Container, Stack, TextField, Typography } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
@@ -6,9 +6,11 @@ import FileBase from 'react-file-base64';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { MdCloudUpload } from 'react-icons/md'
+import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
-import QuillEditor from "../../utils/QuillEditor";
+import QuillEditor from '../../utils/QuillEditor';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewCourse() {
   const classes = useStyles();
@@ -25,12 +27,21 @@ function NewCourse() {
   const [img, setImg] = useState('');
 
   const createCourse = (title, description, longDescription, date, time, cost, location, bookinglink, img) => {
-    axios.post(`${API_URL}/api/courses`, { title, description, longDescription, date, time, cost, location, bookinglink, img })
+    axios
+      .post(
+        `${API_URL}/api/courses`,
+        { title, description, longDescription, date, time, cost, location, bookinglink, img },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
-        navigate('/course')
+        navigate('/course');
       })
       .catch((err) => console.log(err));
-  }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -55,7 +66,6 @@ function NewCourse() {
       return;
     }
 
-
     if (description.length === 0) {
       toast.error('Front description is required');
       return;
@@ -69,7 +79,7 @@ function NewCourse() {
       return;
     }
     createCourse(title, description, longDescription, date, time, cost, location, bookinglink, img);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -91,37 +101,106 @@ function NewCourse() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField className={classes.formFields} sx={{ fontFamily: 'Open Sans', fontWeight: '400' }} value={title} onChange={(e) => setTitle(e.target.value)} label="Title" type="text" margin="normal" />
-        <TextField className={classes.formFields} sx={{ fontFamily: 'Open Sans', fontWeight: '400' }} value={date} onChange={(e) => setDate(e.target.value)} label="Date" type="text" margin="normal" />
-        <TextField className={classes.formFields} sx={{ fontFamily: 'Open Sans', fontWeight: '400' }} value={time} onChange={(e) => setTime(e.target.value)} label="Time" type="text" margin="normal" />
-        <TextField className={classes.formFields} sx={{ fontFamily: 'Open Sans', fontWeight: '400' }} value={cost} onChange={(e) => setCost(e.target.value)} label="Cost" type="text" margin="normal" />
-        <TextField className={classes.formFields} sx={{ fontFamily: 'Open Sans', fontWeight: '400' }} value={location} onChange={(e) => setLocation(e.target.value)} label="Location" type="text" margin="normal" />
-        <TextField className={classes.formFields} sx={{ fontFamily: 'Open Sans', fontWeight: '400' }} value={bookinglink} onChange={(e) => setBookinglink(e.target.value)} label="Booking Link" type="text" margin="normal" />
+        <TextField
+          className={classes.formFields}
+          sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          label="Title"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          label="Date"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+          value={time}
+          onChange={(e) => setTime(e.target.value)}
+          label="Time"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+          value={cost}
+          onChange={(e) => setCost(e.target.value)}
+          label="Cost"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          label="Location"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+          value={bookinglink}
+          onChange={(e) => setBookinglink(e.target.value)}
+          label="Booking Link"
+          type="text"
+          margin="normal"
+        />
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Front Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Front Description</p>
           <QuillEditor value={description} setDesc={setDescription} />
         </div>
         <div className={classes.textEditor}>
-          <p style={{ margin: "5px 0px", fontFamily: "Open Sans" }}>Description</p>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Description</p>
           <QuillEditor value={longDescription} setDesc={setLongDescription} />
         </div>
 
-        <div className={classes.formFields}
-          style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', border: '2px dashed #1475cf', borderRadius: '10px', height: '260px', width: '380px' }}
+        <div
+          className={classes.formFields}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            border: '2px dashed #1475cf',
+            borderRadius: '10px',
+            height: '260px',
+            width: '380px',
+          }}
         >
-          {img ?
-            <img src={img} width='200px' height='200px' alt="preview" />
-            :
-            <MdCloudUpload color='#1475cf' size={60} />
-          }
+          {img ? (
+            <img src={img} width="200px" height="200px" alt="preview" />
+          ) : (
+            <MdCloudUpload color="#1475cf" size={60} />
+          )}
           <div>
-            <FileBase type="file" id="images" accept="image/*" required multiple={false} onDone={({ base64 }) => setImg(base64)} />
+            <FileBase
+              type="file"
+              id="images"
+              accept="image/*"
+              required
+              multiple={false}
+              onDone={({ base64 }) => setImg(base64)}
+            />
           </div>
         </div>
 
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type='submit' style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>

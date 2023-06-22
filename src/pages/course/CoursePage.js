@@ -50,6 +50,8 @@ import {
 } from 'devextreme-react/data-grid';
 import { toast } from 'react-toastify';
 import { DeleteModal } from './DeleteModal';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -222,7 +224,7 @@ export default function CoursePage() {
         { data: data },
         {
           headers: {
-            'Content-Type': 'application/json',
+            Authorization: cookies.get('TOKEN'),
           },
         }
       )

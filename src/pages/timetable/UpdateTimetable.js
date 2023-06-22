@@ -1,11 +1,13 @@
-import { toast } from "react-toastify"
-import { Box, Button, ButtonGroup, Container, Stack, TextField, Typography } from "@mui/material"
-import { createStyles, makeStyles } from "@mui/styles"
-import axios from "axios";
-import React, { useEffect, useState } from "react"
-import { useNavigate, useParams } from "react-router-dom";
+import { toast } from 'react-toastify';
+import { Box, Button, ButtonGroup, Container, Stack, TextField, Typography } from '@mui/material';
+import { createStyles, makeStyles } from '@mui/styles';
+import axios from 'axios';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function UpdateTimetable() {
   const classes = useStyles();
@@ -17,16 +19,25 @@ function UpdateTimetable() {
   const navigate = useNavigate();
 
   const updateTimetable = (tutoringClass, day, time) => {
-    axios.patch(`${API_URL}/api/timetable/${id}`, { tutoringClass, day, time })
+    axios
+      .patch(
+        `${API_URL}/api/timetable/${id}`,
+        { tutoringClass, day, time },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
-        navigate('/timetable')
+        navigate('/timetable');
       })
       .catch((err) => console.log(err));
-  }
+  };
 
   useEffect(() => {
     fetch(`${API_URL}/api/timetable/${id}`, {
-      method: "GET",
+      method: 'GET',
     })
       .then((response) => response.json())
       .then((result) => {
@@ -34,8 +45,8 @@ function UpdateTimetable() {
         setDay(result?.day);
         setTime(result?.time);
       })
-      .catch((error) => console.log("error", error));
-  }, [id])
+      .catch((error) => console.log('error', error));
+  }, [id]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -53,12 +64,12 @@ function UpdateTimetable() {
       return;
     }
     updateTimetable(tutoringClass, day, time);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
-    navigate('/timetable')
-  }
+    navigate('/timetable');
+  };
 
   return (
     <Container>
@@ -72,7 +83,7 @@ function UpdateTimetable() {
         onSubmit={handleSubmit}
         className={classes.form}
         sx={{
-          "& > :not(style)": { m: 1, width: "" },
+          '& > :not(style)': { m: 1, width: '' },
         }}
       >
         <TextField
@@ -100,8 +111,12 @@ function UpdateTimetable() {
           margin="normal"
         />
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type="submit" style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>
@@ -113,19 +128,19 @@ export default UpdateTimetable;
 const useStyles = makeStyles((theme) =>
   createStyles({
     form: {
-      display: "flex",
-      flexWrap: "wrap",
+      display: 'flex',
+      flexWrap: 'wrap',
     },
     formFields: {
-      flexBasis: "45%",
-      margin: "10px",
-      [theme.breakpoints.down("sm")]: {
-        flexBasis: "90%",
+      flexBasis: '45%',
+      margin: '10px',
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '90%',
       },
     },
     buttons: {
-      flexBasis: "91.5%",
-      justifyContent: 'flex-end'
+      flexBasis: '91.5%',
+      justifyContent: 'flex-end',
     },
   })
 );

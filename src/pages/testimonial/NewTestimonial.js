@@ -9,6 +9,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function NewTestimonial() {
   const classes = useStyles();
@@ -20,7 +22,11 @@ function NewTestimonial() {
 
   const createTesti = (testi) => {
     axios
-      .post(`${API_URL}/api/testimonial`, testi)
+      .post(`${API_URL}/api/testimonial`, testi, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
       .then((res) => {
         navigate('/testimonial');
       })

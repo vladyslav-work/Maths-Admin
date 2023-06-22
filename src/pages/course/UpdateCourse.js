@@ -1,4 +1,4 @@
-import { toast } from "react-toastify"
+import { toast } from 'react-toastify';
 import { Box, Button, ButtonGroup, Container, Stack, TextField, Typography } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
@@ -6,10 +6,11 @@ import FileBase from 'react-file-base64';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { MdCloudUpload } from 'react-icons/md'
+import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
-import QuillEditor from "../../utils/QuillEditor";
-
+import QuillEditor from '../../utils/QuillEditor';
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 
 function UpdateCourse() {
   const { id } = useParams();
@@ -27,12 +28,21 @@ function UpdateCourse() {
   const [img, setImg] = useState('');
 
   const updateCourse = (title, description, longDescription, date, time, cost, location, bookinglink, img) => {
-    axios.patch(`${API_URL}/api/courses/${id}`, { title, description, longDescription, date, time, cost, location, bookinglink, img })
+    axios
+      .patch(
+        `${API_URL}/api/courses/${id}`,
+        { title, description, longDescription, date, time, cost, location, bookinglink, img },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
-        navigate('/course')
+        navigate('/course');
       })
       .catch((err) => console.log(err));
-  }
+  };
 
   const getBase64FromUrl = async (url) => {
     const data = await fetch(url);
@@ -44,17 +54,17 @@ function UpdateCourse() {
         const base64data = reader.result;
         resolve(base64data);
         setImg(base64data);
-      }
+      };
     });
-  }
+  };
 
   useEffect(() => {
     fetch(`${API_URL}/api/courses/${id}`, {
-      method: "GET",
+      method: 'GET',
     })
       .then((response) => response.json())
       .then((result) => {
-        console.log(result)
+        console.log(result);
         setTitle(result?.title);
         setDescription(result?.description);
         setLongDescription(result?.longDescription);
@@ -65,10 +75,10 @@ function UpdateCourse() {
         setBookinglink(result?.bookinglink);
         setDate(result?.date);
         // setImg(result?.img)
-        getBase64FromUrl(result?.img?.url)
+        getBase64FromUrl(result?.img?.url);
       })
-      .catch((error) => console.log("error", error));
-  }, [id])
+      .catch((error) => console.log('error', error));
+  }, [id]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -93,7 +103,6 @@ function UpdateCourse() {
       return;
     }
 
-
     if (description.length === 0) {
       toast.error('Front description is required');
       return;
@@ -107,7 +116,7 @@ function UpdateCourse() {
       return;
     }
     updateCourse(title, description, longDescription, date, time, cost, location, bookinglink, img);
-  }
+  };
 
   const back = (e) => {
     e.preventDefault();
@@ -128,41 +137,100 @@ function UpdateCourse() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField className={classes.formFields} value={title} onChange={(e) => setTitle(e.target.value)} label="Title" type="text" margin="normal" />
-        <TextField className={classes.formFields} value={date} onChange={(e) => setDate(e.target.value)} label="Date" type="text" margin="normal" />
-        <TextField className={classes.formFields} value={time} onChange={(e) => setTime(e.target.value)} label="Time" type="text" margin="normal" />
-        <TextField className={classes.formFields} value={cost} onChange={(e) => setCost(e.target.value)} label="Cost" type="text" margin="normal" />
-        <TextField className={classes.formFields} value={location} onChange={(e) => setLocation(e.target.value)} label="Location" type="text" margin="normal" />
-        <TextField className={classes.formFields} value={bookinglink} onChange={(e) => setBookinglink(e.target.value)} label="Booking Link" type="text" margin="normal" />
+        <TextField
+          className={classes.formFields}
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          label="Title"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          label="Date"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={time}
+          onChange={(e) => setTime(e.target.value)}
+          label="Time"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={cost}
+          onChange={(e) => setCost(e.target.value)}
+          label="Cost"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          label="Location"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={bookinglink}
+          onChange={(e) => setBookinglink(e.target.value)}
+          label="Booking Link"
+          type="text"
+          margin="normal"
+        />
         <div className={classes.textEditor}>
           Description
-          {description !== '' ?
-            <QuillEditor value={description} setDesc={setDescription} />
-            : ''}
+          {description !== '' ? <QuillEditor value={description} setDesc={setDescription} /> : ''}
         </div>
         <div className={classes.textEditor}>
           Long Description
-          {longDescription !== '' ?
-            <QuillEditor value={longDescription} setDesc={setLongDescription} />
-            : ''}
+          {longDescription !== '' ? <QuillEditor value={longDescription} setDesc={setLongDescription} /> : ''}
         </div>
 
-        <div className={classes.formFields}
-          style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', border: '2px dashed #1475cf', borderRadius: '10px', height: '260px', width: '380px' }}
+        <div
+          className={classes.formFields}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            border: '2px dashed #1475cf',
+            borderRadius: '10px',
+            height: '260px',
+            width: '380px',
+          }}
         >
-          {img ?
-            <img src={img} width='200px' height='200px' alt="preview" />
-            :
-            <MdCloudUpload color='#1475cf' size={60} />
-          }
+          {img ? (
+            <img src={img} width="200px" height="200px" alt="preview" />
+          ) : (
+            <MdCloudUpload color="#1475cf" size={60} />
+          )}
           <div>
-            <FileBase type="file" id="images" accept="image/*" required multiple={false} onDone={({ base64 }) => setImg(base64)} />
+            <FileBase
+              type="file"
+              id="images"
+              accept="image/*"
+              required
+              multiple={false}
+              onDone={({ base64 }) => setImg(base64)}
+            />
           </div>
         </div>
 
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type='submit' style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Publish</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Publish
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>
