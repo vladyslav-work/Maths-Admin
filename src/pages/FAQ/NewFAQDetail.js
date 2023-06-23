@@ -1,5 +1,15 @@
 import { toast } from 'react-toastify';
-import { Box, Button, ButtonGroup, ClickAwayListener, Container, Stack, TextField, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  ButtonGroup,
+  CircularProgress,
+  ClickAwayListener,
+  Container,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
 import { SketchPicker } from 'react-color';
@@ -19,14 +29,18 @@ function NewFAQDetail() {
 
   const [FAQDetailData, setFAQDetailData] = useState({
     bannerText: '',
+    faqHead: '',
+    faqSubHead: '',
     bannerColor: '#FF5733',
     bannerImg: '',
   });
 
   const [background2, setBackground2] = useState('');
   const [open, setOpen] = useState(false);
+  // const [loader, setLoader] = useState(false);
 
   const createFAQDetailData = () => {
+    // setLoader(true);
     axios
       .post(`${API_URL}/api/FAQ-detail`, FAQDetailData, {
         headers: {
@@ -36,15 +50,24 @@ function NewFAQDetail() {
       .then((res) => {
         navigate('/FAQ');
 
-        toast.success('About Us created successfully.');
+        toast.success('FAQ Details created successfully.');
       })
       .catch((err) => console.log(err));
+    // setLoader(false);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (FAQDetailData.bannerText === '') {
       toast.error('Banner text is required');
+      return;
+    }
+    if (FAQDetailData.faqHead === '') {
+      toast.error('FAQ Head is required');
+      return;
+    }
+    if (FAQDetailData.faqSubHead === '') {
+      toast.error('FAQ Sub Head is required');
       return;
     }
     if (FAQDetailData.bannerColor === '') {
@@ -84,6 +107,8 @@ function NewFAQDetail() {
       .then(async (result) => {
         let data = {
           bannerText: result.bannerText,
+          faqHead: result.faqHead,
+          faqSubHead: result.faqSubHead,
           bannerColor: result.bannerColor,
         };
 
@@ -97,6 +122,9 @@ function NewFAQDetail() {
 
   return (
     <Container>
+      {/* {loader == true ?  */}
+      {/* <CircularProgress style={{ zIndex: 1000000, position: 'fixed' }} /> */}
+      {/* : ''} */}
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
         <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
           FAQ Details
@@ -115,6 +143,22 @@ function NewFAQDetail() {
           value={FAQDetailData.bannerText}
           onChange={(e) => setFAQDetailData({ ...FAQDetailData, bannerText: e.target.value })}
           label="Banner Text"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={FAQDetailData.faqHead}
+          onChange={(e) => setFAQDetailData({ ...FAQDetailData, faqHead: e.target.value })}
+          label="FAQ Head"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={FAQDetailData.faqSubHead}
+          onChange={(e) => setFAQDetailData({ ...FAQDetailData, faqSubHead: e.target.value })}
+          label="FAQ Sub Head"
           type="text"
           margin="normal"
         />

@@ -8,8 +8,6 @@ import ThemeProvider from './theme';
 // components
 import ScrollToTop from './components/scroll-to-top';
 
-
-
 // ----------------------------------------------------------------------
 
 export default function App() {
@@ -26,7 +24,7 @@ export default function App() {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-      />    
+      />
     </ThemeProvider>
   );
 }

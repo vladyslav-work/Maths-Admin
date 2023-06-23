@@ -67,7 +67,6 @@ function UpdateTeacher() {
       })
       .catch((error) => console.log('error', error));
   }, [id]);
-  console.log('img   --- ', img);
 
   const handleSubmit = (e) => {
     e.preventDefault();

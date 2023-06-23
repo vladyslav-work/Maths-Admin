@@ -109,7 +109,6 @@ function NewAboutUs() {
     })
       .then((response) => response.json())
       .then(async (result) => {
-        console.log('result ------------', result);
         let data = {
           bannerText: result.bannerText,
           bannerColor: result.bannerColor,
