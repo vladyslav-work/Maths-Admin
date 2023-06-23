@@ -10,6 +10,7 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateCourse() {
@@ -27,8 +28,9 @@ function UpdateCourse() {
   const [bookinglink, setBookinglink] = useState('');
   const [img, setImg] = useState('');
 
-  const updateCourse = (title, description, longDescription, date, time, cost, location, bookinglink, img) => {
-    axios
+  const updateCourse = async (title, description, longDescription, date, time, cost, location, bookinglink, img) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/courses/${id}`,
         { title, description, longDescription, date, time, cost, location, bookinglink, img },
@@ -42,6 +44,7 @@ function UpdateCourse() {
         navigate('/course');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const getBase64FromUrl = async (url) => {

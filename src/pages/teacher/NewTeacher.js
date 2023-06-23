@@ -10,6 +10,7 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewTeacher() {
@@ -22,8 +23,9 @@ function NewTeacher() {
 
   const navigate = useNavigate();
 
-  const createTeacher = (name, frontDescription, longDescription, img) => {
-    axios
+  const createTeacher = async (name, frontDescription, longDescription, img) => {
+    showLoader(true);
+    await axios
       .post(
         `${API_URL}/api/teachers`,
         { name, frontDescription, longDescription, img },
@@ -37,6 +39,7 @@ function NewTeacher() {
         navigate('/teacher');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {

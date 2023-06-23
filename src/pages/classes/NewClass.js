@@ -24,6 +24,7 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import { Fragment } from 'react';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewClasses() {
@@ -72,8 +73,9 @@ function NewClasses() {
     setPricing(newPricingValues);
   };
 
-  const createClass = ({ title, classHours, pricing, description, details, background, img }) => {
-    axios
+  const createClass = async ({ title, classHours, pricing, description, details, background, img }) => {
+    showLoader(true);
+    await axios
       .post(
         `${API_URL}/api/classes`,
         { title, classHours, pricing, description, details, background, img },
@@ -87,6 +89,7 @@ function NewClasses() {
         navigate('/class');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {
@@ -129,7 +132,7 @@ function NewClasses() {
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
         <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
-          New Class
+          New Class1
         </Typography>
       </Stack>
       <Box

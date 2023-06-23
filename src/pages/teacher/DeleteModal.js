@@ -6,9 +6,11 @@ import Cookies from 'universal-cookie';
 const cookies = new Cookies();
 // mock
 import { API_URL } from '../../api';
+import showLoader from 'src/components/loader';
 export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTeachers, setPlus, plus }) => {
   // ** Function to delete single role
   const deleteTeacher = async (id) => {
+    showLoader(true);
     await axios
       .delete(`${API_URL}/api/teachers/${id}`, {
         headers: {
@@ -32,6 +34,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTeach
             toast.error(err?.response?.data?.message || 'Something went wrong');
           })
       );
+    showLoader(false);
   };
 
   return (

@@ -11,6 +11,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateTestimonial() {
@@ -24,8 +25,9 @@ function UpdateTestimonial() {
   const [img, setImg] = useState('');
   const [open, setOpen] = useState(false);
 
-  const updateTesti = (title, background, img) => {
-    axios
+  const updateTesti = async (title, background, img) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/testimonial/${id}`,
         { title, background, img },
@@ -39,6 +41,7 @@ function UpdateTestimonial() {
         navigate('/testimonial');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const getBase64FromUrl = async (url) => {

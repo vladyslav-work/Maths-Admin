@@ -1,19 +1,20 @@
 import { toast } from 'react-toastify';
-import { Alert, Box, Button, ButtonGroup, Container, Modal, Stack, TextField, Typography } from "@mui/material"
-import { createStyles, makeStyles } from "@mui/styles"
-import axios from "axios";
-import React, { useState } from "react"
-import { useNavigate } from "react-router-dom";
+import { Alert, Box, Button, ButtonGroup, Container, Modal, Stack, TextField, Typography } from '@mui/material';
+import { createStyles, makeStyles } from '@mui/styles';
+import axios from 'axios';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
-
+import Cookies from 'universal-cookie';
+const cookies = new Cookies();
 function AddNewUser() {
   const classes = useStyles();
   const navigate = useNavigate();
 
-  const [userName, setUserName] = useState('')
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [userName, setUserName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
@@ -32,9 +33,18 @@ function AddNewUser() {
       toast.error('Password is required');
       return;
     }
-    axios.post(`${API_URL}/api/auth/register`, { userName, email, password })
+    axios
+      .post(
+        `${API_URL}/api/auth/register`,
+        { userName, email, password },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
-        navigate('/user')
+        navigate('/user');
       })
       .catch((err) => {
         console.log(err);
@@ -56,8 +66,8 @@ function AddNewUser() {
 
   const back = (e) => {
     e.preventDefault();
-    navigate('/user')
-  }
+    navigate('/user');
+  };
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
@@ -70,7 +80,7 @@ function AddNewUser() {
         onSubmit={handleClick}
         className={classes.form}
         sx={{
-          "& > :not(style)": { m: 1, width: "" },
+          '& > :not(style)': { m: 1, width: '' },
         }}
       >
         <TextField
@@ -112,8 +122,12 @@ function AddNewUser() {
           ''
         )}
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
-          <Button onClick={(e) => back(e)} style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Back</Button>
-          <Button variant="contained" type="submit" style={{ fontFamily: "Open Sans", minWidth: "90px" }}>Create</Button>
+          <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Back
+          </Button>
+          <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+            Create
+          </Button>
         </ButtonGroup>
       </Box>
     </Container>
@@ -125,19 +139,19 @@ export default AddNewUser;
 const useStyles = makeStyles((theme) =>
   createStyles({
     form: {
-      display: "flex",
-      flexWrap: "wrap",
+      display: 'flex',
+      flexWrap: 'wrap',
     },
     formFields: {
-      flexBasis: "45%",
-      margin: "10px",
-      [theme.breakpoints.down("sm")]: {
-        flexBasis: "90%",
+      flexBasis: '45%',
+      margin: '10px',
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '90%',
       },
     },
     buttons: {
-      flexBasis: "91.5%",
-      justifyContent: 'flex-end'
+      flexBasis: '91.5%',
+      justifyContent: 'flex-end',
     },
   })
 );

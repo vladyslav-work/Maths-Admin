@@ -7,6 +7,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateTimetable() {
@@ -18,8 +19,9 @@ function UpdateTimetable() {
 
   const navigate = useNavigate();
 
-  const updateTimetable = (tutoringClass, day, time) => {
-    axios
+  const updateTimetable = async (tutoringClass, day, time) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/timetable/${id}`,
         { tutoringClass, day, time },
@@ -33,6 +35,7 @@ function UpdateTimetable() {
         navigate('/timetable');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   useEffect(() => {

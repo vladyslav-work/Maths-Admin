@@ -21,6 +21,7 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import { useEffect } from 'react';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewAboutUs() {
@@ -40,8 +41,9 @@ function NewAboutUs() {
   const [background2, setBackground2] = useState('');
   const [open, setOpen] = useState(false);
 
-  const createAboutData = () => {
-    axios
+  const createAboutData = async () => {
+    showLoader(true);
+    await axios
       .post(`${API_URL}/api/about-us`, aboutData, {
         headers: {
           Authorization: cookies.get('TOKEN'),
@@ -53,6 +55,7 @@ function NewAboutUs() {
         toast.success('About Us created successfully.');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {

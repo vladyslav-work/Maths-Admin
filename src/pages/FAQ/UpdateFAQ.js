@@ -11,6 +11,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateFAQ() {
@@ -21,8 +22,9 @@ function UpdateFAQ() {
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
 
-  const updateTesti = (question, answer) => {
-    axios
+  const updateTesti = async (question, answer) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/FAQ/${id}`,
         { question, answer },
@@ -36,6 +38,7 @@ function UpdateFAQ() {
         navigate('/FAQ');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   useEffect(() => {

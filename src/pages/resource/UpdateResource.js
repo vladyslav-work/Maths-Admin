@@ -9,6 +9,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateResource() {
@@ -24,8 +25,9 @@ function UpdateResource() {
 
   const [open, setOpen] = useState(false);
 
-  const updateInterest = (title, description, longDescription, background) => {
-    axios
+  const updateInterest = async (title, description, longDescription, background) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/resources/${id}`,
         { title, description, longDescription, background },
@@ -39,6 +41,7 @@ function UpdateResource() {
         navigate('/resource');
       })
       .catch((err) => console.log('err-', err));
+    showLoader(false);
   };
 
   useEffect(() => {

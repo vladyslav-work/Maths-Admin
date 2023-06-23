@@ -5,10 +5,12 @@ import { toast } from 'react-toastify';
 // mock
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setClas, setPlus, plus }) => {
   // ** Function to delete single role
   const deleteClass = async (id) => {
+    showLoader(true);
     await axios
       .delete(`${API_URL}/api/classes/${id}`, {
         headers: {
@@ -32,6 +34,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setClas,
             toast.error(err?.response?.data?.message || 'Something went wrong');
           })
       );
+    showLoader(false);
   };
   return (
     <Dialog open={deleteModal}>

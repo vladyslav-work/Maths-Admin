@@ -10,6 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewFAQ() {
@@ -22,8 +23,9 @@ function NewFAQ() {
   });
   const [open, setOpen] = useState(false);
 
-  const createTesti = (testi) => {
-    axios
+  const createFaq = async (testi) => {
+    showLoader(true);
+    await axios
       .post(`${API_URL}/api/FAQ`, testi, {
         headers: {
           Authorization: cookies.get('TOKEN'),
@@ -31,10 +33,10 @@ function NewFAQ() {
       })
       .then((res) => {
         navigate('/FAQ');
-
         toast.success('FAQ created successfully.');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {
@@ -47,7 +49,7 @@ function NewFAQ() {
       toast.error('Answer is required');
       return;
     }
-    createTesti(testi);
+    createFaq(testi);
   };
 
   const back = (e) => {

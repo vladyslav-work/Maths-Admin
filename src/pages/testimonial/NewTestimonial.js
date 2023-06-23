@@ -10,6 +10,8 @@ import { useNavigate } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import { async } from 'q';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewTestimonial() {
@@ -20,8 +22,9 @@ function NewTestimonial() {
   const [background2, setBackground2] = useState('');
   const [open, setOpen] = useState(false);
 
-  const createTesti = (testi) => {
-    axios
+  const createTesti = async (testi) => {
+    showLoader(true);
+    await axios
       .post(`${API_URL}/api/testimonial`, testi, {
         headers: {
           Authorization: cookies.get('TOKEN'),
@@ -31,6 +34,8 @@ function NewTestimonial() {
         navigate('/testimonial');
       })
       .catch((err) => console.log(err));
+
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {

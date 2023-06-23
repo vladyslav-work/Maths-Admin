@@ -10,6 +10,7 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateTeacher() {
@@ -22,8 +23,9 @@ function UpdateTeacher() {
 
   const navigate = useNavigate();
 
-  const updateTeacher = (name, frontDescription, longDescription, img) => {
-    axios
+  const updateTeacher = async (name, frontDescription, longDescription, img) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/teachers/${id}`,
         { name, frontDescription, longDescription, img },
@@ -37,6 +39,7 @@ function UpdateTeacher() {
         navigate('/teacher');
       })
       .catch((err) => console.log('err-', err));
+    showLoader(false);
   };
 
   const getBase64FromUrl = async (url) => {

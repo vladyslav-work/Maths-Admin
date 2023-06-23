@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewResource() {
@@ -22,8 +23,9 @@ function NewResource() {
   const [background2, setBackground2] = useState('#FF5733');
   const [open, setOpen] = useState(false);
 
-  const createResource = (title, description, longDescription, background) => {
-    axios
+  const createResource = async (title, description, longDescription, background) => {
+    showLoader(true);
+    await axios
       .post(
         `${API_URL}/api/resources`,
         { title, description, longDescription, background },
@@ -37,6 +39,7 @@ function NewResource() {
         navigate('/resource');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {

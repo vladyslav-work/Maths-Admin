@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewTimetable() {
@@ -15,8 +16,9 @@ function NewTimetable() {
 
   const navigate = useNavigate();
 
-  const createTimetable = (timetable) => {
-    axios
+  const createTimetable = async (timetable) => {
+    showLoader(true);
+    await axios
       .post(`${API_URL}/api/timetable`, timetable, {
         headers: {
           Authorization: cookies.get('TOKEN'),
@@ -26,6 +28,7 @@ function NewTimetable() {
         navigate('/timetable');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {

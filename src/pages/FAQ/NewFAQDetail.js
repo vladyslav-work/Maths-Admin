@@ -20,6 +20,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewFAQDetail() {
@@ -39,9 +40,10 @@ function NewFAQDetail() {
   const [open, setOpen] = useState(false);
   // const [loader, setLoader] = useState(false);
 
-  const createFAQDetailData = () => {
+  const createFAQDetailData = async () => {
     // setLoader(true);
-    axios
+    showLoader(true);
+    await axios
       .post(`${API_URL}/api/FAQ-detail`, FAQDetailData, {
         headers: {
           Authorization: cookies.get('TOKEN'),
@@ -54,6 +56,7 @@ function NewFAQDetail() {
       })
       .catch((err) => console.log(err));
     // setLoader(false);
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {

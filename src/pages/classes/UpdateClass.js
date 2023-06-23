@@ -13,6 +13,7 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateClasses() {
@@ -64,8 +65,9 @@ function UpdateClasses() {
     setPricing(newPricingValues);
   };
 
-  const updateClass = (title, classHours, pricing, description, details, background, img) => {
-    axios
+  const updateClass = async (title, classHours, pricing, description, details, background, img) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/classes/${id}`,
         { title, classHours, pricing, description, details, background, img },
@@ -79,6 +81,7 @@ function UpdateClasses() {
         navigate('/class');
       })
       .catch((err) => console.log('err-', err));
+    showLoader(false);
   };
 
   const getBase64FromUrl = async (url) => {

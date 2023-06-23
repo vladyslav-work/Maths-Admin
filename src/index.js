@@ -8,6 +8,11 @@ import App from './App';
 import * as serviceWorker from './serviceWorker';
 import reportWebVitals from './reportWebVitals';
 
+// ** Spinner (Splash Screen)
+// import Spinner from './@core/components/spinner/Fallback-spinner';
+
+import { LoaderComponent } from './components/loader';
+
 // ----------------------------------------------------------------------
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -15,6 +20,7 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <HelmetProvider>
     <BrowserRouter>
+      <LoaderComponent />
       <App />
     </BrowserRouter>
   </HelmetProvider>

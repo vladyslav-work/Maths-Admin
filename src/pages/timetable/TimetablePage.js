@@ -56,6 +56,8 @@ import {
 } from 'devextreme-react/data-grid';
 import { DeleteModal } from './DeleteModal';
 import Cookies from 'universal-cookie';
+import { async } from 'q';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
@@ -256,9 +258,15 @@ export default function TimetablePage() {
       });
   };
 
-  const createPageTitle = (data) => {
-    axios
-      .post(`${API_URL}/api/timetable/title`, data)
+  const createPageTitle = async (data) => {
+    console.log(cookies.get('TOKEN'));
+    showLoader(true);
+    await axios
+      .post(`${API_URL}/api/timetable/title`, data, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
       .then((res) => {
         handleModal();
         return toast.success('Title Created.');
@@ -267,11 +275,17 @@ export default function TimetablePage() {
         handleModal();
         return toast.error('Something went wrong. Please try again later.');
       });
+    showLoader(false);
   };
 
-  const updatePageTitle = (data) => {
-    axios
-      .patch(`${API_URL}/api/timetable/title/${data._id}`, data)
+  const updatePageTitle = async (data) => {
+    showLoader(true);
+    await axios
+      .patch(`${API_URL}/api/timetable/title/${data._id}`, data, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
       .then((res) => {
         handleModal();
         return toast.success('Title Updated.');
@@ -280,6 +294,7 @@ export default function TimetablePage() {
         handleModal();
         return toast.error('Something went wrong. Please try again later.');
       });
+    showLoader(false);
   };
 
   const handleSubmitTitle = (e) => {
