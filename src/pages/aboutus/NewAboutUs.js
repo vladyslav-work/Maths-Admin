@@ -24,6 +24,7 @@ import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
+console.log(cookies);
 function NewAboutUs() {
   const classes = useStyles();
   const navigate = useNavigate();

@@ -23,7 +23,11 @@ import {
   Box,
   CircularProgress,
   Tooltip,
+  Modal,
+  TextField,
+  ButtonGroup,
 } from '@mui/material';
+import { createStyles, makeStyles } from '@mui/styles';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 // components
@@ -51,6 +55,9 @@ import {
 } from 'devextreme-react/data-grid';
 import { toast } from 'react-toastify';
 import { DeleteModal } from './DeleteModal';
+import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
+const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -93,11 +100,13 @@ function applySortFilter(array, comparator, query) {
 
 export default function TeacherPage() {
   const navigate = useNavigate();
+  const classes = useStyles();
   const [open, setOpen] = useState(null);
   const [page, setPage] = useState(0);
   const [order, setOrder] = useState('asc');
   const [selected, setSelected] = useState([]);
   const [orderBy, setOrderBy] = useState('name');
+  const [modal, setModal] = useState(false);
   const [filterName, setFilterName] = useState('');
   const [rowsPerPage, setRowsPerPage] = useState(25);
   const [loading, setLoading] = useState();
@@ -106,6 +115,7 @@ export default function TeacherPage() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const [description, setDescription] = useState('');
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -197,6 +207,10 @@ export default function TeacherPage() {
     navigate('/teacher/newTeacher');
   };
 
+  const handleModal = () => {
+    setModal(!modal);
+  };
+
   const onReorder = async (e) => {
     const visibleRows = e.component.getVisibleRows();
     const newData = [...teachers];
@@ -209,6 +223,35 @@ export default function TeacherPage() {
 
     await changePriority(newData.map((i) => i._id));
     setTeachers(newData);
+  };
+
+  const createTeamDetail = async (data) => {
+    showLoader(true);
+    await axios
+      .post(`${API_URL}/api/team-detail`, data, {
+        headers: {
+          Authorization: cookies.get('TOKEN'),
+        },
+      })
+      .then((res) => {
+        handleModal();
+        return toast.success('Description Created.');
+      })
+      .catch((err) => {
+        handleModal();
+        return toast.error('Something went wrong. Please try again later.');
+      });
+    showLoader(false);
+  };
+
+  const handleSubmitTeamDetail = (e) => {
+    e.preventDefault();
+    if (description === '') {
+      toast.error('Description is required');
+      return;
+    }
+
+    return createTeamDetail({ description: description });
   };
 
   const changePriority = async (data) => {
@@ -230,6 +273,15 @@ export default function TeacherPage() {
         toast.error('Something went wrong. Please try again later!');
       });
   };
+
+  useEffect(() => {
+    axios
+      .get(`${API_URL}/api/team-detail`)
+      .then((res) => {
+        setDescription(res.data?.description);
+      })
+      .catch((error) => console.log(error));
+  }, []);
   return (
     <>
       <Helmet>
@@ -241,15 +293,74 @@ export default function TeacherPage() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Meet the Team
           </Typography>
-          <Button
-            onClick={(e) => createNew(e)}
-            variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            Add a New Teacher
-          </Button>
+          <div>
+            <Button
+              onClick={(e) => createNew(e)}
+              variant="contained"
+              style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              Add a New Teacher
+            </Button>
+            <Button
+              onClick={(e) => handleModal(e)}
+              variant="contained"
+              style={{ padding: '8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
+            >
+              Team Detail
+            </Button>
+          </div>
         </Stack>
+        <Modal
+          open={modal}
+          onClose={handleModal}
+          aria-labelledby="modal-modal-title"
+          aria-describedby="modal-modal-description"
+        >
+          <Box
+            component="form"
+            sx={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              width: 400,
+              bgcolor: 'background.paper',
+              boxShadow: 24,
+              p: 4,
+            }}
+            onSubmit={handleSubmitTeamDetail}
+          >
+            <Stack direction="row" alignItems="center" justifyContent="space-between" mb={2}>
+              <Typography variant="h6" component="h2" sx={{ fontFamily: 'Open Sans', fontWeight: '700' }}>
+                Team Detail
+              </Typography>
+            </Stack>
+            <TextField
+              fullWidth
+              multiline
+              rows={6}
+              // maxRows={4}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              label="Description"
+              type="text"
+              margin="normal"
+            />
+            <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
+              <Button onClick={(e) => handleModal(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
+                Close
+              </Button>
+              <Button
+                variant="contained"
+                type="submit"
+                // style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+              >
+                Save
+              </Button>
+            </ButtonGroup>
+          </Box>
+        </Modal>
 
         <Card sx={{ borderRadius: '12px' }}>
           {/* <TeacherListToolbar
@@ -456,3 +567,23 @@ export default function TeacherPage() {
     </>
   );
 }
+
+const useStyles = makeStyles((theme) =>
+  createStyles({
+    form: {
+      display: 'flex',
+      flexWrap: 'wrap',
+    },
+    formFields: {
+      flexBasis: '45%',
+      margin: '10px',
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '90%',
+      },
+    },
+    buttons: {
+      flexBasis: '91.5%',
+      justifyContent: 'flex-end',
+    },
+  })
+);

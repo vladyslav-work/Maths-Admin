@@ -259,7 +259,6 @@ export default function TimetablePage() {
   };
 
   const createPageTitle = async (data) => {
-    console.log(cookies.get('TOKEN'));
     showLoader(true);
     await axios
       .post(`${API_URL}/api/timetable/title`, data, {
