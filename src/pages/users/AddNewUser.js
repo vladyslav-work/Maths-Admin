@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 function AddNewUser() {
   const classes = useStyles();
@@ -19,7 +20,7 @@ function AddNewUser() {
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
 
-  const handleClick = (e) => {
+  const handleClick = async (e) => {
     e.preventDefault();
     if (userName === '') {
       toast.error('Username is required');
@@ -33,7 +34,10 @@ function AddNewUser() {
       toast.error('Password is required');
       return;
     }
-    axios
+
+    showLoader(true);
+
+    await axios
       .post(
         `${API_URL}/api/auth/register`,
         { userName, email, password },
@@ -51,6 +55,7 @@ function AddNewUser() {
         setError(err?.response?.data?.message);
         setOpen(true);
       });
+    showLoader(false);
   };
 
   const style = {

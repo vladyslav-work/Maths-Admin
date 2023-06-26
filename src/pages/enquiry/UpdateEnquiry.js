@@ -8,6 +8,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function UpdateEnquiry() {
@@ -17,12 +18,13 @@ function UpdateEnquiry() {
 
   const [enquiry, setEnquiry] = useState('');
 
-  const updateEnq = (enquiry) => {
+  const updateEnq = async (enquiry) => {
     if (enquiry === '') {
       toast.error('Enquiry is required');
       return;
     }
-    axios
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/enquiry/${id}`,
         { enquiry },
@@ -36,6 +38,7 @@ function UpdateEnquiry() {
         navigate('/enquiry');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   useEffect(() => {

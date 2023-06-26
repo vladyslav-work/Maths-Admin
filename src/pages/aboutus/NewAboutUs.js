@@ -30,9 +30,9 @@ function NewAboutUs() {
   const { id } = useParams();
 
   const [aboutData, setAboutData] = useState({
-    bannerText: '',
-    bannerColor: '#FF5733',
-    bannerImg: '',
+    // bannerText: '',
+    // bannerColor: '#FF5733',
+    // bannerImg: '',
     aboutImg: '',
     heading: '',
     subHeading: '',
@@ -60,18 +60,18 @@ function NewAboutUs() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (aboutData.bannerText === '') {
-      toast.error('Banner text is required');
-      return;
-    }
-    if (aboutData.bannerColor === '') {
-      toast.error('Banner Color is required');
-      return;
-    }
-    if (aboutData.bannerImg === '') {
-      toast.error('Banner Img is required');
-      return;
-    }
+    // if (aboutData.bannerText === '') {
+    //   toast.error('Banner text is required');
+    //   return;
+    // }
+    // if (aboutData.bannerColor === '') {
+    //   toast.error('Banner Color is required');
+    //   return;
+    // }
+    // if (aboutData.bannerImg === '') {
+    //   toast.error('Banner Img is required');
+    //   return;
+    // }
     if (aboutData.aboutImg === '') {
       toast.error('About Img is required');
       return;
@@ -113,16 +113,16 @@ function NewAboutUs() {
       .then((response) => response.json())
       .then(async (result) => {
         let data = {
-          bannerText: result.bannerText,
-          bannerColor: result.bannerColor,
+          // bannerText: result.bannerText,
+          // bannerColor: result.bannerColor,
           heading: result.heading,
           subHeading: result.subHeading,
           paragraph: result.paragraph,
         };
 
-        if (result?.bannerImg?.url) {
-          data.bannerImg = await getBase64FromUrl(result?.bannerImg?.url);
-        }
+        // if (result?.bannerImg?.url) {
+        //   data.bannerImg = await getBase64FromUrl(result?.bannerImg?.url);
+        // }
         if (result?.aboutImg?.url) {
           data.aboutImg = await getBase64FromUrl(result?.aboutImg?.url);
         }
@@ -147,7 +147,7 @@ function NewAboutUs() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField
+        {/* <TextField
           className={classes.formFields}
           value={aboutData.bannerText}
           onChange={(e) => setAboutData({ ...aboutData, bannerText: e.target.value })}
@@ -199,10 +199,10 @@ function NewAboutUs() {
               />
             </Button>
           )}
-        </div>
+        </div> */}
 
         <Grid container spacing={2} md={12}>
-          <Grid item md={6} style={{ padding: 0 }}>
+          {/* <Grid item md={6} style={{ padding: 0 }}>
             Banner Image
             <div
               className={classes.formFields}
@@ -234,7 +234,7 @@ function NewAboutUs() {
                 />
               </div>
             </div>
-          </Grid>
+          </Grid> */}
           <Grid item md={6} style={{ padding: 0 }}>
             About Image
             <div

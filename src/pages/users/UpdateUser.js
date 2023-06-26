@@ -22,6 +22,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 function UpdateUser() {
   const classes = useStyles();
@@ -33,8 +34,9 @@ function UpdateUser() {
 
   const navigate = useNavigate();
 
-  const updateUserStatus = (userName, email, img, status) => {
-    axios
+  const updateUserStatus = async (userName, email, img, status) => {
+    showLoader(true);
+    await axios
       .patch(
         `${API_URL}/api/auth/${id}`,
         { userName, email, img, status },
@@ -48,6 +50,7 @@ function UpdateUser() {
         navigate('/user');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   useEffect(() => {

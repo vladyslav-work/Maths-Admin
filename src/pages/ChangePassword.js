@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../api';
 import { toast } from 'react-toastify';
+import showLoader from 'src/components/loader';
 
 const cookies = new Cookies();
 
@@ -29,8 +30,9 @@ function ChangePassword() {
   const [error, setError] = useState('');
   const handleClose = () => setModalOpen(false);
 
-  const checkPassword = (userId, password) => {
-    axios
+  const checkPassword = async (userId, password) => {
+    showLoader(true);
+    await axios
       .post(
         `${API_URL}/api/auth/passwordCheck`,
         { userId, password },
@@ -48,6 +50,7 @@ function ChangePassword() {
           setError(res?.data?.message);
         }
       });
+    showLoader(false);
   };
   const handleCheck = (e) => {
     e.preventDefault();
@@ -72,8 +75,9 @@ function ChangePassword() {
       .catch((error) => console.log('error', error));
   }, [userId]);
 
-  const updatePassword = (userName, email, password, img, status) => {
-    axios
+  const updatePassword = async (userName, email, password, img, status) => {
+    showLoader(true);
+    await axios
       .post(
         `${API_URL}/api/auth/updatePassword/${userId}`,
         { userName, email, password, img, status },
@@ -89,6 +93,8 @@ function ChangePassword() {
       .catch((err) => {
         console.log(err);
       });
+
+    showLoader(false);
   };
   const handleSubmit = (e) => {
     e.preventDefault();

@@ -29,11 +29,11 @@ function NewFAQDetail() {
   const { id } = useParams();
 
   const [FAQDetailData, setFAQDetailData] = useState({
-    bannerText: '',
+    // bannerText: '',
     faqHead: '',
     faqSubHead: '',
-    bannerColor: '#FF5733',
-    bannerImg: '',
+    // bannerColor: '#FF5733',
+    // bannerImg: '',
   });
 
   const [background2, setBackground2] = useState('');
@@ -61,10 +61,10 @@ function NewFAQDetail() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (FAQDetailData.bannerText === '') {
-      toast.error('Banner text is required');
-      return;
-    }
+    // if (FAQDetailData.bannerText === '') {
+    //   toast.error('Banner text is required');
+    //   return;
+    // }
     if (FAQDetailData.faqHead === '') {
       toast.error('FAQ Head is required');
       return;
@@ -73,14 +73,14 @@ function NewFAQDetail() {
       toast.error('FAQ Sub Head is required');
       return;
     }
-    if (FAQDetailData.bannerColor === '') {
-      toast.error('Banner Color is required');
-      return;
-    }
-    if (FAQDetailData.bannerImg === '') {
-      toast.error('Banner Img is required');
-      return;
-    }
+    // if (FAQDetailData.bannerColor === '') {
+    //   toast.error('Banner Color is required');
+    //   return;
+    // }
+    // if (FAQDetailData.bannerImg === '') {
+    //   toast.error('Banner Img is required');
+    //   return;
+    // }
 
     createFAQDetailData(FAQDetailData);
   };
@@ -109,15 +109,15 @@ function NewFAQDetail() {
       .then((response) => response.json())
       .then(async (result) => {
         let data = {
-          bannerText: result.bannerText,
+          // bannerText: result.bannerText,
           faqHead: result.faqHead,
           faqSubHead: result.faqSubHead,
-          bannerColor: result.bannerColor,
+          // bannerColor: result.bannerColor,
         };
 
-        if (result?.bannerImg?.url) {
-          data.bannerImg = await getBase64FromUrl(result?.bannerImg?.url);
-        }
+        // if (result?.bannerImg?.url) {
+        //   data.bannerImg = await getBase64FromUrl(result?.bannerImg?.url);
+        // }
         setFAQDetailData(data);
       })
       .catch((error) => console.log('error', error));
@@ -141,14 +141,14 @@ function NewFAQDetail() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <TextField
+        {/* <TextField
           className={classes.formFields}
           value={FAQDetailData.bannerText}
           onChange={(e) => setFAQDetailData({ ...FAQDetailData, bannerText: e.target.value })}
           label="Banner Text"
           type="text"
           margin="normal"
-        />
+        /> */}
         <TextField
           className={classes.formFields}
           value={FAQDetailData.faqHead}
@@ -165,7 +165,7 @@ function NewFAQDetail() {
           type="text"
           margin="normal"
         />
-        <div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
+        {/* <div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
           Choose Color
           {open ? (
             <div style={{ display: '-webkit-box' }}>
@@ -213,13 +213,13 @@ function NewFAQDetail() {
               />
             </Button>
           )}
-        </div>
+        </div> */}
         {/* <div className={classes.formFields}>
       <img src={FAQDetailData?.img || avatar9} width='200px' height='200px' alt="preview" />
         <div>Choose Image<br/><FileBase type="file" multiple={false} onDone={({ base64 }) => setFAQDetailData({ ...FAQDetailData, img: base64 })} /></div>
       </div> */}
 
-        <div
+        {/* <div
           className={classes.formFields}
           style={{
             display: 'flex',
@@ -247,7 +247,7 @@ function NewFAQDetail() {
               onDone={({ base64 }) => setFAQDetailData({ ...FAQDetailData, bannerImg: base64 })}
             />
           </div>
-        </div>
+        </div> */}
 
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>

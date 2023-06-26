@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function NewEnquiry() {
@@ -15,8 +16,9 @@ function NewEnquiry() {
 
   const [enq, setEnq] = useState('');
 
-  const createEnq = (enquiry) => {
-    axios
+  const createEnq = async (enquiry) => {
+    showLoader(true);
+    await axios
       .post(
         `${API_URL}/api/enquiry`,
         { enquiry },
@@ -30,6 +32,7 @@ function NewEnquiry() {
         navigate('/enquiry');
       })
       .catch((err) => console.log(err));
+    showLoader(false);
   };
 
   const handleSubmit = (e) => {
