@@ -235,7 +235,7 @@ export default function TeacherPage() {
       })
       .then((res) => {
         handleModal();
-        return toast.success('Description Created.');
+        return toast.success(res.data?.message || 'Description Created.');
       })
       .catch((err) => {
         handleModal();
@@ -297,7 +297,13 @@ export default function TeacherPage() {
             <Button
               onClick={(e) => createNew(e)}
               variant="contained"
-              style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
+              style={{
+                padding: '8px',
+                borderRadius: '35px',
+                fontFamily: 'Open Sans',
+                fontWeight: '500',
+                marginRight: '10px',
+              }}
               startIcon={<Iconify icon="eva:plus-fill" />}
             >
               Add a New Teacher
@@ -307,7 +313,7 @@ export default function TeacherPage() {
               variant="contained"
               style={{ padding: '8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
             >
-              Team Detail
+              Team TEXT
             </Button>
           </div>
         </Stack>
@@ -333,7 +339,7 @@ export default function TeacherPage() {
           >
             <Stack direction="row" alignItems="center" justifyContent="space-between" mb={2}>
               <Typography variant="h6" component="h2" sx={{ fontFamily: 'Open Sans', fontWeight: '700' }}>
-                Team Detail
+                Team TEXT
               </Typography>
             </Stack>
             <TextField
