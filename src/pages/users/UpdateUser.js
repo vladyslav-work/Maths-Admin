@@ -47,6 +47,7 @@ function UpdateUser() {
         }
       )
       .then((res) => {
+        toast.success(res.data?.message || 'Data updated successfully.');
         navigate('/user');
       })
       .catch((err) => console.log(err));

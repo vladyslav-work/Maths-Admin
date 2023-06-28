@@ -10,7 +10,6 @@ import { useNavigate } from 'react-router-dom';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
-import { async } from 'q';
 import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
@@ -31,6 +30,7 @@ function NewTestimonial() {
         },
       })
       .then((res) => {
+        toast.success(res.data?.message || 'Data added successfully.');
         navigate('/testimonial');
       })
       .catch((err) => console.log(err));

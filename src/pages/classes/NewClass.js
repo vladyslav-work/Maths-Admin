@@ -86,6 +86,7 @@ function NewClasses() {
         }
       )
       .then((res) => {
+        toast.success(res.data?.message || 'Data added successfully.');
         navigate('/class');
       })
       .catch((err) => console.log(err));
@@ -132,7 +133,7 @@ function NewClasses() {
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
         <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
-          New Class1
+          New Class
         </Typography>
       </Stack>
       <Box

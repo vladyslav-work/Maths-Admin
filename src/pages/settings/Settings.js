@@ -7,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
+import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 
 function Settings() {
@@ -34,7 +35,7 @@ function Settings() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     /* validate first */
     if (timetableTitle.length === 0) {
@@ -50,7 +51,8 @@ function Settings() {
       },
     ];
 
-    axios
+    showLoader(true);
+    await axios
       .post(
         `${API_URL}/api/settings`,
         { data },
@@ -61,9 +63,11 @@ function Settings() {
         }
       )
       .then((res) => {
-        toast.success('Settings saved');
+        toast.success(res.data?.message || 'Data added successfully.');
       })
       .catch((err) => console.log(err));
+
+    showLoader(false);
   };
 
   const back = () => {

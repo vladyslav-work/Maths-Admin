@@ -35,6 +35,7 @@ function UpdateFAQ() {
         }
       )
       .then((res) => {
+        toast.success(res.data?.message || 'Data updated successfully.');
         navigate('/FAQ');
       })
       .catch((err) => console.log(err));

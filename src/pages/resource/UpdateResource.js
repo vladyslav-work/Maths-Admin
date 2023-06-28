@@ -38,6 +38,7 @@ function UpdateResource() {
         }
       )
       .then((res) => {
+        toast.success(res.data?.message || 'Data updated successfully.');
         navigate('/resource');
       })
       .catch((err) => console.log('err-', err));

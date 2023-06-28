@@ -48,6 +48,7 @@ function AddNewUser() {
         }
       )
       .then((res) => {
+        toast.success(res.data?.message || 'Data added successfully.');
         navigate('/user');
       })
       .catch((err) => {

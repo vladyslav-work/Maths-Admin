@@ -36,6 +36,7 @@ function NewTeacher() {
         }
       )
       .then((res) => {
+        toast.success(res.data?.message || 'Data added successfully.');
         navigate('/teacher');
       })
       .catch((err) => console.log(err));

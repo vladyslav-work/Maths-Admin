@@ -36,6 +36,7 @@ function NewResource() {
         }
       )
       .then((res) => {
+        toast.success(res.data?.message || 'Data added successfully.');
         navigate('/resource');
       })
       .catch((err) => console.log(err));

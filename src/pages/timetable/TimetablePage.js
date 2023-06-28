@@ -268,7 +268,7 @@ export default function TimetablePage() {
       })
       .then((res) => {
         handleModal();
-        return toast.success('Title Created.');
+        return toast.success(res.data?.message || 'Data added successfully.');
       })
       .catch((err) => {
         handleModal();
@@ -287,7 +287,7 @@ export default function TimetablePage() {
       })
       .then((res) => {
         handleModal();
-        return toast.success('Title Updated.');
+        return toast.success(res.data?.message || 'Data updated successfully.');
       })
       .catch((err) => {
         handleModal();

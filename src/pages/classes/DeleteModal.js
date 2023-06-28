@@ -18,7 +18,8 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setClas,
         },
       })
       .then(
-        () => {
+        (res) => {
+          toast.success(res.data?.message || 'Data deleted successfully.');
           setPlus(plus + 1);
         },
         axios
@@ -26,7 +27,6 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setClas,
           .then((res) => {
             handleDeleteModal();
             setClas(res?.data);
-            toast.success(res?.data?.message || 'Class Deleted Successfully.');
           })
           .catch((error) => {
             console.log(error);

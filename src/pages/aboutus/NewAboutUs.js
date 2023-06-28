@@ -1,15 +1,5 @@
 import { toast } from 'react-toastify';
-import {
-  Box,
-  Button,
-  ButtonGroup,
-  ClickAwayListener,
-  Container,
-  Grid,
-  Stack,
-  TextField,
-  Typography,
-} from '@mui/material';
+import { Box, Button, ButtonGroup, Container, Grid, Stack, TextField, Typography } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
 import { SketchPicker } from 'react-color';
@@ -30,16 +20,11 @@ function NewAboutUs() {
   const { id } = useParams();
 
   const [aboutData, setAboutData] = useState({
-    // bannerText: '',
-    // bannerColor: '#FF5733',
-    // bannerImg: '',
     aboutImg: '',
     heading: '',
     subHeading: '',
     paragraph: '',
   });
-  const [background2, setBackground2] = useState('');
-  const [open, setOpen] = useState(false);
 
   const createAboutData = async () => {
     showLoader(true);
@@ -50,9 +35,7 @@ function NewAboutUs() {
         },
       })
       .then((res) => {
-        // navigate('/aboutDatamonial');
-
-        toast.success('About Us created successfully.');
+        toast.success(res.data?.message || 'Data added successfully.');
       })
       .catch((err) => console.log(err));
     showLoader(false);
@@ -60,18 +43,6 @@ function NewAboutUs() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // if (aboutData.bannerText === '') {
-    //   toast.error('Banner text is required');
-    //   return;
-    // }
-    // if (aboutData.bannerColor === '') {
-    //   toast.error('Banner Color is required');
-    //   return;
-    // }
-    // if (aboutData.bannerImg === '') {
-    //   toast.error('Banner Img is required');
-    //   return;
-    // }
     if (aboutData.aboutImg === '') {
       toast.error('About Img is required');
       return;
@@ -113,16 +84,10 @@ function NewAboutUs() {
       .then((response) => response.json())
       .then(async (result) => {
         let data = {
-          // bannerText: result.bannerText,
-          // bannerColor: result.bannerColor,
           heading: result.heading,
           subHeading: result.subHeading,
           paragraph: result.paragraph,
         };
-
-        // if (result?.bannerImg?.url) {
-        //   data.bannerImg = await getBase64FromUrl(result?.bannerImg?.url);
-        // }
         if (result?.aboutImg?.url) {
           data.aboutImg = await getBase64FromUrl(result?.aboutImg?.url);
         }
@@ -147,94 +112,7 @@ function NewAboutUs() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        {/* <TextField
-          className={classes.formFields}
-          value={aboutData.bannerText}
-          onChange={(e) => setAboutData({ ...aboutData, bannerText: e.target.value })}
-          label="Banner Text"
-          type="text"
-          margin="normal"
-        />
-
-        <div className={classes.textEditor} style={{ fontFamily: 'Open Sans' }}>
-          Choose Color
-          {open ? (
-            <div style={{ display: '-webkit-box' }}>
-              <SketchPicker
-                color={background2}
-                onChangeComplete={(color) => {
-                  setBackground2(color.hex);
-                }}
-              />
-              <ButtonGroup
-                className={classes.buttons}
-                aria-label="outlined primary button group"
-                style={{ marginLeft: '10px' }}
-              >
-                <Button
-                  onClick={(e) => {
-                    setOpen(false);
-                    setBackground2(aboutData.bannerColor);
-                  }}
-                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  variant="contained"
-                  onClick={(e) => {
-                    setOpen(false);
-                    setAboutData({ ...aboutData, bannerColor: background2 });
-                  }}
-                  style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
-                >
-                  Save
-                </Button>
-              </ButtonGroup>
-            </div>
-          ) : (
-            <Button onClick={() => setOpen(true)}>
-              <div
-                style={{ width: '30px', height: '30px', borderRadius: '50%', backgroundColor: aboutData.bannerColor }}
-              />
-            </Button>
-          )}
-        </div> */}
-
         <Grid container spacing={2} md={12}>
-          {/* <Grid item md={6} style={{ padding: 0 }}>
-            Banner Image
-            <div
-              className={classes.formFields}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
-                border: '2px dashed #1475cf',
-                borderRadius: '10px',
-                height: '260px',
-                width: '380px',
-                marginInline: 0,
-              }}
-            >
-              {aboutData?.bannerImg ? (
-                <img src={aboutData?.bannerImg} width="200px" height="200px" alt="preview" />
-              ) : (
-                <MdCloudUpload color="#1475cf" size={60} />
-              )}
-              <div>
-                <FileBase
-                  type="file"
-                  id="images"
-                  accept="image/*"
-                  required
-                  multiple={false}
-                  onDone={({ base64 }) => setAboutData({ ...aboutData, bannerImg: base64 })}
-                />
-              </div>
-            </div>
-          </Grid> */}
           <Grid item md={6} style={{ padding: 0 }}>
             About Image
             <div

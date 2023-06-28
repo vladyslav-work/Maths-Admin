@@ -25,6 +25,7 @@ function NewTimetable() {
         },
       })
       .then((res) => {
+        toast.success(res.data?.message || 'Data added successfully.');
         navigate('/timetable');
       })
       .catch((err) => console.log(err));

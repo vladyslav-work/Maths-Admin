@@ -18,7 +18,8 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setResou
         },
       })
       .then(
-        () => {
+        (res) => {
+          toast.success(res.data?.message || 'Data deleted successfully.');
           setPlus(plus + 1);
         },
         axios
@@ -26,7 +27,6 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setResou
           .then((res) => {
             handleDeleteModal();
             setResources(res?.data);
-            toast.success(res?.data?.message || 'Resource Deleted Successfully.');
           })
           .catch((error) => {
             console.log(error);

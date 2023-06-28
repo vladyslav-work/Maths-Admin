@@ -52,7 +52,7 @@ function NewFAQDetail() {
       .then((res) => {
         navigate('/FAQ');
 
-        toast.success('FAQ Details created successfully.');
+        toast.success(res.data?.message || 'Data added successfully.');
       })
       .catch((err) => console.log(err));
     // setLoader(false);

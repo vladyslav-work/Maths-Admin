@@ -8,8 +8,8 @@ const cookies = new Cookies();
 import { API_URL } from '../../api';
 import showLoader from 'src/components/loader';
 export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTesti, setPlus, plus }) => {
-  // ** Function to delete single role
-  const deleteTesti = async (id) => {
+  // ** Function to delete single FAQ
+  const deleteFaq = async (id) => {
     showLoader(true);
     await axios
       .delete(`${API_URL}/api/FAQ/${id}`, {
@@ -18,7 +18,8 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTesti
         },
       })
       .then(
-        () => {
+        (res) => {
+          toast.success(res.data?.message || 'Data deleted successfully.');
           setPlus(plus + 1);
         },
         axios
@@ -26,7 +27,6 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTesti
           .then((res) => {
             handleDeleteModal();
             setTesti(res?.data);
-            toast.success(res?.data?.message || 'FAQ Deleted Successfully.');
           })
           .catch((error) => {
             console.log(error);
@@ -51,7 +51,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTesti
           type="submit"
           style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
           onClick={() => {
-            deleteTesti(deleteId);
+            deleteFaq(deleteId);
           }}
         >
           Confirm
