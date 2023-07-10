@@ -12,6 +12,7 @@ import { API_URL } from '../../api';
 import { useEffect } from 'react';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import QuillEditor from 'src/utils/QuillEditor';
 const cookies = new Cookies();
 
 function NewAboutUs() {
@@ -23,17 +24,23 @@ function NewAboutUs() {
     aboutImg: '',
     heading: '',
     subHeading: '',
-    paragraph: '',
+    // paragraph: '',
   });
+  const [paragraph, setParagraph] = useState('');
+  const [paragraphCondition, setParagraphCondition] = useState(false);
 
   const createAboutData = async () => {
     showLoader(true);
     await axios
-      .post(`${API_URL}/api/about-us`, aboutData, {
-        headers: {
-          Authorization: cookies.get('TOKEN'),
-        },
-      })
+      .post(
+        `${API_URL}/api/about-us`,
+        { ...aboutData, paragraph: paragraph },
+        {
+          headers: {
+            Authorization: cookies.get('TOKEN'),
+          },
+        }
+      )
       .then((res) => {
         toast.success(res.data?.message || 'Data added successfully.');
       })
@@ -51,12 +58,12 @@ function NewAboutUs() {
       toast.error('Heading is required');
       return;
     }
-    if (aboutData.paragraph === '') {
+    if (paragraph === '') {
       toast.error('Paragraph is required');
       return;
     }
 
-    createAboutData(aboutData);
+    createAboutData();
   };
 
   const back = (e) => {
@@ -81,18 +88,21 @@ function NewAboutUs() {
     fetch(`${API_URL}/api/about-us`, {
       method: 'GET',
     })
-      .then((response) => response.json())
-      .then(async (result) => {
+      .then(async (response) => {
+        let result = await response.json();
+
+        console.log(result);
         let data = {
-          heading: result.heading,
-          subHeading: result.subHeading,
-          paragraph: result.paragraph,
+          heading: result?.heading ?? null,
+          subHeading: result?.subHeading ?? null,
+          // paragraph: result.paragraph,
         };
         if (result?.aboutImg?.url) {
           data.aboutImg = await getBase64FromUrl(result?.aboutImg?.url);
         }
-
+        setParagraph(result?.paragraph ?? '');
         setAboutData(data);
+        setParagraphCondition(true);
       })
       .catch((error) => console.log('error', error));
   }, [id]);
@@ -164,16 +174,20 @@ function NewAboutUs() {
           type="text"
           margin="normal"
         />
-        <TextField
+        {/* <TextField
           className={classes.formFields}
-          value={aboutData.paragraph}
-          onChange={(e) => setAboutData({ ...aboutData, paragraph: e.target.value })}
+          value={paragraph}
+          onChange={(e) => setParagraph(e.target.value)}
           label="Paragraph"
           type="text"
           margin="normal"
           multiline
           rows={6}
-        />
+        /> */}
+        <div className={classes.textEditor}>
+          <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Paragraph</p>
+          {paragraphCondition && <QuillEditor setDesc={setParagraph} value={paragraph} />}
+        </div>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
             Back
