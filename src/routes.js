@@ -41,6 +41,7 @@ import FAQPage from './pages/FAQ/FAQPage';
 import NewFAQ from './pages/FAQ/NewFAQ';
 import NewFAQDetail from './pages/FAQ/NewFAQDetail';
 import UpdateFAQ from './pages/FAQ/UpdateFAQ';
+import JoinTeam from './pages/joinTeam/JoinTeamPage';
 
 // ----------------------------------------------------------------------
 
@@ -134,6 +135,10 @@ export default function Router() {
         {
           path: '/childprofile/details/:id',
           element: <ChildDetails />,
+        },
+        {
+          path: '/join-team',
+          element: <JoinTeam />,
         },
         {
           path: '/resource',

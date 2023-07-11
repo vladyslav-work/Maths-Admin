@@ -193,7 +193,10 @@ function NewCourse() {
               accept="image/*"
               required
               multiple={false}
-              onDone={({ base64 }) => setImg(base64)}
+              onDone={({ base64 }) => {
+                console.log(base64);
+                setImg(base64);
+              }}
             />
           </div>
         </div>

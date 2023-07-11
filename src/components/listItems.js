@@ -103,6 +103,15 @@ export const mainListItems = (
         <ListItemText primary="Contact Us New" />
       </ListItemButton>
     </Link>
+    <Link to="/join-team">
+      <ListItemButton>
+        <ListItemIcon>
+          {/* <ForumIcon /> */}
+          <AlternateEmailRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="Join Team" />
+      </ListItemButton>
+    </Link>
     <Link to="/user">
       <ListItemButton>
         <ListItemIcon>
