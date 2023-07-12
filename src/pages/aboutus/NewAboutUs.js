@@ -50,15 +50,15 @@ function NewAboutUs() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (aboutData.aboutImg === '') {
+    if (String(aboutData?.aboutImg)?.length === 0) {
       toast.error('About Img is required');
       return;
     }
-    if (aboutData.heading === '') {
+    if (String(aboutData?.heading)?.length === 0) {
       toast.error('Heading is required');
       return;
     }
-    if (paragraph === '') {
+    if (String(paragraph)?.length === 0) {
       toast.error('Paragraph is required');
       return;
     }
@@ -91,14 +91,15 @@ function NewAboutUs() {
       .then(async (response) => {
         let result = await response.json();
 
-        console.log(result);
         let data = {
-          heading: result?.heading ?? null,
-          subHeading: result?.subHeading ?? null,
+          heading: result?.heading ?? '',
+          subHeading: result?.subHeading ?? '',
           // paragraph: result.paragraph,
         };
         if (result?.aboutImg?.url) {
           data.aboutImg = await getBase64FromUrl(result?.aboutImg?.url);
+        } else {
+          data.aboutImg = '';
         }
         setParagraph(result?.paragraph ?? '');
         setAboutData(data);
