@@ -29,7 +29,7 @@ import {
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 import { createStyles, makeStyles } from '@mui/styles';
-
+import AttachEmailIcon from '@mui/icons-material/AttachEmail';
 // components
 import Iconify from '../../components/iconify';
 import Scrollbar from '../../components/scrollbar';
@@ -141,7 +141,6 @@ export default function TimetablePage() {
     axios
       .get(`${API_URL}/api/join-team`)
       .then((res) => {
-        console.log('resss', res.data);
         setTimetable(res.data);
         setLoading(false);
       })
@@ -395,132 +394,6 @@ export default function TimetablePage() {
           </Box>
         </Modal>
         <Card sx={{ borderRadius: '12px' }}>
-          {/* <TimetableListToolbar
-            selected={selected}
-            setTimetable={setTimetable}
-            numSelected={selected.length}
-            filterName={filterName}
-            onFilterName={handleFilterByName}
-          /> */}
-
-          {/* <Scrollbar>
-            <TableContainer sx={{ minWidth: 800 }}>
-              <Table>
-                <TimetableListHead
-                  order={order}
-                  orderBy={orderBy}
-                  headLabel={TABLE_HEAD}
-                  rowCount={timetable?.length}
-                  numSelected={selected.length}
-                  onRequestSort={handleRequestSort}
-                  onSelectAllClick={handleSelectAllClick}
-                />
-                {loading ? (
-                  <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-                    <CircularProgress />
-                  </Box>
-                ) : (
-                  <TableBody>
-                    {filteredTimetables.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((row) => {
-                      const { _id, tutoringClass, day, time } = row;
-                      const selectedTimetable = selected.indexOf(_id) !== -1;
-
-                      return (
-                        <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedTimetable}>
-                          <TableCell padding="checkbox">
-                            <Checkbox
-                              size="medium"
-                              checked={selectedTimetable}
-                              onChange={(event) => handleClick(event, _id)}
-                              sx={{ mr: 4 }}
-                            />
-                          </TableCell>
-
-                          <TableCell align="left" sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
-                            {tutoringClass}
-                          </TableCell>
-
-                          <TableCell align="left" sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}>
-                            {day}
-                          </TableCell>
-
-                          <TableCell align="left" sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}>
-                            {time}
-                          </TableCell>
-                          <TableCell align="right" sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}>
-                            <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id)}>
-                              <Iconify icon={'eva:more-vertical-fill'} />
-                            </IconButton>
-                          </TableCell>
-                          <Popover
-                            open={Boolean(open)}
-                            anchorEl={open}
-                            onClose={handleCloseMenu}
-                            anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
-                            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-                            PaperProps={{
-                              sx: {
-                                p: 1,
-                                width: 140,
-                                '& .MuiMenuItem-root': {
-                                  px: 1,
-                                  typography: 'body2',
-                                  borderRadius: 0.75,
-                                },
-                              },
-                            }}
-                          >
-                            <Link to={`/timetable/updateTimetable/${currentId}`}>
-                              <MenuItem sx={{ fontFamily: 'Open Sans' }}>
-                                <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
-                                Edit
-                              </MenuItem>
-                            </Link>
-                            <MenuItem
-                              onClick={() => deletetimetable(currentId)}
-                              sx={{ color: 'error.main', fontFamily: 'Open Sans' }}
-                            >
-                              <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
-                              Delete
-                            </MenuItem>
-                          </Popover>
-                        </TableRow>
-                      );
-                    })}
-                    {emptyRows > 0 && (
-                      <TableRow style={{ height: 53 * emptyRows }}>
-                        <TableCell colSpan={6} />
-                      </TableRow>
-                    )}
-                  </TableBody>
-                )}
-                {isNotFound && (
-                  <TableBody>
-                    <TableRow>
-                      <TableCell align="center" colSpan={6} sx={{ py: 3 }}>
-                        <Paper
-                          sx={{
-                            textAlign: 'center',
-                          }}
-                        >
-                          <Typography variant="h6" paragraph sx={{ fontFamily: 'Open Sans' }}>
-                            Not found
-                          </Typography>
-
-                          <Typography variant="body2" sx={{ fontFamily: 'Open Sans' }}>
-                            No results found for &nbsp;
-                            <strong>&quot;{filterName}&quot;</strong>.
-                            <br /> Try checking for typos or using complete words.
-                          </Typography>
-                        </Paper>
-                      </TableCell>
-                    </TableRow>
-                  </TableBody>
-                )}
-              </Table>
-            </TableContainer>
-          </Scrollbar> */}
-
           <DataGrid dataSource={timetable} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
             <LoadPanel enabled={true} />
             <SearchPanel visible={true} highlightCaseSensitive={true} />
@@ -530,7 +403,6 @@ export default function TimetablePage() {
             <FilterPanel visible={true} />
             <FilterBuilderPopup position={{ of: window, at: 'top', my: 'top', offset: { y: 10 } }} />
             <Scrolling mode="standard" />
-            {/* <Editing mode="row" allowDeleting={true} allowUpdating={true} /> */}
             <Paging defaultPageSize={10} />
             <Pager
               visible={true}
@@ -540,45 +412,21 @@ export default function TimetablePage() {
               showInfo={true}
               showNavigationButtons={true}
             />
-            {/* <RowDragging allowReordering={true} onReorder={onReorder} showDragIcons={true} /> */}
-            {/* <Column type="buttons" caption="Action" width={200}>
-              <DevBtn onClick={(e) => navigate(`/timetable/updateTimetable/${e.row?.data?._id}`)} icon="trash">
-                <Button className="btn">
-                  <Tooltip title="Edit" placement="top-start" arrow>
-                    <Iconify icon="mdi:pencil" />
-                  </Tooltip>
-                </Button>
-              </DevBtn>
-              
-              <DevBtn
-                icon="delete"
-                onClick={(e) => {
-                  handleDeleteModal(e?.row?.data?._id);
-                }}
-              >
-                <Button className="btn">
-                  <Tooltip title="Delete" placement="top-start" arrow>
-                    <Iconify icon="mdi:trash-outline" />
-                  </Tooltip>
-                </Button>
-              </DevBtn>
-            </Column> */}
 
             <Column dataField="fullName" caption="Full Name" />
             <Column dataField="email" caption="Email" />
             <Column dataField="telephone" caption="Telephone" />
             <Column dataField="description" caption="Description" />
+            <Column cssClass="p-0" type="buttons" caption="CV">
+              <DevBtn
+                onClick={(e) => window.open(e?.row?.data?.cvFile?.url, '_blank')}
+                visible={(e) => (e?.row?.data?.cvFile?.url ? true : false)}
+                icon="edit"
+              >
+                <AttachEmailIcon type="button" />
+              </DevBtn>
+            </Column>
           </DataGrid>
-
-          {/* <TablePagination
-            rowsPerPageOptions={[5, 10, 25]}
-            component="div"
-            count={timetable?.length}
-            rowsPerPage={rowsPerPage}
-            page={page}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          /> */}
         </Card>
         <DeleteModal
           deleteModal={deleteModal}
