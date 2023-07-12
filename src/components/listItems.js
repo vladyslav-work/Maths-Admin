@@ -86,14 +86,14 @@ export const mainListItems = (
         <ListItemText primary="Meet the Team" />
       </ListItemButton>
     </Link>
-    <Link to="/contact">
+    {/* <Link to="/contact">
       <ListItemButton>
         <ListItemIcon>
           <AlternateEmailRoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Contact Us OLD" />
       </ListItemButton>
-    </Link>
+    </Link> */}
     <Link to="/childprofile">
       <ListItemButton>
         <ListItemIcon>
@@ -109,7 +109,7 @@ export const mainListItems = (
           {/* <ForumIcon /> */}
           <AlternateEmailRoundedIcon />
         </ListItemIcon>
-        <ListItemText primary="Join Team" />
+        <ListItemText primary="Join the Team" />
       </ListItemButton>
     </Link>
     <Link to="/user">
