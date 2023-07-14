@@ -256,7 +256,7 @@ export default function TimetablePage() {
   const createPageTitle = async (data) => {
     showLoader(true);
     await axios
-      .post(`${API_URL}/api/timetable/title`, data, {
+      .post(`${API_URL}/api/join-team-title`, data, {
         headers: {
           Authorization: cookies.get('TOKEN'),
         },
@@ -275,7 +275,7 @@ export default function TimetablePage() {
   const updatePageTitle = async (data) => {
     showLoader(true);
     await axios
-      .patch(`${API_URL}/api/timetable/title/${data._id}`, data, {
+      .post(`${API_URL}/api/join-team-title/${data._id}`, data, {
         headers: {
           Authorization: cookies.get('TOKEN'),
         },
@@ -302,9 +302,9 @@ export default function TimetablePage() {
       return;
     }
     if (titleData?.length > 0 && titleData[0]?._id) {
-      return updatePageTitle({ title: pageTitle, subTitle: description, _id: titleData[0]?._id });
+      return updatePageTitle({ title: pageTitle, description: description, _id: titleData[0]?._id });
     }
-    return createPageTitle({ title: pageTitle, subTitle: description });
+    return createPageTitle({ title: pageTitle, description: description });
   };
 
   const handleModal = () => {
