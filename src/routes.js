@@ -42,6 +42,9 @@ import NewFAQ from './pages/FAQ/NewFAQ';
 import NewFAQDetail from './pages/FAQ/NewFAQDetail';
 import UpdateFAQ from './pages/FAQ/UpdateFAQ';
 import JoinTeam from './pages/joinTeam/JoinTeamPage';
+import GalleryPage from './pages/gallery/GalleryPage';
+import NewGallery from './pages/gallery/NewGallery';
+import UpdateGallery from './pages/gallery/UpdateGallery';
 
 // ----------------------------------------------------------------------
 
@@ -200,6 +203,19 @@ export default function Router() {
         {
           path: '/FAQ/newFAQDetail',
           element: <NewFAQDetail />,
+        },
+        {
+          path: '/gallery',
+          element: <GalleryPage />,
+        },
+        {
+          path: '/gallery/new-gallery',
+          element: <NewGallery/>,
+        },
+
+        {
+          path: '/gallery/update-gallery/:id',
+          element: <UpdateGallery />,
         },
       ],
     },

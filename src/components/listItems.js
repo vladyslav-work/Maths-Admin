@@ -1,6 +1,6 @@
 import * as React from 'react';
 import ListItemButton from '@mui/material/ListItemButton';
-
+import CollectionsIcon from '@mui/icons-material/Collections';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
@@ -26,6 +26,14 @@ export const mainListItems = (
           <ImportContactsRoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Classes" />
+      </ListItemButton>
+    </Link>
+    <Link to="/gallery">
+      <ListItemButton>
+        <ListItemIcon>
+          <CollectionsIcon />
+        </ListItemIcon>
+        <ListItemText primary="Gallery" />
       </ListItemButton>
     </Link>
     <Link to="/course">
