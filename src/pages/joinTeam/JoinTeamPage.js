@@ -61,6 +61,7 @@ import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
+
 const TABLE_HEAD = [
   { id: 'title', label: 'Tutoring Class', alignRight: false },
   { id: 'day', label: 'Day', alignRight: false },
