@@ -56,7 +56,7 @@ import {
 } from 'devextreme-react/data-grid';
 import { DeleteModal } from './DeleteModal';
 import Cookies from 'universal-cookie';
-// import { async } from 'q';
+import { async } from 'q';
 import showLoader from 'src/components/loader';
 const cookies = new Cookies();
 // ----------------------------------------------------------------------
