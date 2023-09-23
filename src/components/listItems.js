@@ -16,6 +16,7 @@ import Groups2RoundedIcon from '@mui/icons-material/Groups2Rounded';
 import QuizIcon from '@mui/icons-material/Quiz';
 import HomeIcon from '@mui/icons-material/Home';
 import MiscellaneousServicesIcon from '@mui/icons-material/MiscellaneousServices';
+import PaymentsTwoToneIcon from '@mui/icons-material/PaymentsTwoTone';
 import { Menu, MenuItem } from '@mui/material';
 
 export const mainListItems = (
@@ -118,6 +119,15 @@ export const mainListItems = (
           <AlternateEmailRoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Join the Team" />
+      </ListItemButton>
+    </Link>
+    <Link to="/subscriber">
+      <ListItemButton>
+        <ListItemIcon>
+          {/* <ForumIcon /> */}
+          <PaymentsTwoToneIcon />
+        </ListItemIcon>
+        <ListItemText primary="Payments" />
       </ListItemButton>
     </Link>
     <Link to="/user">

@@ -45,6 +45,7 @@ import JoinTeam from './pages/joinTeam/JoinTeamPage';
 import GalleryPage from './pages/gallery/GalleryPage';
 import NewGallery from './pages/gallery/NewGallery';
 import UpdateGallery from './pages/gallery/UpdateGallery';
+import Subscriber from './pages/subscriber/subscriber';
 
 // ----------------------------------------------------------------------
 
@@ -144,6 +145,10 @@ export default function Router() {
           element: <JoinTeam />,
         },
         {
+          path: '/subscriber',
+          element: <Subscriber />,
+        },
+        {
           path: '/resource',
           element: <ResourcePage />,
         },
@@ -210,7 +215,7 @@ export default function Router() {
         },
         {
           path: '/gallery/new-gallery',
-          element: <NewGallery/>,
+          element: <NewGallery />,
         },
 
         {

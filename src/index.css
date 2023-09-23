@@ -39,7 +39,7 @@ input[type=file] {
   padding: 5px;
   background: #fff;
   border-radius: 10px;
-  border:2px solid #1475cf;
+  border: 2px solid #1475cf;
   cursor: pointer;
 }
 
@@ -58,17 +58,24 @@ input[type=file]::file-selector-button:hover {
   background: #0d45a5;
 }
 
-.ck-editor__editable {min-height: 140px;}
+.ck-editor__editable {
+  min-height: 140px;
+}
 
-.stacky{
-  flex-direction:row;
-   align-items:center ;
-   justify-content:space-between;
+.stacky {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 40px;
 }
+
 @media screen and (max-width: 725px) {
   .stacky {
     flex-direction: column;
   }
 
- }
+}
+
+.subsriber-list span {
+  font-weight: 300;
+}
