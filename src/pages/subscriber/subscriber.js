@@ -107,21 +107,6 @@ export default function Subscriber() {
               showNavigationButtons={true}
             />
             <RowDragging allowReordering={true} showDragIcons={true} />
-            {/* <Column type="buttons" caption="Action" width={200}>
-             
-              <DevBtn
-                icon="delete"
-                onClick={(e) => {
-                  handleDeleteModal(e?.row?.data?._id);
-                }}
-              >
-                <Button className="btn">
-                  <Tooltip title="Delete" placement="top-start" arrow>
-                    <Iconify icon="mdi:trash-outline" />
-                  </Tooltip>
-                </Button>
-              </DevBtn>
-            </Column> */}
 
             <Column dataField="course_name" caption="Course Name" />
             <Column dataField="parent_name" caption="Parent Name" />
