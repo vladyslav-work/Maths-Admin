@@ -7,6 +7,30 @@ import {
   Container,
   Typography,
 } from '@mui/material';
+
+import {
+  LoadPanel,
+  SearchPanel,
+  Paging,
+  Pager,
+  FilterPanel,
+  FilterBuilderPopup,
+  Column,
+  DataGrid,
+  FilterRow,
+  HeaderFilter,
+  GroupPanel,
+  Scrolling,
+  Editing,
+  Summary,
+  GroupItem,
+  TotalItem,
+  ValueFormat,
+  Export,
+  Button as DevBtn,
+  Lookup,
+  RowDragging,
+} from 'devextreme-react/data-grid';
 import axios from 'axios';
 // components
 // sections
@@ -60,45 +84,59 @@ export default function Subscriber() {
           </Typography>
 
         </Stack>
-        <Grid container spacing={{ xs: 2, md: 2 }} columns={{ xs: 4, sm: 8, md: 12 }}>
-          {timetable.map((x, index) => (
-            <Grid item xs={2} sm={4} md={6} key={index}>
-              <Card sx={{ borderRadius: '12px', padding: "20px" }}>
-                <div className='subsriber-list'>
-                  <Stack direction="row" alignItems="center" justifyContent="space-between" mb={2}>
-                    <Typography variant="h5" component="h2" sx={{ fontFamily: 'Open Sans', fontWeight: '700' }}>
-                      {x.course_name}
-                    </Typography>
-                  </Stack>
-                  {/* <Typography variant="h6" component="h2">
-                    <span>Course name:</span>
-                  </Typography> */}
-                  <Typography variant="h6" component="h2">
-                    <span>Parent's name:</span> {x.parent_name}
-                  </Typography>
-                  <Typography variant="h6" component="h2">
-                    <span>Parents' email:</span> {x.parent_email}
-                  </Typography>
-                  <Typography variant="h6" component="h2">
-                    <span>Child's full name:</span> {x.childfull_name}
-                  </Typography>
-                  <Typography variant="h6" component="h2">
-                    <span>Year group :</span>   {x.your_group}
-                  </Typography>
-                  <Typography variant="h6" component="h2">
-                    <span>School name:</span>  {x.shool_name}
-                  </Typography>
-                  <Typography variant="h6" component="h2">
-                    <span>Plan:</span>  {x.plan_price}
-                  </Typography>
-                </div>
 
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
+
+        <Card sx={{ borderRadius: '12px' }}>
+          <DataGrid dataSource={timetable} showBorders={true} autoExpandAll={true} columnAutoWidth={true} keyExpr="_id">
+            <LoadPanel enabled={true} />
+            <SearchPanel visible={true} highlightCaseSensitive={true} />
+            <FilterRow visible={true} />
+            <HeaderFilter visible={true} />
+            <GroupPanel visible={true} />
+            <FilterPanel visible={true} />
+            <FilterBuilderPopup position={{ of: window, at: 'top', my: 'top', offset: { y: 10 } }} />
+            <Scrolling mode="standard" />
+            {/* <Editing mode="row" allowDeleting={true} allowUpdating={true} /> */}
+            <Paging defaultPageSize={10} />
+            <Pager
+              visible={true}
+              allowedPageSizes={[10, 25, 50, 100]}
+              showPageSizeSelector={true}
+              displayMode="full"
+              showInfo={true}
+              showNavigationButtons={true}
+            />
+            <RowDragging allowReordering={true} showDragIcons={true} />
+            {/* <Column type="buttons" caption="Action" width={200}>
+             
+              <DevBtn
+                icon="delete"
+                onClick={(e) => {
+                  handleDeleteModal(e?.row?.data?._id);
+                }}
+              >
+                <Button className="btn">
+                  <Tooltip title="Delete" placement="top-start" arrow>
+                    <Iconify icon="mdi:trash-outline" />
+                  </Tooltip>
+                </Button>
+              </DevBtn>
+            </Column> */}
+
+            <Column dataField="course_name" caption="Course Name" />
+            <Column dataField="parent_name" caption="Parent Name" />
+            <Column dataField="parent_email" caption="Parent Email" />
+            <Column dataField="childfull_name" caption="Childfull Name" />
+            <Column dataField="shool_name" caption="Shool Name" />
+            <Column dataField="plan_price" caption="Plan Price" />
+
+          </DataGrid>
+
+        </Card>
+      </Container >
     </>
   );
 }
+
+
 

@@ -19,6 +19,7 @@ const cookies = new Cookies();
 function UpdateClasses() {
   const { id } = useParams();
   const classes = useStyles();
+  const [bookinglink, setBookinglink] = useState('');
 
   const [title, setTitle] = useState('');
   const [classHours, setclassHours] = useState([{ days: '', time: '' }]);
@@ -65,12 +66,12 @@ function UpdateClasses() {
     setPricing(newPricingValues);
   };
 
-  const updateClass = async (title, classHours, pricing, description, details, background, img) => {
+  const updateClass = async (title, classHours, pricing, description, details, background, bookinglink, img) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/classes/${id}`,
-        { title, classHours, pricing, description, details, background, img },
+        { title, classHours, pricing, description, details, background, bookinglink, img },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -111,6 +112,7 @@ function UpdateClasses() {
         setDescription(result?.description);
         setDetails(result?.details);
         setBackground(result?.background);
+        setBookinglink(result?.bookinglink);
         // setImg(result?.img?.url);
         getBase64FromUrl(result?.img?.url);
       })
@@ -144,7 +146,7 @@ function UpdateClasses() {
       toast.error('Image is required');
       return;
     }
-    updateClass(title, classHours, pricing, description, details, background, img);
+    updateClass(title, classHours, pricing, description, details, background, bookinglink, img);
   };
 
   const back = (e) => {
@@ -168,13 +170,22 @@ function UpdateClasses() {
         }}
       >
         <TextField
-          // className={classes.formFields}
+          className={classes.formFields}
           onChange={(e) => setTitle(e.target.value)}
           value={title}
           label="Title"
           type="text"
           margin="normal"
           style={{ width: '82%' }}
+        />
+        <TextField
+          className={classes.formFields}
+          sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+          value={bookinglink}
+          onChange={(e) => setBookinglink(e.target.value)}
+          label="Booking Link"
+          type="text"
+          margin="normal"
         />
         <>
           {classHours?.map((element, index) => (

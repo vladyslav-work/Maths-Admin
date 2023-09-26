@@ -30,6 +30,7 @@ const cookies = new Cookies();
 function NewClasses() {
   const classes = useStyles();
   const [open, setOpen] = useState(false);
+  const [bookinglink, setBookinglink] = useState('');
 
   const [title, setTitle] = useState('');
   const [classHours, setclassHours] = useState([{ days: '', time: '' }]);
@@ -73,12 +74,12 @@ function NewClasses() {
     setPricing(newPricingValues);
   };
 
-  const createClass = async ({ title, classHours, pricing, description, details, background, img }) => {
+  const createClass = async ({ title, classHours, pricing, description, details, background, img, bookinglink }) => {
     showLoader(true);
     await axios
       .post(
         `${API_URL}/api/classes`,
-        { title, classHours, pricing, description, details, background, img },
+        { title, classHours, pricing, description, details, background, img, bookinglink },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -121,7 +122,7 @@ function NewClasses() {
       return;
     }
 
-    createClass({ title, classHours, pricing, description, details, background, img });
+    createClass({ title, classHours, pricing, description, details, background, img, bookinglink });
   };
 
   const back = (e) => {
@@ -146,13 +147,23 @@ function NewClasses() {
       >
         <>
           <TextField
-            // className={classes.formFields}
+            className={classes.formFields}
             onChange={(e) => setTitle(e.target.value)}
             value={title}
+            sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
             label="Title"
             type="text"
             margin="normal"
-            style={{ width: '82%' }}
+          // style={{ width: '82%' }}
+          />
+          <TextField
+            className={classes.formFields}
+            sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+            value={bookinglink}
+            onChange={(e) => setBookinglink(e.target.value)}
+            label="Booking Link"
+            type="text"
+            margin="normal"
           />
         </>
         <br />
