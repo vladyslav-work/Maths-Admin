@@ -25,12 +25,16 @@ import QuillEditor from '../../utils/QuillEditor';
 import { Fragment } from 'react';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import InputAdornment from '@mui/material/InputAdornment';
+
 const cookies = new Cookies();
 
 function NewClasses() {
   const classes = useStyles();
   const [open, setOpen] = useState(false);
   const [bookinglink, setBookinglink] = useState('');
+  const [firstTermClass, setFirstTermClass] = useState('');
+  const [termPrice, setTermPrice] = useState('');
 
   const [title, setTitle] = useState('');
   const [classHours, setclassHours] = useState([{ days: '', time: '' }]);
@@ -74,12 +78,12 @@ function NewClasses() {
     setPricing(newPricingValues);
   };
 
-  const createClass = async ({ title, classHours, pricing, description, details, background, img, bookinglink }) => {
+  const createClass = async ({ title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice }) => {
     showLoader(true);
     await axios
       .post(
         `${API_URL}/api/classes`,
-        { title, classHours, pricing, description, details, background, img, bookinglink },
+        { title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -122,7 +126,7 @@ function NewClasses() {
       return;
     }
 
-    createClass({ title, classHours, pricing, description, details, background, img, bookinglink });
+    createClass({ title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice });
   };
 
   const back = (e) => {
@@ -162,6 +166,30 @@ function NewClasses() {
             value={bookinglink}
             onChange={(e) => setBookinglink(e.target.value)}
             label="Booking Link"
+            type="text"
+            margin="normal"
+          />
+        </>
+        <>
+          <TextField
+            className={classes.formFields}
+            onChange={(e) => setFirstTermClass(e.target.value)}
+            value={firstTermClass}
+            sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+            label="First Term for Tution class B"
+            type="text"
+            margin="normal"
+          // style={{ width: '82%' }}
+          />
+          <TextField
+            className={classes.formFields}
+            sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
+            value={termPrice}
+            onChange={(e) => setTermPrice(e.target.value)}
+            InputProps={{
+              startAdornment: <InputAdornment position="start">£</InputAdornment>,
+            }}
+            label="Price"
             type="text"
             margin="normal"
           />
