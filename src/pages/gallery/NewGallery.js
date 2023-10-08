@@ -21,12 +21,15 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewGallery() {
   const classes = useStyles();
   const [open, setOpen] = useState(false);
-
+  const [subjectStatus, setSubjectStatus] = useState("english")
   const [title, setTitle] = useState('');
   const [details, setDetails] = useState('');
   // const [background, setBackground] = useState('#FF5733');
@@ -35,13 +38,12 @@ function NewGallery() {
   const navigate = useNavigate();
 
 
-  const createClass = async ({ title, details, img }) => {
-    debugger
+  const createClass = async ({ title, details, img, subjectStatus }) => {
     showLoader(true);
     await axios
       .post(
         `${API_URL}/api/gallery`,
-        { title, details, img },
+        { title, details, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -72,7 +74,7 @@ function NewGallery() {
       return;
     }
 
-    createClass({ title, details, img });
+    createClass({ title, details, img, subjectStatus });
   };
 
   const back = (e) => {
@@ -96,8 +98,19 @@ function NewGallery() {
         }}
       >
         <>
+          <Select
+            className={classes.formFields}
+            labelId="demo-simple-select-label"
+            // id="demo-simple-select"
+            value={subjectStatus}
+            // label="Subject"
+            onChange={(e) => setSubjectStatus(e.target.value)}
+          >
+            <MenuItem value={"english"}>English</MenuItem>
+            <MenuItem value={"math"}>Math</MenuItem>
+          </Select>
           <TextField
-            // className={classes.formFields}
+            className={classes.formFields}
             onChange={(e) => setTitle(e.target.value)}
             value={title}
             label="Title"

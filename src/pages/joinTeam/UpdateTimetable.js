@@ -8,23 +8,27 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function UpdateTimetable() {
   const classes = useStyles();
   const { id } = useParams();
   const [tutoringClass, setTutoringClass] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
+
   const [day, setDay] = useState('');
   const [time, setTime] = useState('');
 
   const navigate = useNavigate();
 
-  const updateTimetable = async (tutoringClass, day, time) => {
+  const updateTimetable = async (tutoringClass, day, time, subjectStatus) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/timetable/${id}`,
-        { tutoringClass, day, time },
+        { tutoringClass, day, time, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -48,6 +52,7 @@ function UpdateTimetable() {
         setTutoringClass(result?.tutoringClass);
         setDay(result?.day);
         setTime(result?.time);
+        setSubjectStatus(result?.subjectStatus);
       })
       .catch((error) => console.log('error', error));
   }, [id]);
@@ -67,7 +72,7 @@ function UpdateTimetable() {
       toast.error('Time is required');
       return;
     }
-    updateTimetable(tutoringClass, day, time);
+    updateTimetable(tutoringClass, day, time, subjectStatus);
   };
 
   const back = (e) => {
@@ -90,6 +95,17 @@ function UpdateTimetable() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFields}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={tutoringClass}

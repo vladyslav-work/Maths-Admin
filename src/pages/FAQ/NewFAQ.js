@@ -7,6 +7,8 @@ import FileBase from 'react-file-base64';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
@@ -20,6 +22,8 @@ function NewFAQ() {
   const [testi, setTesti] = useState({
     question: '',
     answer: '',
+    subjectStatus: "english"
+
   });
   const [open, setOpen] = useState(false);
 
@@ -72,6 +76,18 @@ function NewFAQ() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={testi.subjectStatus}
+          // label="Subject"
+          onChange={(e) => setTesti({ ...testi, subjectStatus: e.target.value })}
+
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={testi.question}
@@ -117,6 +133,15 @@ const useStyles = makeStyles((theme) =>
         flexBasis: '90%',
       },
     },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
+      },
+    },
+
     textEditor: {
       flexBasis: '91.5%',
       [theme.breakpoints.down('sm')]: {

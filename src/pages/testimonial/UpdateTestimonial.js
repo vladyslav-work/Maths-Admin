@@ -12,6 +12,9 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function UpdateTestimonial() {
@@ -24,13 +27,14 @@ function UpdateTestimonial() {
   const [background2, setBackground2] = useState('');
   const [img, setImg] = useState('');
   const [open, setOpen] = useState(false);
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
-  const updateTesti = async (title, background, img) => {
+  const updateTesti = async (title, background, img, subjectStatus) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/testimonial/${id}`,
-        { title, background, img },
+        { title, background, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -67,6 +71,7 @@ function UpdateTestimonial() {
       .then((result) => {
         setTitle(result?.title);
         setBackground(result?.background);
+        setSubjectStatus(result?.subjectStatus);
         // setImg(result?.img);
         getBase64FromUrl(result?.img?.url);
       })
@@ -83,7 +88,7 @@ function UpdateTestimonial() {
       toast.error('Image is required');
       return;
     }
-    updateTesti(title, background, img);
+    updateTesti(title, background, img, subjectStatus);
   };
 
   const back = (e) => {
@@ -106,6 +111,17 @@ function UpdateTestimonial() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFields}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={title}

@@ -69,7 +69,7 @@ export const mainListItems = (
         <ListItemText primary="Testimonials" />
       </ListItemButton>
     </Link>
-    <Link to="/about-us">
+    <Link to="/about-us-list">
       <ListItemButton>
         <ListItemIcon>
           <HomeIcon />

@@ -29,6 +29,7 @@ import ReactHtmlParser from 'react-html-parser';
 // components
 import Iconify from '../../components/iconify';
 // sections
+import Select from '@mui/material/Select';
 
 // mock
 import { API_URL } from '../../api';
@@ -108,6 +109,7 @@ export default function GalleryPage() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -126,16 +128,18 @@ export default function GalleryPage() {
   // };
 
   useEffect(() => {
+    getListGallery("english")
+  }, [plus]);
+
+  const getListGallery = (parm) => {
     axios
-      .get(`${API_URL}/api/gallery`)
+      .get(`${API_URL}/api/gallery?subject=${parm}`)
       .then((res) => {
-        setClas(res.data);
+        setClas([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
-
+  }
 
 
 
@@ -195,14 +199,27 @@ export default function GalleryPage() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Gallery
           </Typography>
-          <Button
-            onClick={(e) => createNew(e)}
-            variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            Add a New Gallery
-          </Button>
+          <div>
+            <Button
+              onClick={(e) => createNew(e)}
+              variant="contained"
+              style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              Add a New Gallery
+            </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListGallery(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
+          </div>
         </Stack>
 
         <Card sx={{ borderRadius: '12px' }}>

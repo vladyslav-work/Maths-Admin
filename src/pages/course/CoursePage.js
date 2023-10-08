@@ -28,6 +28,8 @@ import axios from 'axios';
 // components
 import Iconify from '../../components/iconify';
 import Scrollbar from '../../components/scrollbar';
+import Select from '@mui/material/Select';
+
 // sections
 import { CourseListHead, CourseListToolbar } from '../../sections/@dashboard/course';
 // mock
@@ -112,6 +114,7 @@ export default function CoursePage() {
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -130,15 +133,17 @@ export default function CoursePage() {
   // };
 
   useEffect(() => {
+    getListCourrse("english")
+  }, [plus]);
+  const getListCourrse = (parm) => {
     axios
-      .get(`${API_URL}/api/courses/`)
+      .get(`${API_URL}/api/courses?subject=${parm}`)
       .then((res) => {
-        setCourses(res.data);
+        setCourses([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
     setCurrentId(rowId);
@@ -248,14 +253,27 @@ export default function CoursePage() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Courses
           </Typography>
-          <Button
-            onClick={(e) => createNew(e)}
-            variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            Add a New Course
-          </Button>
+          <div>
+            <Button
+              onClick={(e) => createNew(e)}
+              variant="contained"
+              style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              Add a New Course
+            </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListCourrse(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
+          </div>
         </Stack>
 
         <Card sx={{ borderRadius: '12px' }}>

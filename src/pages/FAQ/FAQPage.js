@@ -23,6 +23,8 @@ import {
   TablePagination,
   Tooltip,
 } from '@mui/material';
+import Select from '@mui/material/Select';
+
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 // components
@@ -106,6 +108,7 @@ export default function FAQPage() {
   const [testi, setTesti] = useState([]);
   const [currentId, setCurrentId] = useState(null);
   const [plus, setPlus] = useState(0);
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
@@ -127,15 +130,18 @@ export default function FAQPage() {
   // };
 
   useEffect(() => {
+    getListFaq("english")
+  }, [plus]);
+
+  const getListFaq = (parm) => {
     axios
-      .get(`${API_URL}/api/FAQ/`)
+      .get(`${API_URL}/api/FAQ?subject=${parm}`)
       .then((res) => {
-        setTesti(res.data);
+        setTesti([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
     setCurrentId(rowId);
@@ -271,6 +277,17 @@ export default function FAQPage() {
             >
               Add a New FAQ
             </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListFaq(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
           </div>
         </Stack>
         <Card sx={{ borderRadius: '12px' }}>

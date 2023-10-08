@@ -53,6 +53,8 @@ import { toast } from 'react-toastify';
 import { DeleteModal } from './DeleteModal';
 
 import Cookies from 'universal-cookie';
+import Select from '@mui/material/Select';
+
 const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
@@ -106,6 +108,7 @@ export default function TestimonialPage() {
   const [testi, setTesti] = useState([]);
   const [currentId, setCurrentId] = useState(null);
   const [plus, setPlus] = useState(0);
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
@@ -127,15 +130,18 @@ export default function TestimonialPage() {
   // };
 
   useEffect(() => {
+    getLsitTesi("english")
+  }, [plus]);
+
+  const getLsitTesi = (parm) => {
     axios
-      .get(`${API_URL}/api/testimonial/`)
+      .get(`${API_URL}/api/testimonial?subject=${parm}`)
       .then((res) => {
-        setTesti(res.data);
+        setTesti([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
     setCurrentId(rowId);
@@ -244,14 +250,27 @@ export default function TestimonialPage() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Testimonials
           </Typography>
-          <Button
-            onClick={(e) => createNew(e)}
-            variant="contained"
-            style={{ padding: '8px px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            Add a New Testimonial
-          </Button>
+          <div>
+            <Button
+              onClick={(e) => createNew(e)}
+              variant="contained"
+              style={{ padding: '8px px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              Add a New Testimonial
+            </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getLsitTesi(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
+          </div>
         </Stack>
         <Card sx={{ borderRadius: '12px' }}>
           {/* <TestimonialListToolbar

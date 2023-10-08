@@ -8,11 +8,14 @@ import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewTimetable() {
   const classes = useStyles();
-  const [timetable, setTimetable] = useState({ tutoringClass: '', day: '', time: '' });
+  const [timetable, setTimetable] = useState({ tutoringClass: '', day: '', time: '', subjectStatus: "english" });
 
   const navigate = useNavigate();
 
@@ -69,6 +72,18 @@ function NewTimetable() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFields}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={timetable.subjectStatus}
+          // label="Subject"
+          onChange={(e) => setTimetable({ ...timetable, subjectStatus: e.target.value })}
+
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={timetable.tutoringClass}

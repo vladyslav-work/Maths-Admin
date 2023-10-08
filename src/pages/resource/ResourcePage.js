@@ -51,6 +51,8 @@ import {
 } from 'devextreme-react/data-grid';
 import { DeleteModal } from './DeleteModal';
 import Cookies from 'universal-cookie';
+import Select from '@mui/material/Select';
+
 const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
@@ -108,6 +110,7 @@ export default function ResourcePage() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -126,15 +129,18 @@ export default function ResourcePage() {
   // };
 
   useEffect(() => {
+    getListResource("english")
+  }, [plus]);
+
+  const getListResource = (parm) => {
     axios
-      .get(`${API_URL}/api/resources/`)
+      .get(`${API_URL}/api/resources?subject=${parm}`)
       .then((res) => {
-        setResources(res.data);
+        setResources([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
     setCurrentId(rowId);
@@ -243,14 +249,27 @@ export default function ResourcePage() {
           <Typography variant="h4" gutterBottom style={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Resources
           </Typography>
-          <Button
-            onClick={(e) => createNew(e)}
-            variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '600' }}
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            Add a New Resource
-          </Button>
+          <div>
+            <Button
+              onClick={(e) => createNew(e)}
+              variant="contained"
+              style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '600' }}
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              Add a New Resource
+            </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListResource(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
+          </div>
         </Stack>
         <Card sx={{ borderRadius: '12px' }}>
           {/* <ResourceListToolbar

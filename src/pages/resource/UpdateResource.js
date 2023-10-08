@@ -10,6 +10,8 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function UpdateResource() {
@@ -22,15 +24,17 @@ function UpdateResource() {
   const [longDescription, setLongDescription] = useState('');
   const [background, setBackground] = useState('');
   const [background2, setBackground2] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
+
 
   const [open, setOpen] = useState(false);
 
-  const updateInterest = async (title, description, longDescription, background) => {
+  const updateInterest = async (title, description, longDescription, background, subjectStatus) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/resources/${id}`,
-        { title, description, longDescription, background },
+        { title, description, longDescription, background, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -56,6 +60,7 @@ function UpdateResource() {
         setLongDescription(result?.longDescription);
         setBackground(result?.background);
         setBackground2(result?.background);
+        setSubjectStatus(result?.subjectStatus);
       })
       .catch((error) => console.log('error', error));
   }, [id]);
@@ -76,7 +81,7 @@ function UpdateResource() {
       toast.error('Description is required');
       return;
     }
-    updateInterest(title, description, longDescription, background);
+    updateInterest(title, description, longDescription, background, subjectStatus);
   };
 
   const back = (e) => {
@@ -98,6 +103,17 @@ function UpdateResource() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFields}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={title}

@@ -10,6 +10,8 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewResource() {
@@ -22,13 +24,14 @@ function NewResource() {
   const [background, setBackground] = useState('#FF5733');
   const [background2, setBackground2] = useState('#FF5733');
   const [open, setOpen] = useState(false);
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
-  const createResource = async (title, description, longDescription, background) => {
+  const createResource = async (title, description, longDescription, background, subjectStatus) => {
     showLoader(true);
     await axios
       .post(
         `${API_URL}/api/resources`,
-        { title, description, longDescription, background },
+        { title, description, longDescription, background, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -59,7 +62,7 @@ function NewResource() {
       toast.error('Description is required');
       return;
     }
-    createResource(title, description, longDescription, background);
+    createResource(title, description, longDescription, background, subjectStatus);
   };
 
   const back = (e) => {
@@ -81,6 +84,17 @@ function NewResource() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFields}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={title}

@@ -11,6 +11,8 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function UpdateCourse() {
@@ -21,6 +23,8 @@ function UpdateCourse() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
+
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [cost, setCost] = useState('');
@@ -28,12 +32,12 @@ function UpdateCourse() {
   const [bookinglink, setBookinglink] = useState('');
   const [img, setImg] = useState('');
 
-  const updateCourse = async (title, description, longDescription, date, time, cost, location, bookinglink, img) => {
+  const updateCourse = async (title, description, longDescription, date, time, cost, location, bookinglink, img, subjectStatus) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/courses/${id}`,
-        { title, description, longDescription, date, time, cost, location, bookinglink, img },
+        { title, description, longDescription, date, time, cost, location, bookinglink, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -76,6 +80,7 @@ function UpdateCourse() {
         setCost(result?.cost);
         setLocation(result?.location);
         setBookinglink(result?.bookinglink);
+        setSubjectStatus(result?.subjectStatus);
         setDate(result?.date);
         // setImg(result?.img)
         getBase64FromUrl(result?.img?.url);
@@ -118,7 +123,7 @@ function UpdateCourse() {
       toast.error('Image is required');
       return;
     }
-    updateCourse(title, description, longDescription, date, time, cost, location, bookinglink, img);
+    updateCourse(title, description, longDescription, date, time, cost, location, bookinglink, img, subjectStatus);
   };
 
   const back = (e) => {
@@ -140,6 +145,17 @@ function UpdateCourse() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={title}
@@ -253,6 +269,14 @@ const useStyles = makeStyles((theme) =>
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     textEditor: {

@@ -11,6 +11,9 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewCourse() {
@@ -25,14 +28,16 @@ function NewCourse() {
   const [cost, setCost] = useState('');
   const [location, setLocation] = useState('');
   const [bookinglink, setBookinglink] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
+
   const [img, setImg] = useState('');
 
-  const createCourse = async (title, description, longDescription, date, time, cost, location, bookinglink, img) => {
+  const createCourse = async (title, description, longDescription, date, time, cost, location, bookinglink, img, subjectStatus) => {
     showLoader(true);
     await axios
       .post(
         `${API_URL}/api/courses`,
-        { title, description, longDescription, date, time, cost, location, bookinglink, img },
+        { title, description, longDescription, date, time, cost, location, bookinglink, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -82,7 +87,7 @@ function NewCourse() {
       toast.error('Image is required');
       return;
     }
-    createCourse(title, description, longDescription, date, time, cost, location, bookinglink, img);
+    createCourse(title, description, longDescription, date, time, cost, location, bookinglink, img, subjectStatus);
   };
 
   const back = (e) => {
@@ -105,6 +110,17 @@ function NewCourse() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           sx={{ fontFamily: 'Open Sans', fontWeight: '400' }}
@@ -227,6 +243,14 @@ const useStyles = makeStyles((theme) =>
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     textEditor: {

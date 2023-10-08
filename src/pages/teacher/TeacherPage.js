@@ -57,6 +57,8 @@ import { toast } from 'react-toastify';
 import { DeleteModal } from './DeleteModal';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import Select from '@mui/material/Select';
+
 const cookies = new Cookies();
 // ----------------------------------------------------------------------
 
@@ -116,6 +118,7 @@ export default function TeacherPage() {
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
   const [description, setDescription] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -134,15 +137,18 @@ export default function TeacherPage() {
   // };
 
   useEffect(() => {
+    getListTeachers("english")
+  }, [plus]);
+
+  const getListTeachers = (parm) => {
     axios
-      .get(`${API_URL}/api/teachers/`)
+      .get(`${API_URL}/api/teachers?subject=${parm}`)
       .then((res) => {
-        setTeachers(res.data);
+        setTeachers([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
     setCurrentId(rowId);
@@ -315,6 +321,17 @@ export default function TeacherPage() {
             >
               Team TEXT
             </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListTeachers(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
           </div>
         </Stack>
         <Modal
@@ -360,7 +377,7 @@ export default function TeacherPage() {
               <Button
                 variant="contained"
                 type="submit"
-                // style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
+              // style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
               >
                 Save
               </Button>

@@ -26,7 +26,8 @@ import { Fragment } from 'react';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
 import InputAdornment from '@mui/material/InputAdornment';
-
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewClasses() {
@@ -44,6 +45,7 @@ function NewClasses() {
   const [background, setBackground] = useState('#FF5733');
   const [background2, setBackground2] = useState('');
   const [img, setImg] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
   const navigate = useNavigate();
 
   const handleclassHoursChange = (i, e) => {
@@ -78,12 +80,12 @@ function NewClasses() {
     setPricing(newPricingValues);
   };
 
-  const createClass = async ({ title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice }) => {
+  const createClass = async ({ title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice, subjectStatus }) => {
     showLoader(true);
     await axios
       .post(
         `${API_URL}/api/classes`,
-        { title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice },
+        { title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -126,7 +128,7 @@ function NewClasses() {
       return;
     }
 
-    createClass({ title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice });
+    createClass({ title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice, subjectStatus });
   };
 
   const back = (e) => {
@@ -141,6 +143,7 @@ function NewClasses() {
           New Class
         </Typography>
       </Stack>
+
       <Box
         component="form"
         onSubmit={handleSubmit}
@@ -149,6 +152,19 @@ function NewClasses() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        {/* <InputLabel id="demo-simple-select-label">Subject</InputLabel> */}
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
+
         <>
           <TextField
             className={classes.formFields}
@@ -375,6 +391,14 @@ const useStyles = makeStyles((theme) =>
 
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     nestedField: {

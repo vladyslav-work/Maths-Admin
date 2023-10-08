@@ -8,7 +8,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
 import axios from 'axios';
-
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
@@ -22,6 +23,7 @@ function UpdateClasses() {
   const { id } = useParams();
   const classes = useStyles();
   const [bookinglink, setBookinglink] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
   const [firstTermClass, setFirstTermClass] = useState('');
   const [termPrice, setTermPrice] = useState('');
 
@@ -70,12 +72,12 @@ function UpdateClasses() {
     setPricing(newPricingValues);
   };
 
-  const updateClass = async (title, classHours, pricing, description, details, background, bookinglink, firstTermClass, termPrice, img) => {
+  const updateClass = async (title, classHours, pricing, description, details, background, bookinglink, firstTermClass, termPrice, img, subjectStatus) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/classes/${id}`,
-        { title, classHours, pricing, description, details, background, bookinglink, firstTermClass, termPrice, img },
+        { title, classHours, pricing, description, details, background, bookinglink, firstTermClass, termPrice, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -119,6 +121,7 @@ function UpdateClasses() {
         setBookinglink(result?.bookinglink);
         setFirstTermClass(result?.firstTermClass);
         setTermPrice(result?.termPrice);
+        setSubjectStatus(result?.subjectStatus);
         // setImg(result?.img?.url);
         getBase64FromUrl(result?.img?.url);
       })
@@ -152,7 +155,7 @@ function UpdateClasses() {
       toast.error('Image is required');
       return;
     }
-    updateClass(title, classHours, pricing, description, details, background, bookinglink, firstTermClass, termPrice, img);
+    updateClass(title, classHours, pricing, description, details, background, bookinglink, firstTermClass, termPrice, img, subjectStatus);
   };
 
   const back = (e) => {
@@ -175,6 +178,17 @@ function UpdateClasses() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           onChange={(e) => setTitle(e.target.value)}
@@ -393,6 +407,14 @@ const useStyles = makeStyles((theme) =>
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     textEditor: {

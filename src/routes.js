@@ -46,6 +46,8 @@ import GalleryPage from './pages/gallery/GalleryPage';
 import NewGallery from './pages/gallery/NewGallery';
 import UpdateGallery from './pages/gallery/UpdateGallery';
 import Subscriber from './pages/subscriber/subscriber';
+import AboutUsPage from './pages/aboutus/AboutUsPage';
+import UpadateAboutUs from './pages/aboutus/UpdateAboutUs';
 
 // ----------------------------------------------------------------------
 
@@ -190,8 +192,16 @@ export default function Router() {
           element: <Settings />,
         },
         {
-          path: '/about-us',
+          path: '/new-bout-us',
           element: <NewAboutUs />,
+        },
+        {
+          path: '/about-us-list',
+          element: <AboutUsPage />,
+        },
+        {
+          path: '/about-us-update/:id',
+          element: <UpadateAboutUs />,
         },
         {
           path: '/FAQ',

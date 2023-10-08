@@ -11,6 +11,8 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function UpdateTeacher() {
@@ -19,16 +21,17 @@ function UpdateTeacher() {
   const [name, setName] = useState('');
   const [frontDescription, setFrontDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
   const [img, setImg] = useState('');
 
   const navigate = useNavigate();
 
-  const updateTeacher = async (name, frontDescription, longDescription, img) => {
+  const updateTeacher = async (name, frontDescription, longDescription, img, subjectStatus) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/teachers/${id}`,
-        { name, frontDescription, longDescription, img },
+        { name, frontDescription, longDescription, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -66,6 +69,7 @@ function UpdateTeacher() {
         setName(result?.name);
         setFrontDescription(result?.frontDescription);
         setLongDescription(result?.longDescription);
+        setSubjectStatus(result?.subjectStatus);
         // setImg(result?.img);
         getBase64FromUrl(result?.img?.url);
       })
@@ -90,7 +94,7 @@ function UpdateTeacher() {
       toast.error('Image is required');
       return;
     }
-    updateTeacher(name, frontDescription, longDescription, img);
+    updateTeacher(name, frontDescription, longDescription, img, subjectStatus);
   };
 
   const back = (e) => {
@@ -113,6 +117,17 @@ function UpdateTeacher() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           onChange={(e) => setName(e.target.value)}
@@ -190,6 +205,14 @@ const useStyles = makeStyles((theme) =>
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     textEditor: {

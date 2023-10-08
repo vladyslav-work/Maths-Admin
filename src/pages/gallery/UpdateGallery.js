@@ -12,12 +12,14 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function UpdateGallery() {
   const { id } = useParams();
   const classes = useStyles();
-
+  const [subjectStatus, setSubjectStatus] = useState("english")
   const [title, setTitle] = useState('');
   const [details, setDetails] = useState('');
   // const [background, setBackground] = useState('');
@@ -35,12 +37,12 @@ function UpdateGallery() {
 
 
 
-  const updateClass = async (title, details, img) => {
+  const updateClass = async (title, details, img, subjectStatus) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/gallery/${id}`,
-        { title, details, img },
+        { title, details, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -80,6 +82,7 @@ function UpdateGallery() {
         // setBackground(result?.background);
         // setImg(result?.img?.url);
         getBase64FromUrl(result?.img?.url);
+        setSubjectStatus(result?.subjectStatus);
       })
       .catch((error) => console.log('error', error));
   }, [id]);
@@ -99,7 +102,7 @@ function UpdateGallery() {
       toast.error('Image is required');
       return;
     }
-    updateClass(title, details, img);
+    updateClass(title, details, img, subjectStatus);
   };
 
   const back = (e) => {
@@ -122,8 +125,19 @@ function UpdateGallery() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFields}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
-          // className={classes.formFields}
+          className={classes.formFields}
           onChange={(e) => setTitle(e.target.value)}
           value={title}
           label="Title"

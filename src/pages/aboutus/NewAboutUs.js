@@ -13,6 +13,9 @@ import { useEffect } from 'react';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
 import QuillEditor from 'src/utils/QuillEditor';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewAboutUs() {
@@ -24,10 +27,11 @@ function NewAboutUs() {
     aboutImg: '',
     heading: '',
     subHeading: '',
+    subjectStatus: "english"
     // paragraph: '',
   });
   const [paragraph, setParagraph] = useState('');
-  const [paragraphCondition, setParagraphCondition] = useState(false);
+  // const [paragraphCondition, setParagraphCondition] = useState(false);
 
   const createAboutData = async () => {
     showLoader(true);
@@ -43,6 +47,7 @@ function NewAboutUs() {
       )
       .then((res) => {
         toast.success(res.data?.message || 'Data added successfully.');
+        navigate('/about-us-list');
       })
       .catch((err) => console.log(err));
     showLoader(false);
@@ -84,29 +89,31 @@ function NewAboutUs() {
     });
   };
 
-  useEffect(() => {
-    fetch(`${API_URL}/api/about-us`, {
-      method: 'GET',
-    })
-      .then(async (response) => {
-        let result = await response.json();
+  // useEffect(() => {
+  //   fetch(`${API_URL}/api/about-us`, {
+  //     method: 'GET',
+  //   })
+  //     .then(async (response) => {
+  //       let result = await response.json();
 
-        let data = {
-          heading: result?.heading ?? '',
-          subHeading: result?.subHeading ?? '',
-          // paragraph: result.paragraph,
-        };
-        if (result?.aboutImg?.url) {
-          data.aboutImg = await getBase64FromUrl(result?.aboutImg?.url);
-        } else {
-          data.aboutImg = '';
-        }
-        setParagraph(result?.paragraph ?? '');
-        setAboutData(data);
-        setParagraphCondition(true);
-      })
-      .catch((error) => console.log('error', error));
-  }, [id]);
+  //       let data = {
+  //         heading: result?.heading ?? '',
+  //         subHeading: result?.subHeading ?? '',
+  //         subHeading: result?.subHeading ?? '',
+  //         subjectStatus: result?.subjectStatus ?? '',
+  //         // paragraph: result.paragraph,
+  //       };
+  //       if (result?.aboutImg?.url) {
+  //         data.aboutImg = await getBase64FromUrl(result?.aboutImg?.url);
+  //       } else {
+  //         data.aboutImg = '';
+  //       }
+  //       setParagraph(result?.paragraph ?? '');
+  //       setAboutData(data);
+  //       setParagraphCondition(true);
+  //     })
+  //     .catch((error) => console.log('error', error));
+  // }, [id]);
 
   return (
     <Container>
@@ -158,6 +165,18 @@ function NewAboutUs() {
             </div>
           </Grid>
         </Grid>
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={aboutData.subjectStatus}
+          // label="Subject"
+          onChange={(e) => setAboutData({ ...aboutData, subjectStatus: e.target.value })}
+
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
 
         <TextField
           className={classes.formFields}
@@ -187,7 +206,7 @@ function NewAboutUs() {
         /> */}
         <div className={classes.textEditor}>
           <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Paragraph</p>
-          {paragraphCondition && <QuillEditor setDesc={setParagraph} value={paragraph} />}
+          <QuillEditor setDesc={setParagraph} value={paragraph} />
         </div>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
@@ -215,6 +234,14 @@ const useStyles = makeStyles((theme) =>
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     textEditor: {

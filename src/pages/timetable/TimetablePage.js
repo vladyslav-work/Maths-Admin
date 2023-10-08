@@ -56,6 +56,8 @@ import {
 } from 'devextreme-react/data-grid';
 import { DeleteModal } from './DeleteModal';
 import Cookies from 'universal-cookie';
+import Select from '@mui/material/Select';
+
 // import { async } from 'q';
 import showLoader from 'src/components/loader';
 const cookies = new Cookies();
@@ -117,6 +119,7 @@ export default function TimetablePage() {
   const [titleData, setTitleData] = useState([]);
   const [pageTitle, setPageTitle] = useState('');
   const [pageSubTitle, setPageSubTitle] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
@@ -138,15 +141,17 @@ export default function TimetablePage() {
   // };
 
   useEffect(() => {
+    getListTimable("english")
+  }, [plus]);
+  const getListTimable = (parm) => {
     axios
-      .get(`${API_URL}/api/timetable/`)
+      .get(`${API_URL}/api/timetable?subject=${parm}`)
       .then((res) => {
-        setTimetable(res.data);
+        setTimetable([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
   useEffect(() => {
     axios
       .get(`${API_URL}/api/timetable/title`)
@@ -348,6 +353,17 @@ export default function TimetablePage() {
             >
               Change Title
             </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListTimable(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
           </div>
         </Stack>
         <Modal

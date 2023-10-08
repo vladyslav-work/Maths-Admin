@@ -12,22 +12,27 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function UpdateFAQ() {
   const classes = useStyles();
   const { id } = useParams();
   const navigate = useNavigate();
+  const [subjectStatus, setSubjectStatus] = useState("english")
 
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
 
-  const updateTesti = async (question, answer) => {
+  const updateTesti = async (question, answer, subjectStatus,) => {
     showLoader(true);
     await axios
       .patch(
         `${API_URL}/api/FAQ/${id}`,
-        { question, answer },
+        { question, answer, subjectStatus },
+        { question, answer, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -50,6 +55,7 @@ function UpdateFAQ() {
       .then((result) => {
         setQuestion(result?.question);
         setAnswer(result?.answer);
+        setSubjectStatus(result?.subjectStatus);
       })
       .catch((error) => console.log('error', error));
   }, [id]);
@@ -64,7 +70,7 @@ function UpdateFAQ() {
       toast.error('Answer is required');
       return;
     }
-    updateTesti(question, answer);
+    updateTesti(question, answer, subjectStatus);
   };
 
   const back = (e) => {
@@ -87,6 +93,17 @@ function UpdateFAQ() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={question}
@@ -130,6 +147,14 @@ const useStyles = makeStyles((theme) =>
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     textEditor: {

@@ -11,6 +11,9 @@ import { API_URL } from '../../api';
 import QuillEditor from '../../utils/QuillEditor';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewTeacher() {
@@ -19,16 +22,17 @@ function NewTeacher() {
   const [name, setName] = useState('');
   const [frontDescription, setFrontDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
+  const [subjectStatus, setSubjectStatus] = useState("english")
   const [img, setImg] = useState('');
 
   const navigate = useNavigate();
 
-  const createTeacher = async (name, frontDescription, longDescription, img) => {
+  const createTeacher = async (name, frontDescription, longDescription, img, subjectStatus) => {
     showLoader(true);
     await axios
       .post(
         `${API_URL}/api/teachers`,
-        { name, frontDescription, longDescription, img },
+        { name, frontDescription, longDescription, img, subjectStatus },
         {
           headers: {
             Authorization: cookies.get('TOKEN'),
@@ -61,7 +65,7 @@ function NewTeacher() {
       toast.error('Image is required');
       return;
     }
-    createTeacher(name, frontDescription, longDescription, img);
+    createTeacher(name, frontDescription, longDescription, img, subjectStatus);
   };
 
   const back = (e) => {
@@ -84,6 +88,17 @@ function NewTeacher() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFieldsSelect}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={subjectStatus}
+          // label="Subject"
+          onChange={(e) => setSubjectStatus(e.target.value)}
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           onChange={(e) => setName(e.target.value)}
@@ -160,6 +175,14 @@ const useStyles = makeStyles((theme) =>
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
+      },
+    },
+    formFieldsSelect: {
+      flexBasis: '91%',
+      margin: '10px',
+
+      [theme.breakpoints.down('sm')]: {
+        flexBasis: '91%',
       },
     },
     textEditor: {

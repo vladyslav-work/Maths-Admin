@@ -11,13 +11,16 @@ import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
 const cookies = new Cookies();
 
 function NewTestimonial() {
   const classes = useStyles();
   const navigate = useNavigate();
 
-  const [testi, setTesti] = useState({ title: '', background: '#FF5733', img: '' });
+  const [testi, setTesti] = useState({ title: '', background: '#FF5733', img: '', subjectStatus: "english" });
   const [background2, setBackground2] = useState('');
   const [open, setOpen] = useState(false);
 
@@ -71,6 +74,18 @@ function NewTestimonial() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
+        <Select
+          className={classes.formFields}
+          labelId="demo-simple-select-label"
+          // id="demo-simple-select"
+          value={testi.subjectStatus}
+          // label="Subject"
+          onChange={(e) => setTesti({ ...testi, subjectStatus: e.target.value })}
+
+        >
+          <MenuItem value={"english"}>English</MenuItem>
+          <MenuItem value={"math"}>Math</MenuItem>
+        </Select>
         <TextField
           className={classes.formFields}
           value={testi.title}
