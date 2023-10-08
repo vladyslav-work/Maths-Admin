@@ -58,6 +58,7 @@ import {
 } from 'devextreme-react/data-grid';
 import { toast } from 'react-toastify';
 import { DeleteModal } from './DeleteModal';
+import Select from '@mui/material/Select';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -114,6 +115,8 @@ export default function ClassPage() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const [subjectStatus, setSubjectStatus] = useState("english")
+
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -132,15 +135,18 @@ export default function ClassPage() {
   // };
 
   useEffect(() => {
+    getListclass("english")
+
+  }, [plus]);
+  const getListclass = (parm) => {
     axios
-      .get(`${API_URL}/api/classes`)
+      .get(`${API_URL}/api/classes?subject=${parm}`)
       .then((res) => {
-        setClas(res.data);
+        setClas([...res.data]);
         setLoading(false);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
   const handleOpenMenu = (event, rowId) => {
     setOpen(event.currentTarget);
     setCurrentId(rowId);
@@ -249,14 +255,27 @@ export default function ClassPage() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Classes
           </Typography>
-          <Button
-            onClick={(e) => createNew(e)}
-            variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            Add a New Class
-          </Button>
+          <div>
+            <Button
+              onClick={(e) => createNew(e)}
+              variant="contained"
+              style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              Add a New Class
+            </Button>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListclass(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
+          </div>
         </Stack>
 
         <Card sx={{ borderRadius: '12px' }}>
