@@ -117,7 +117,7 @@ export default function Subscriber() {
               showNavigationButtons={true}
             />
             <RowDragging allowReordering={true} showDragIcons={true} />
-            <Column type="buttons" caption="Action" width={200}>
+            <Column type="buttons" caption="Action" width={100}>
               <DevBtn
                 icon="delete"
                 onClick={(e) => {
