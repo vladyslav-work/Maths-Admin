@@ -6,8 +6,10 @@ import {
   Stack,
   Container,
   Typography,
+  Button,
+  Tooltip
 } from '@mui/material';
-
+import Iconify from '../../components/iconify';
 import {
   LoadPanel,
   SearchPanel,
@@ -37,6 +39,9 @@ import axios from 'axios';
 // mock
 import { API_URL } from '../../api';
 import Grid from '@mui/material/Grid';
+import { DeleteModal } from './DeleteModal';
+
+
 // import { async } from 'q';
 // ----------------------------------------------------------------------
 
@@ -49,7 +54,12 @@ import Grid from '@mui/material/Grid';
 export default function Subscriber() {
   const [timetable, setJoinCources] = useState([]);
   const [plus, setPlus] = useState(0);
-
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [deleteId, setDeleteId] = useState();
+  const handleDeleteModal = (id) => {
+    deleteId ? setDeleteId() : setDeleteId(id);
+    setDeleteModal(!deleteModal);
+  };
   // const deletetimetable = (id) => {
   //   axios.delete(`${API_URL}/api/timetable/${id}`).then(
   //     () => setPlus(plus + 1),
@@ -107,7 +117,19 @@ export default function Subscriber() {
               showNavigationButtons={true}
             />
             <RowDragging allowReordering={true} showDragIcons={true} />
-
+            <Column type="buttons" caption="Action" width={200}>
+              <DevBtn
+                icon="delete"
+                onClick={(e) => {
+                  handleDeleteModal(e?.row?.data?._id);
+                }}
+              > <Button className="btn">
+                  <Tooltip title="Delete" placement="top-start" arrow>
+                    <Iconify icon="mdi:trash-outline" />
+                  </Tooltip>
+                </Button>
+              </DevBtn>
+            </Column>
             <Column dataField="course_name" caption="Course Name" />
             <Column dataField="parent_name" caption="Parent Name" />
             <Column dataField="parent_email" caption="Parent Email" />
@@ -118,6 +140,14 @@ export default function Subscriber() {
           </DataGrid>
 
         </Card>
+        <DeleteModal
+          deleteModal={deleteModal}
+          handleDeleteModal={handleDeleteModal}
+          deleteId={deleteId}
+          setJoinCources={setJoinCources}
+          setPlus={setPlus}
+          plus={plus}
+        />
       </Container >
     </>
   );
