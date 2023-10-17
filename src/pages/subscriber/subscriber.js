@@ -7,7 +7,9 @@ import {
   Container,
   Typography,
   Button,
-  Tooltip
+  Tooltip,
+  Select,
+  MenuItem
 } from '@mui/material';
 import Iconify from '../../components/iconify';
 import {
@@ -56,6 +58,7 @@ export default function Subscriber() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const [subjectStatus, setSubjectStatus] = useState("english")
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
     setDeleteModal(!deleteModal);
@@ -72,14 +75,16 @@ export default function Subscriber() {
   // };
 
   useEffect(() => {
+    getListPayment("english")
+  }, [plus]);
+  const getListPayment = (parm) => {
     axios
-      .get(`${API_URL}/api/join-courses`)
+      .get(`${API_URL}/api/join-courses?subject=${parm}`)
       .then((res) => {
         setJoinCources(res.data);
       })
       .catch((error) => console.log(error));
-  }, [plus]);
-
+  }
 
   return (
     <>
@@ -92,7 +97,19 @@ export default function Subscriber() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Payments List
           </Typography>
-
+          <div>
+            <Select
+              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={subjectStatus}
+              // label="Subject"
+              onChange={(e) => { setSubjectStatus(e.target.value); getListPayment(e.target.value) }}
+            >
+              <MenuItem value={"english"}>English</MenuItem>
+              <MenuItem value={"math"}>Math</MenuItem>
+            </Select>
+          </div>
         </Stack>
 
 
@@ -117,7 +134,7 @@ export default function Subscriber() {
               showNavigationButtons={true}
             />
             <RowDragging allowReordering={true} showDragIcons={true} />
-            <Column type="buttons" caption="Action" width={100}>
+            <Column type="buttons" caption="Action" >
               <DevBtn
                 icon="delete"
                 onClick={(e) => {
