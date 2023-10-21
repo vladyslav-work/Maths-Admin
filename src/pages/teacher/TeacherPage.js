@@ -137,7 +137,9 @@ export default function TeacherPage() {
   // };
 
   useEffect(() => {
-    getListTeachers("english")
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+
+    getListTeachers(subject)
   }, [plus]);
 
   const getListTeachers = (parm) => {
@@ -321,17 +323,7 @@ export default function TeacherPage() {
             >
               Team TEXT
             </Button>
-            <Select
-              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              value={subjectStatus}
-              // label="Subject"
-              onChange={(e) => { setSubjectStatus(e.target.value); getListTeachers(e.target.value) }}
-            >
-              <MenuItem value={"english"}>English</MenuItem>
-              <MenuItem value={"math"}>Math</MenuItem>
-            </Select>
+
           </div>
         </Stack>
         <Modal

@@ -135,7 +135,8 @@ export default function ClassPage() {
   // };
 
   useEffect(() => {
-    getListclass("english")
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    getListclass(subject)
 
   }, [plus]);
   const getListclass = (parm) => {
@@ -264,7 +265,7 @@ export default function ClassPage() {
             >
               Add a New Class
             </Button>
-            <Select
+            {/* <Select
               style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
               labelId="demo-simple-select-label"
               id="demo-simple-select"
@@ -274,7 +275,7 @@ export default function ClassPage() {
             >
               <MenuItem value={"english"}>English</MenuItem>
               <MenuItem value={"math"}>Math</MenuItem>
-            </Select>
+            </Select> */}
           </div>
         </Stack>
 

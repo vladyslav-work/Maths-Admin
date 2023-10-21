@@ -19,7 +19,8 @@ import AccountPopover from './AccountPopover';
 import { mainListItems } from './listItems';
 
 import finalLogo from '../assets/finalLogo.png'
-
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
 const drawerWidth = 240;
 
 const AppBar = styled(MuiAppBar, {
@@ -32,7 +33,7 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: 'rgba(0, 0, 0, 0.1) 4px 4px 12px',
 
   // borderRadius:'20px',
- 
+
   transition: theme.transitions.create(['width', 'margin'], {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
@@ -59,7 +60,7 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
         easing: theme.transitions.easing.sharp,
         duration: theme.transitions.duration.enteringScreen,
       }),
-     
+
       boxSizing: 'border-box',
       ...(!open && {
         overflowX: 'hidden',
@@ -74,11 +75,11 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
       }),
     },
     '& .MuiTypography-root': {
-      color:'gray',
-      fontFamily:'Open Sans',
-      fontSize:'17px', 
-      fontWeight:'400',
-  },
+      color: 'gray',
+      fontFamily: 'Open Sans',
+      fontSize: '17px',
+      fontWeight: '400',
+    },
 
   }),
 );
@@ -87,13 +88,21 @@ const mdTheme = createTheme();
 
 function DashboardContent() {
   const [open, setOpen] = React.useState(true);
+  const [subjectStatus, setSubjectStatus] = React.useState("english")
   const toggleDrawer = () => {
     setOpen(!open);
   };
+  React.useEffect(() => {
+    if (localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined) {
+      setSubjectStatus(localStorage.getItem("subject"))
+    } else {
+      localStorage.setItem("subject", subjectStatus)
 
+    }
+  }, []);
   return (
     <ThemeProvider theme={mdTheme}>
-      <Box sx={{ display: 'flex'}}>
+      <Box sx={{ display: 'flex' }}>
         <CssBaseline />
         <AppBar position="absolute" open={open}>
           <Toolbar
@@ -115,34 +124,46 @@ function DashboardContent() {
             >
               <MenuIcon />
             </IconButton>
-            <div style={{display: 'flex', alignItems: 'center'}}>
-            <Typography
-              color="#707070"
-              sx={{
-                display: 'flex',
-                marginRight: '20px',
-                fontFamily:'Open Sans',
-                fontSize:'17px',
-              }}
-            >
-              <AccessTimeIcon style={{marginRight:'10px'}}/>{' '}
-              {moment().format("MMM Do, h:mm a")}
-            </Typography>
-            <AccountPopover/>
-           </div>
+            <div style={{ display: 'flex', alignItems: 'center' }}>
+              <Select
+                style={{ padding: '0px 17px 0px 22px', borderRadius: '30px', fontFamily: 'Open Sans', fontWeight: '400', marginRight: "10px" }}
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                value={subjectStatus}
+                // label="Subject"
+                onChange={(e) => { setSubjectStatus(e.target.value); localStorage.setItem("subject", e.target.value), window.location.reload(); }}
+              >
+                <MenuItem value={"english"}>English</MenuItem>
+                <MenuItem value={"math"}>Math</MenuItem>
+              </Select>
+              <Typography
+                color="#707070"
+                sx={{
+                  display: 'flex',
+                  marginRight: '20px',
+                  fontFamily: 'Open Sans',
+                  fontSize: '17px',
+                }}
+              >
+
+                <AccessTimeIcon style={{ marginRight: '10px' }} />{' '}
+                {moment().format("MMM Do, h:mm a")}
+              </Typography>
+              <AccountPopover />
+            </div>
           </Toolbar>
         </AppBar>
         <Drawer variant="permanent" open={open}>
-          
+
           <Toolbar
             sx={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              p:1,
+              p: 1,
             }}
           >
-            
+
             <img src={finalLogo} height={60} alt='Logo' />
 
 
@@ -168,7 +189,7 @@ function DashboardContent() {
             <Grid container spacing={3}>
               <Grid item xs={12}>
                 <Paper sx={{ p: 2, display: 'flex', flexDirection: 'column' }}>
-                  <Outlet/>
+                  <Outlet />
                 </Paper>
               </Grid>
             </Grid>

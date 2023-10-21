@@ -45,6 +45,7 @@ export default function AccountPopover() {
 
   const handleLogout = () => {
     cookies.remove('TOKEN', { path: '/' });
+    localStorage.removeItem("subject")
     window.location.href = '/';
   };
 

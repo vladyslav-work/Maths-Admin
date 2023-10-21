@@ -75,7 +75,9 @@ export default function Subscriber() {
   // };
 
   useEffect(() => {
-    getListPayment("english")
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+
+    getListPayment(subject)
   }, [plus]);
   const getListPayment = (parm) => {
     axios
@@ -97,19 +99,7 @@ export default function Subscriber() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Payments List
           </Typography>
-          <div>
-            <Select
-              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              value={subjectStatus}
-              // label="Subject"
-              onChange={(e) => { setSubjectStatus(e.target.value); getListPayment(e.target.value) }}
-            >
-              <MenuItem value={"english"}>English</MenuItem>
-              <MenuItem value={"math"}>Math</MenuItem>
-            </Select>
-          </div>
+
         </Stack>
 
 

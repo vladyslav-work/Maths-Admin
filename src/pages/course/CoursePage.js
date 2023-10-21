@@ -133,7 +133,8 @@ export default function CoursePage() {
   // };
 
   useEffect(() => {
-    getListCourrse("english")
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    getListCourrse(subject)
   }, [plus]);
   const getListCourrse = (parm) => {
     axios
@@ -262,17 +263,6 @@ export default function CoursePage() {
             >
               Add a New Course
             </Button>
-            <Select
-              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              value={subjectStatus}
-              // label="Subject"
-              onChange={(e) => { setSubjectStatus(e.target.value); getListCourrse(e.target.value) }}
-            >
-              <MenuItem value={"english"}>English</MenuItem>
-              <MenuItem value={"math"}>Math</MenuItem>
-            </Select>
           </div>
         </Stack>
 

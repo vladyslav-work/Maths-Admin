@@ -128,7 +128,8 @@ export default function AboutUsPage() {
   // };
 
   useEffect(() => {
-    getListAboutUs("english")
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    getListAboutUs(subject)
   }, [plus]);
 
 
@@ -209,17 +210,6 @@ export default function AboutUsPage() {
             >
               Add a New About us
             </Button>
-            <Select
-              style={{ padding: '1px 8px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500', marginLeft: "10px" }}
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              value={subjectStatus}
-              // label="Subject"
-              onChange={(e) => { setSubjectStatus(e.target.value); getListAboutUs(e.target.value) }}
-            >
-              <MenuItem value={"english"}>English</MenuItem>
-              <MenuItem value={"math"}>Math</MenuItem>
-            </Select>
           </div>
         </Stack>
 
