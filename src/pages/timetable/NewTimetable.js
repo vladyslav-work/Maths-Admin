@@ -15,7 +15,7 @@ const cookies = new Cookies();
 
 function NewTimetable() {
   const classes = useStyles();
-  const [timetable, setTimetable] = useState({ tutoringClass: '', day: '', time: '', subjectStatus: "english" });
+  const [timetable, setTimetable] = useState({ tutoringClass: '', day: '', time: '', subjectStatus: localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english" });
 
   const navigate = useNavigate();
 

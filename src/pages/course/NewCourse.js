@@ -28,7 +28,7 @@ function NewCourse() {
   const [cost, setCost] = useState('');
   const [location, setLocation] = useState('');
   const [bookinglink, setBookinglink] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english")
 
   const [img, setImg] = useState('');
 

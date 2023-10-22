@@ -24,7 +24,7 @@ function NewResource() {
   const [background, setBackground] = useState('#FF5733');
   const [background2, setBackground2] = useState('#FF5733');
   const [open, setOpen] = useState(false);
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english")
 
   const createResource = async (title, description, longDescription, background, subjectStatus) => {
     showLoader(true);

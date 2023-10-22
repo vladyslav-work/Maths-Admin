@@ -27,7 +27,7 @@ function NewAboutUs() {
     aboutImg: '',
     heading: '',
     subHeading: '',
-    subjectStatus: "english"
+    subjectStatus: localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
     // paragraph: '',
   });
   const [paragraph, setParagraph] = useState('');
