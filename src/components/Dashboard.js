@@ -176,7 +176,7 @@ function DashboardContent() {
             }}
           >
 
-            <img src={finalLogo} height={60} alt='Logo' />
+            <img src={localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined && localStorage.getItem("subject") == "math" ? "https://math-teacher-web-site.vercel.app/static/media/mathsteacherLogo.92afa1e3ecd112590ddc2c72df5f5292.svg" : finalLogo} height={60} alt='Logo' />
 
 
           </Toolbar>
