@@ -152,7 +152,7 @@ export default function AboutUsPage() {
 
   const createNew = (e) => {
     e.preventDefault();
-    navigate('/new-bout-us');
+    navigate('/about-us/new-bout-us');
   };
 
   const onReorder = async (e) => {
@@ -234,7 +234,7 @@ export default function AboutUsPage() {
             />
             <RowDragging allowReordering={true} onReorder={onReorder} showDragIcons={true} />
             <Column type="buttons" caption="Action" width={200}>
-              <DevBtn onClick={(e) => navigate(`/about-us-update/${e.row?.data?._id}`)} icon="edit">
+              <DevBtn onClick={(e) => navigate(`/about-us/about-us-update/${e.row?.data?._id}`)} icon="edit">
                 <Button className="btn">
                   <Tooltip title="Edit" placement="top-start" arrow>
                     <Iconify icon="mdi:pencil" />

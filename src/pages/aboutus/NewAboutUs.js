@@ -47,7 +47,7 @@ function NewAboutUs() {
       )
       .then((res) => {
         toast.success(res.data?.message || 'Data added successfully.');
-        navigate('/about-us-list');
+        navigate('/about-us');
       })
       .catch((err) => console.log(err));
     showLoader(false);
@@ -165,18 +165,7 @@ function NewAboutUs() {
             </div>
           </Grid>
         </Grid>
-        <Select
-          className={classes.formFieldsSelect}
-          labelId="demo-simple-select-label"
-          // id="demo-simple-select"
-          value={aboutData.subjectStatus}
-          // label="Subject"
-          onChange={(e) => setAboutData({ ...aboutData, subjectStatus: e.target.value })}
 
-        >
-          <MenuItem value={"english"}>English</MenuItem>
-          <MenuItem value={"math"}>Math</MenuItem>
-        </Select>
 
         <TextField
           className={classes.formFields}

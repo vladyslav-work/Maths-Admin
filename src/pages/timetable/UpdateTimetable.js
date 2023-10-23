@@ -94,17 +94,7 @@ function UpdateTimetable() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <Select
-          className={classes.formFields}
-          labelId="demo-simple-select-label"
-          // id="demo-simple-select"
-          value={subjectStatus}
-          // label="Subject"
-          onChange={(e) => setSubjectStatus(e.target.value)}
-        >
-          <MenuItem value={"english"}>English</MenuItem>
-          <MenuItem value={"math"}>Math</MenuItem>
-        </Select>
+
         <TextField
           className={classes.formFields}
           value={tutoringClass}

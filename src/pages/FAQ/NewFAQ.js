@@ -76,18 +76,7 @@ function NewFAQ() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <Select
-          className={classes.formFieldsSelect}
-          labelId="demo-simple-select-label"
-          // id="demo-simple-select"
-          value={testi.subjectStatus}
-          // label="Subject"
-          onChange={(e) => setTesti({ ...testi, subjectStatus: e.target.value })}
 
-        >
-          <MenuItem value={"english"}>English</MenuItem>
-          <MenuItem value={"math"}>Math</MenuItem>
-        </Select>
         <TextField
           className={classes.formFields}
           value={testi.question}

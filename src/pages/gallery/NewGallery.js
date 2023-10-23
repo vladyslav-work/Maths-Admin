@@ -97,28 +97,16 @@ function NewGallery() {
           '& > :not(style)': { m: 1, width: '' },
         }}
       >
-        <>
-          <Select
-            className={classes.formFields}
-            labelId="demo-simple-select-label"
-            // id="demo-simple-select"
-            value={subjectStatus}
-            // label="Subject"
-            onChange={(e) => setSubjectStatus(e.target.value)}
-          >
-            <MenuItem value={"english"}>English</MenuItem>
-            <MenuItem value={"math"}>Math</MenuItem>
-          </Select>
-          <TextField
-            className={classes.formFields}
-            onChange={(e) => setTitle(e.target.value)}
-            value={title}
-            label="Title"
-            type="text"
-            margin="normal"
-            style={{ width: '82%' }}
-          />
-        </>
+
+        <TextField
+          className={classes.formFields}
+          onChange={(e) => setTitle(e.target.value)}
+          value={title}
+          label="Title"
+          type="text"
+          margin="normal"
+          style={{ width: '82%' }}
+        />
         <div className={classes.textEditor}>
           <p style={{ margin: '5px 0px', fontFamily: 'Open Sans' }}>Description</p>
           <QuillEditor value={details} setDesc={setDetails} />

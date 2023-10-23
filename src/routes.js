@@ -192,15 +192,15 @@ export default function Router() {
           element: <Settings />,
         },
         {
-          path: '/new-bout-us',
+          path: '/about-us/new-bout-us',
           element: <NewAboutUs />,
         },
         {
-          path: '/about-us-list',
+          path: '/about-us',
           element: <AboutUsPage />,
         },
         {
-          path: '/about-us-update/:id',
+          path: '/about-us/about-us-update/:id',
           element: <UpadateAboutUs />,
         },
         {

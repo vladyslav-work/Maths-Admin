@@ -21,6 +21,7 @@ import { mainListItems } from './listItems';
 import finalLogo from '../assets/finalLogo.png'
 import Select from '@mui/material/Select';
 import MenuItem from '@mui/material/MenuItem';
+import { useNavigate, useLocation } from 'react-router-dom'
 const drawerWidth = 240;
 
 const AppBar = styled(MuiAppBar, {
@@ -87,6 +88,8 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
 const mdTheme = createTheme();
 
 function DashboardContent() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [open, setOpen] = React.useState(true);
   const [subjectStatus, setSubjectStatus] = React.useState("english")
   const toggleDrawer = () => {
@@ -131,7 +134,16 @@ function DashboardContent() {
                 id="demo-simple-select"
                 value={subjectStatus}
                 // label="Subject"
-                onChange={(e) => { setSubjectStatus(e.target.value); localStorage.setItem("subject", e.target.value), window.location.reload(); }}
+                onChange={(e) => {
+                  setSubjectStatus(e.target.value);
+                  localStorage.setItem("subject", e.target.value);
+                  let locationValue = location.pathname.split("/")
+                  if (location.pathname.split("/").length == 2) {
+                    window.location.reload()
+                  } else {
+                    navigate(`/${locationValue[1]}`);
+                  }
+                }}
               >
                 <MenuItem value={"english"}>English</MenuItem>
                 <MenuItem value={"math"}>Math</MenuItem>

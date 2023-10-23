@@ -153,17 +153,6 @@ function NewClasses() {
         }}
       >
         {/* <InputLabel id="demo-simple-select-label">Subject</InputLabel> */}
-        <Select
-          className={classes.formFieldsSelect}
-          labelId="demo-simple-select-label"
-          // id="demo-simple-select"
-          value={subjectStatus}
-          // label="Subject"
-          onChange={(e) => setSubjectStatus(e.target.value)}
-        >
-          <MenuItem value={"english"}>English</MenuItem>
-          <MenuItem value={"math"}>Math</MenuItem>
-        </Select>
 
         <>
           <TextField
