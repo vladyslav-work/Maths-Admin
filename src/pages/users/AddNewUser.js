@@ -13,7 +13,8 @@ function AddNewUser() {
   const classes = useStyles();
   const navigate = useNavigate();
 
-  const [userName, setUserName] = useState('');
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -22,8 +23,12 @@ function AddNewUser() {
 
   const handleClick = async (e) => {
     e.preventDefault();
-    if (userName === '') {
-      toast.error('Username is required');
+    if (firstName === '') {
+      toast.error('First Name is required!');
+      return;
+    }
+    if (lastName === '') {
+      toast.error('Last Name is required!');
       return;
     }
     if (email === '') {
@@ -39,16 +44,11 @@ function AddNewUser() {
 
     await axios
       .post(
-        `${API_URL}/api/auth/register`,
-        { userName, email, password },
-        {
-          headers: {
-            Authorization: cookies.get('admin_token'),
-          },
-        }
+        `${API_URL}/api/auth/`,
+        { firstName, lastName, email, password },
       )
       .then((res) => {
-        toast.success(res.data?.message || 'Data added successfully.');
+        toast.success(res.data?.message || 'User created successfully.');
         navigate('/user');
       })
       .catch((err) => {
@@ -91,9 +91,17 @@ function AddNewUser() {
       >
         <TextField
           className={classes.formFields}
-          value={userName}
-          onChange={(e) => setUserName(e.target.value)}
-          label="UserName"
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          label="First Name"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={lastName}
+          onChange={(e) => setLastName(e.target.value)}
+          label="Last Name"
           type="text"
           margin="normal"
         />
