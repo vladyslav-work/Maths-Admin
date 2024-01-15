@@ -4,38 +4,27 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 // mock
 import { API_URL } from '../../api';
-import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
-const cookies = new Cookies();
 
-export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setUsers, setPlus, plus }) => {
+export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, users, setUsers }) => {
   // ** Function to delete single role
   const deleteUser = async (id) => {
     showLoader(true);
     await axios
-      .delete(`${API_URL}/api/auth/${id}`, {
-        headers: {
-          Authorization: cookies.get('admin_token'),
-        },
-      })
+      .delete(`${API_URL}/api/auth/${id}`)
       .then(
         (res) => {
-          toast.success(res.data?.message || 'Data deleted successfully.');
-          setPlus(plus + 1);
-        },
-        axios
-          .get(`${API_URL}/api/auth/`)
-          .then((res) => {
-            handleDeleteModal();
-            setUsers(res?.data);
-          })
-          .catch((error) => {
-            console.log(error);
-            handleDeleteModal();
-            toast.error(err?.response?.data?.message || 'Something went wrong');
-          })
-      );
-    showLoader(false);
+          toast.success(res.data?.message || 'User deleted successfully.');
+          setUsers(users.filter(user => user._id !== deleteId));
+          handleDeleteModal();
+        }
+      ).catch(err => {
+        console.log(err);
+        toast.error(res.data?.message || 'User delete failed.');
+      }).finally(() => {
+        showLoader(false);
+      });
+    
   };
 
   return (

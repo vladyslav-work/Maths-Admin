@@ -129,7 +129,6 @@ function UpdateUser(props) {
             <MenuItem value={-1}>Pending</MenuItem>
             <MenuItem value={0}>Inactive</MenuItem>
             <MenuItem value={1}>Active</MenuItem>
-            <MenuItem value={2}>Deleted</MenuItem>
           </Select>
         </FormControl>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">

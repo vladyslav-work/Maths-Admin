@@ -32,6 +32,7 @@ import { UserListHead } from '../../sections/@dashboard/user';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
 import avatarDefault from '../../assets/images/avatars/avatarDefault.jpg';
+import { toast } from 'react-toastify';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -52,7 +53,6 @@ export default function Users() {
   const [rowsPerPage, setRowsPerPage] = useState(25);
   const [users, setUsers] = useState([]);
   const [currentId, setCurrentId] = useState(null);
-  const [plus, setPlus] = useState(0);
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
@@ -64,25 +64,8 @@ export default function Users() {
 
   const navigate = useNavigate();
 
-  // const deleteUser = (id) => {
-  //   axios.delete(`${API_URL}/api/auth/${id}`).then(
-  //     () => setPlus(plus + 1),
-  //     setOpen(false),
-  //     axios
-  //       .get(`${API_URL}/api/auth/`)
-  //       .then((res) => setUsers(res.data))
-  //       .catch((error) => console.log(error))
-  //   );
-  // };
-
-  useEffect(() => {
-    axios
-      .get(`${API_URL}/api/auth/all`)
-      .then((res) => setUsers(res.data))
-      .catch((error) => console.log(error));
-  }, [plus]);
-
   const handleRequestSort = (event, property) => {
+    console.log(property);
     const isAsc = orderBy === property && order === 'asc';
     setOrder(isAsc ? 'desc' : 'asc');
     setOrderBy(property);
@@ -137,6 +120,15 @@ export default function Users() {
     navigate('/user/newUser');
   };
 
+  useEffect(() => {
+    axios.get(`${API_URL}/api/auth/all`).then(res => {
+      setUsers(res.data)
+    }).catch(err => {
+      console.log(err);
+      toast.error(err.response?.data?.message || 'Users fetch failed.')
+    })
+  }, [])
+
   return (
     <>
       <Helmet>
@@ -173,7 +165,13 @@ export default function Users() {
                 />
                 <TableBody>
                   {Array.isArray(users) &&
-                    users?.map((user, index) => {
+                    users?.sort((a, b) => {
+                      const aValue = orderBy === 'name' ? a.firstName + a.lastName : a[orderBy]
+                      const bValue = orderBy === 'name' ? b.firstName + b.lastName : b[orderBy]
+                      return order === 'asc'
+                        ? aValue > bValue ? -1 : 1
+                        : aValue < bValue ? -1 : 1
+                    }).map((user, index) => {
                       const { _id, firstName, lastName, email, status } = user;
                       const selectedUser = selected.indexOf(_id) > -1;
                       const userName = `${firstName} ${lastName}`
@@ -202,10 +200,10 @@ export default function Users() {
 
                           <TableCell align="left">
                             <Label
-                              color={status === 1 ? 'primary' : status === 2? 'danger' : status === 0 ? 'secondary' : 'warning'}
+                              color={status === 1 ? 'primary' : status === 0 ? 'secondary' : 'warning'}
                               sx={{ fontFamily: 'Open Sans' }}
                             >
-                              {status === 1? 'Active' : status === 2 ? 'Deleted' : status === 0 ? 'Inactive' : 'Pending'}
+                              {status === 1 ? 'Active' : status === 0 ? 'Inactive' : 'Pending'}
                             </Label>
                           </TableCell>
 
@@ -273,9 +271,8 @@ export default function Users() {
           deleteModal={deleteModal}
           handleDeleteModal={handleDeleteModal}
           deleteId={deleteId}
+          users={users}
           setUsers={setUsers}
-          setPlus={setPlus}
-          plus={plus}
         />
       </Container>
     </>
