@@ -4,50 +4,42 @@ import {
   Button,
   ButtonGroup,
   Container,
-  FormControl,
-  FormControlLabel,
-  FormLabel,
-  Radio,
-  RadioGroup,
+  Select,
   Stack,
   TextField,
   Typography,
+  MenuItem,
+  FormControl,
+  InputLabel
 } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
-import FileBase from 'react-file-base64';
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { MdCloudUpload } from 'react-icons/md';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
 const cookies = new Cookies();
-function UpdateUser() {
+function UpdateUser(props) {
   const classes = useStyles();
-  const { id } = useParams();
-  const [userName, setUserName] = useState('');
+  const { id: userId } = useParams()
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
-  const [img, setImage] = useState('');
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState(-1);
 
   const navigate = useNavigate();
 
-  const updateUserStatus = async (userName, email, img, status) => {
+  const updateUserStatus = async () => {
     showLoader(true);
     await axios
       .patch(
-        `${API_URL}/api/auth/${id}`,
-        { userName, email, img, status },
-        {
-          headers: {
-            Authorization: cookies.get('admin_token'),
-          },
-        }
+        `${API_URL}/api/auth/${userId}`,
+        { firstName, lastName, email, status }
       )
       .then((res) => {
-        toast.success(res.data?.message || 'Data updated successfully.');
+        toast.success(res.data?.message || 'Data of the user updated successfully.');
         navigate('/user');
       })
       .catch((err) => console.log(err));
@@ -55,31 +47,31 @@ function UpdateUser() {
   };
 
   useEffect(() => {
-    fetch(`${API_URL}/api/auth/${id}`, {
-      method: 'GET',
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        setUserName(result?.userName);
-        setEmail(result?.email);
-        setImage(result?.img);
-        setStatus(result?.status);
+    axios.get(`${API_URL}/api/auth/${userId}`)
+      .then((res) => {
+        setFirstName(res.data?.firstName);
+        setLastName(res.data?.lastName);
+        setEmail(res.data?.email);
+        setStatus(res.data?.status);
       })
       .catch((error) => console.log('error', error));
-  }, [id]);
+  }, [userId]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (userName === '') {
-      toast.error('Username is required');
+    if (firstName === '') {
+      toast.error('First Name is required');
+      return;
+    }
+    if (lastName === '') {
+      toast.error('Last Name is required');
       return;
     }
     if (email === '') {
       toast.error('Email is required');
       return;
     }
-
-    updateUserStatus(userName, email, img, status);
+    updateUserStatus();
   };
 
   const back = (e) => {
@@ -104,9 +96,17 @@ function UpdateUser() {
       >
         <TextField
           className={classes.formFields}
-          value={userName}
-          onChange={(e) => setUserName(e.target.value)}
-          label="Name"
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          label="First Name"
+          type="text"
+          margin="normal"
+        />
+        <TextField
+          className={classes.formFields}
+          value={lastName}
+          onChange={(e) => setLastName(e.target.value)}
+          label="Last Name"
           type="text"
           margin="normal"
         />
@@ -118,58 +118,26 @@ function UpdateUser() {
           type="text"
           margin="normal"
         />
-        <div
-          className={classes.formFields}
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            border: '2px dashed #1475cf',
-            borderRadius: '10px',
-            height: '260px',
-            width: '380px',
-          }}
-        >
-          {img ? (
-            <img src={img} width="200px" height="200px" alt="preview" />
-          ) : (
-            <MdCloudUpload color="#1475cf" size={60} />
-          )}
-          <div>
-            <FileBase
-              type="file"
-              id="images"
-              accept="image/*"
-              required
-              multiple={false}
-              value={img}
-              onDone={({ base64 }) => setImage({ base64 })}
-            />
-          </div>
-        </div>
-
         <FormControl className={classes.formFields}>
-          <FormLabel id="demo-radio-buttons-group-label" sx={{ fontFamily: 'Open Sans' }}>
-            Status
-          </FormLabel>
-          <RadioGroup
-            onChange={(e) => setStatus(e.target.value)}
+          <InputLabel id="status-select">Status</InputLabel>
+          <Select
+            labelId="status-select"
             value={status}
-            aria-labelledby="demo-radio-buttons-group-label"
-            defaultValue="Inactive"
-            name="radio-buttons-group"
+            label="Status"
+            onChange={(e) => setStatus(parseInt(e.target.value))}
           >
-            <FormControlLabel value="active" control={<Radio />} label="Active" />
-            <FormControlLabel value="inactive" control={<Radio />} label="Inactive" />
-          </RadioGroup>
+            <MenuItem value={-1}>Pending</MenuItem>
+            <MenuItem value={0}>Inactive</MenuItem>
+            <MenuItem value={1}>Active</MenuItem>
+            <MenuItem value={2}>Deleted</MenuItem>
+          </Select>
         </FormControl>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
             Back
           </Button>
           <Button variant="contained" type="submit" style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
-            Publish
+            Submit
           </Button>
         </ButtonGroup>
       </Box>

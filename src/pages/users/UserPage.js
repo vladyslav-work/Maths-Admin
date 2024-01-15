@@ -202,10 +202,10 @@ export default function Users() {
 
                           <TableCell align="left">
                             <Label
-                              color={status === 1 ? 'primary' : status === 2? 'danger' : 'warning'}
+                              color={status === 1 ? 'primary' : status === 2? 'danger' : status === 0 ? 'secondary' : 'warning'}
                               sx={{ fontFamily: 'Open Sans' }}
                             >
-                              {status === 1? 'Active' : status === 2? 'Deleted' : 'Pending'}
+                              {status === 1? 'Active' : status === 2 ? 'Deleted' : status === 0 ? 'Inactive' : 'Pending'}
                             </Label>
                           </TableCell>
 
