@@ -31,6 +31,7 @@ import Scrollbar from '../../components/scrollbar';
 import { UserListHead } from '../../sections/@dashboard/user';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
+import avatarDefault from '../../assets/images/avatars/avatarDefault.jpg';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -49,7 +50,7 @@ export default function Users() {
   const [selected, setSelected] = useState([]);
   const [orderBy, setOrderBy] = useState('name');
   const [rowsPerPage, setRowsPerPage] = useState(25);
-  const [users, setUsers] = useState('');
+  const [users, setUsers] = useState([]);
   const [currentId, setCurrentId] = useState(null);
   const [plus, setPlus] = useState(0);
 
@@ -76,7 +77,7 @@ export default function Users() {
 
   useEffect(() => {
     axios
-      .get(`${API_URL}/api/auth/`)
+      .get(`${API_URL}/api/auth/all`)
       .then((res) => setUsers(res.data))
       .catch((error) => console.log(error));
   }, [plus]);
@@ -89,31 +90,31 @@ export default function Users() {
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelecteds = users.map((n) => n._id);
-      setSelected(newSelecteds);
+      const newSelected = users.map((n) => n._id);
+      setSelected(newSelected);
       return;
     }
     setSelected([]);
   };
 
-  const handleClick = (event, name) => {
-    const selectedIndex = selected.indexOf(name);
-    let newSelected = [];
-    if (selectedIndex === -1) {
-      newSelected = newSelected.concat(selected, name);
-    } else if (selectedIndex === 0) {
-      newSelected = newSelected.concat(selected.slice(1));
-    } else if (selectedIndex === selected.length - 1) {
-      newSelected = newSelected.concat(selected.slice(0, -1));
-    } else if (selectedIndex > 0) {
-      newSelected = newSelected.concat(selected.slice(0, selectedIndex), selected.slice(selectedIndex + 1));
+  const handleClick = (event, userId) => {
+    event.stopPropagation();
+    const selectedIndex = selected.indexOf(userId);
+
+    if (selectedIndex < 0) {
+      // Add the userId to the selected array
+      setSelected((prevSelected) => [...prevSelected, userId]);
+    } else {
+      // Remove the userId from the selected array
+      setSelected((prevSelected) =>
+        prevSelected.filter((id) => id !== userId)
+      );
     }
-    setSelected(newSelected);
   };
 
-  const handleOpenMenu = (event, rowId) => {
+  const handleOpenMenu = (event, userId) => {
     setOpen(event.currentTarget);
-    setCurrentId(rowId);
+    setCurrentId(userId);
   };
 
   const handleCloseMenu = () => {
@@ -172,19 +173,19 @@ export default function Users() {
                 />
                 <TableBody>
                   {Array.isArray(users) &&
-                    users?.map((row) => {
-                      const { _id, userName, img, email, status } = row;
-                      const selectedUser = selected.indexOf(_id) !== -1;
+                    users?.map((user, index) => {
+                      const { _id, firstName, lastName, email, status } = user;
+                      const selectedUser = selected.indexOf(_id) > -1;
+                      const userName = `${firstName} ${lastName}`
 
                       return (
-                        <TableRow hover key={_id} tabIndex={-1} role="checkbox" selected={selectedUser}>
+                        <TableRow hover key={index} tabIndex={-1} role="checkbox" selected={selectedUser}>
                           <TableCell padding="checkbox">
                             <Checkbox checked={selectedUser} onChange={(event) => handleClick(event, _id)} />
                           </TableCell>
 
                           <TableCell component="th" scope="row" padding="none">
                             <Stack direction="row" alignItems="center" spacing={2}>
-                              <Avatar alt={userName} src={img} />
                               <Typography
                                 variant="subtitle2"
                                 sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}
@@ -201,10 +202,10 @@ export default function Users() {
 
                           <TableCell align="left">
                             <Label
-                              color={(status === 'inactive' && 'error') || 'success'}
+                              color={status === 1 ? 'primary' : status === 2? 'danger' : 'warning'}
                               sx={{ fontFamily: 'Open Sans' }}
                             >
-                              {sentenceCase(status)}
+                              {status === 1? 'Active' : status === 2? 'Deleted' : 'Pending'}
                             </Label>
                           </TableCell>
 

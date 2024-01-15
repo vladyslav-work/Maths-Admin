@@ -24,14 +24,12 @@ export default function Router() {
   const cookies = new Cookies();
   const token = cookies.get('admin_token');
 
-  console.log('admin_token', token, cookies);
-
   const routes = useRoutes([
     {
       path: '/',
       element: token ? <Dashboard /> : <Navigate to="/login" />,
       children: [
-        { element: <Navigate to="/class" />, index: true },
+        { element: <Navigate to="/user" />, index: true },
         {
           path: '/user',
           element: <UserPage />,
@@ -65,7 +63,7 @@ export default function Router() {
           element: <ContactPage />,
         },
         {
-          path: '/contact/details/:id',
+          path: '/contact/:id',
           element: <ContactDetails />,
         },
       ],
@@ -73,7 +71,7 @@ export default function Router() {
 
     {
       path: '/login',
-      element: token ? <Navigate to="/class" /> : <LoginPage />,
+      element: token ? <Navigate to="/user" /> : <LoginPage />,
     },
     // {
     //   path: '/register',
@@ -82,7 +80,7 @@ export default function Router() {
     {
       element: <Dashboard />,
       children: [
-        { element: <Navigate to="/class" />, index: true },
+        { element: <Navigate to="/user" />, index: true },
         { path: '404', element: <Page404 /> },
         { path: '*', element: <Navigate to="/404" /> },
       ],

@@ -21,107 +21,23 @@ import { Menu, MenuItem } from '@mui/material';
 
 export const mainListItems = (
   <>
-    <Link to="/class">
-      <ListItemButton>
-        <ListItemIcon>
-          <ImportContactsRoundedIcon />
-        </ListItemIcon>
-        <ListItemText primary="Classes" />
-      </ListItemButton>
-    </Link>
-    <Link to="/gallery">
-      <ListItemButton>
-        <ListItemIcon>
-          <CollectionsIcon />
-        </ListItemIcon>
-        <ListItemText primary="Gallery" />
-      </ListItemButton>
-    </Link>
-    <Link to="/course">
-      <ListItemButton>
-        <ListItemIcon>
-          <SchoolRoundedIcon />
-        </ListItemIcon>
-        <ListItemText primary="Courses" />
-      </ListItemButton>
-    </Link>
-    <Link to="/timetable">
-      <ListItemButton>
-        <ListItemIcon>
-          <AccessTimeIcon />
-        </ListItemIcon>
-        <ListItemText primary="Timetable" />
-      </ListItemButton>
-    </Link>
-    <Link to="/resource">
-      <ListItemButton>
-        <ListItemIcon>
-          <LocalLibraryRoundedIcon />
-        </ListItemIcon>
-        <ListItemText primary="Resources" />
-      </ListItemButton>
-    </Link>
-    <Link to="/testimonial">
-      <ListItemButton>
-        <ListItemIcon>
-          <HandshakeRoundedIcon />
-        </ListItemIcon>
-        <ListItemText primary="Testimonials" />
-      </ListItemButton>
-    </Link>
-    <Link to="/about-us">
-      <ListItemButton>
-        <ListItemIcon>
-          <HomeIcon />
-        </ListItemIcon>
-        <ListItemText primary="About Us" />
-      </ListItemButton>
-    </Link>
-
-    <Link to="/FAQ">
-      <ListItemButton>
-        <ListItemIcon>
-          <QuizIcon />
-        </ListItemIcon>
-        <ListItemText primary="FAQ" />
-      </ListItemButton>
-    </Link>
-
     <Link to="/teacher">
       <ListItemButton>
         <ListItemIcon>
           <Groups2RoundedIcon />
         </ListItemIcon>
-        <ListItemText primary="Meet the Team" />
+        <ListItemText primary="Teachers" />
       </ListItemButton>
     </Link>
-    {/* <Link to="/contact">
+    <Link to="/contact">
       <ListItemButton>
         <ListItemIcon>
           <AlternateEmailRoundedIcon />
         </ListItemIcon>
-        <ListItemText primary="Contact Us OLD" />
-      </ListItemButton>
-    </Link> */}
-    <Link to="/childprofile">
-      <ListItemButton>
-        <ListItemIcon>
-          {/* <ForumIcon /> */}
-          <AlternateEmailRoundedIcon />
-        </ListItemIcon>
-        <ListItemText primary="Contact Us New" />
+        <ListItemText primary="Contact Us" />
       </ListItemButton>
     </Link>
-    <Link to="/join-team">
-      <ListItemButton>
-        <ListItemIcon>
-          {/* <ForumIcon /> */}
-          <AlternateEmailRoundedIcon />
-        </ListItemIcon>
-        <ListItemText primary="Join the Team" />
-      </ListItemButton>
-    </Link>
-    <Link to="/subscriber">
+    <Link to="/payment">
       <ListItemButton>
         <ListItemIcon>
           {/* <ForumIcon /> */}
@@ -136,14 +52,6 @@ export const mainListItems = (
           <SupervisorAccountRoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Users" />
-      </ListItemButton>
-    </Link>
-    <Link to="/settings">
-      <ListItemButton>
-        <ListItemIcon>
-          <MiscellaneousServicesIcon />
-        </ListItemIcon>
-        <ListItemText primary="Settings" />
       </ListItemButton>
     </Link>
   </>

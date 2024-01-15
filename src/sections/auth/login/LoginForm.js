@@ -13,16 +13,18 @@ import {
 } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
 import axios from 'axios';
-import jwtDecode from 'jwt-decode';
 import Cookies from 'universal-cookie';
 // components
 import Iconify from '../../../components/iconify';
 import { API_URL } from '../../../api';
+import { useNavigate } from 'react-router-dom';
 
 // ----------------------------------------------------------------------
 const cookies = new Cookies();
 
 export default function LoginForm() {
+  const navigate = useNavigate()
+
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -36,13 +38,12 @@ export default function LoginForm() {
     axios
       .post(`${API_URL}/api/auth/login_admin`, { email, password })
       .then((res) => {
-        cookies.set('admin_token', res.data.token, {
+        cookies.set('admin_token', res.data, {
           path: '/',
         });
-        const decode = jwtDecode(res.data.token);
         setLoading(false);
         // console.log(cookies.get("token"))
-        window.location.href = '/';
+        navigate('/')
       })
       .catch((err) => {
         console.log(err);

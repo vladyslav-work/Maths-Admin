@@ -91,18 +91,9 @@ function DashboardContent() {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = React.useState(true);
-  const [subjectStatus, setSubjectStatus] = React.useState("english")
   const toggleDrawer = () => {
     setOpen(!open);
   };
-  React.useEffect(() => {
-    if (localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined) {
-      setSubjectStatus(localStorage.getItem("subject"))
-    } else {
-      localStorage.setItem("subject", subjectStatus)
-
-    }
-  }, []);
   return (
     <ThemeProvider theme={mdTheme}>
       <Box sx={{ display: 'flex' }}>
@@ -128,26 +119,6 @@ function DashboardContent() {
               <MenuIcon />
             </IconButton>
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              <Select
-                style={{ padding: '0px 17px 0px 22px', borderRadius: '30px', fontFamily: 'Open Sans', fontWeight: '400', marginRight: "10px" }}
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
-                value={subjectStatus}
-                // label="Subject"
-                onChange={(e) => {
-                  setSubjectStatus(e.target.value);
-                  localStorage.setItem("subject", e.target.value);
-                  let locationValue = location.pathname.split("/")
-                  if (location.pathname.split("/").length == 2) {
-                    window.location.reload()
-                  } else {
-                    navigate(`/${locationValue[1]}`);
-                  }
-                }}
-              >
-                <MenuItem value={"english"}>English</MenuItem>
-                <MenuItem value={"math"}>Math</MenuItem>
-              </Select>
               <Typography
                 color="#707070"
                 sx={{
@@ -157,7 +128,6 @@ function DashboardContent() {
                   fontSize: '17px',
                 }}
               >
-
                 <AccessTimeIcon style={{ marginRight: '10px' }} />{' '}
                 {moment().format("MMM Do, h:mm a")}
               </Typography>
@@ -176,7 +146,7 @@ function DashboardContent() {
             }}
           >
 
-            <img src={localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined && localStorage.getItem("subject") == "math" ? "https://math-teacher-web-site.vercel.app/static/media/mathsteacherLogo.92afa1e3ecd112590ddc2c72df5f5292.svg" : finalLogo} height={60} alt='Logo' />
+            <img src={"/assets/logo.svg"} height={60} alt='Logo' />
 
 
           </Toolbar>

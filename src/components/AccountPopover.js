@@ -14,27 +14,16 @@ const cookies = new Cookies();
 export default function AccountPopover() {
   const [open, setOpen] = useState(null);
   const navigate = useNavigate();
-  const [profilePic, setProfilePic] = useState(avatarDefault);
+  const profilePic = avatarDefault;
 
   const decode = jwtDecode(cookies?.get('admin_token'));
-
-  useEffect(() => {
-    fetch(`${API_URL}/api/auth/${decode?.userId}`, {
-      method: 'GET',
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        setProfilePic(result?.img);
-      })
-      .catch((error) => console.log('error', error));
-  }, [decode?.userId]);
 
   const handleOpen = (event) => {
     setOpen(event.currentTarget);
   };
 
   const handleClose = () => {
-    navigate('/class');
+    navigate('/teachers');
     setOpen(null);
   };
 
@@ -45,7 +34,6 @@ export default function AccountPopover() {
 
   const handleLogout = () => {
     cookies.remove('admin_token', { path: '/' });
-    localStorage.removeItem("subject")
     window.location.href = '/';
   };
 
