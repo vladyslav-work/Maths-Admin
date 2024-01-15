@@ -35,7 +35,7 @@ function NewTeacher() {
         { name, frontDescription, longDescription, img, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )

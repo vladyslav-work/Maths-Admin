@@ -14,7 +14,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setTesti
     await axios
       .delete(`${API_URL}/api/FAQ/${id}`, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then(

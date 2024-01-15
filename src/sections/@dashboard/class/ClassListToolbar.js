@@ -50,7 +50,7 @@ export default function ClassListToolbar({ numSelected, filterName, onFilterName
     axios
       .post(`${API_URL}/api/classes/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then(() => {

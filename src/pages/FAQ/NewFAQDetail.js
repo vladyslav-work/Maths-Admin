@@ -56,7 +56,7 @@ function NewFAQDetail() {
     await axios
       .post(`${API_URL}/api/FAQ-detail`, FAQDeta, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then((res) => {

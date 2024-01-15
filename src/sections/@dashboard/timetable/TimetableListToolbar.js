@@ -51,7 +51,7 @@ export default function TimetableListToolbar({ numSelected, filterName, onFilter
     axios
       .post(`${API_URL}/api/timetable/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then(() => {

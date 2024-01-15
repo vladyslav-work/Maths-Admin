@@ -49,7 +49,7 @@ export default function ChildProfileListToolbar({ numSelected, filterName, onFil
     axios
       .post(`${API_URL}/api/child/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then(() => {

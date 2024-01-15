@@ -40,7 +40,7 @@ function UpdateCourse() {
         { title, description, longDescription, date, time, cost, location, bookinglink, img, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )

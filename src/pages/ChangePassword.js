@@ -15,7 +15,7 @@ function ChangePassword() {
   const classes = useStyles();
   const navigate = useNavigate();
 
-  const decode = jwtDecode(cookies?.get('token'));
+  const decode = jwtDecode(cookies?.get('admin_token'));
 
   const userId = decode?.userId;
 
@@ -38,7 +38,7 @@ function ChangePassword() {
         { userId, password },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )
@@ -83,7 +83,7 @@ function ChangePassword() {
         { userName, email, password, img, status },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )

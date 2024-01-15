@@ -31,7 +31,7 @@ function UpdateTimetable() {
         { tutoringClass, day, time, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )

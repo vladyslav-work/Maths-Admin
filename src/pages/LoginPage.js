@@ -74,10 +74,10 @@ export default function LoginPage() {
               Sign in to English Teacher
             </Typography>
 
-            <Typography variant="body2" sx={{ mb: 5 }}>
+            {/* <Typography variant="body2" sx={{ mb: 5 }}>
               Don’t have an account? {''}
               <Link variant="subtitle2" to='/register'><b>Sign Up</b></Link>
-            </Typography>
+            </Typography> */}
             <LoginForm />
           </StyledContent>
         </Container>

@@ -24,7 +24,7 @@ function NewEnquiry() {
         { enquiry },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )

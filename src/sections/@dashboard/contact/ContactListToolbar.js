@@ -49,7 +49,7 @@ export default function ContactListToolbar({ numSelected, filterName, onFilterNa
     axios
       .post(`${API_URL}/api/messages/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then(() => {

@@ -50,7 +50,7 @@ export default function EnquiryListToolbar({ numSelected, filterName, onFilterNa
     axios
       .post(`${API_URL}/api/enquiry/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then(() => {

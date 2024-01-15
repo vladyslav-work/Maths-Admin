@@ -34,9 +34,9 @@ export default function LoginForm() {
   const handleClick = () => {
     setLoading(true);
     axios
-      .post(`${API_URL}/api/auth/login`, { email, password })
+      .post(`${API_URL}/api/auth/login_admin`, { email, password })
       .then((res) => {
-        cookies.set('token', res.data.token, {
+        cookies.set('admin_token', res.data.token, {
           path: '/',
         });
         const decode = jwtDecode(res.data.token);
@@ -46,7 +46,8 @@ export default function LoginForm() {
       })
       .catch((err) => {
         console.log(err);
-        setError(err?.response?.data?.message);
+        setLoading(false);
+        setError(err?.response?.data?.message || 'Can\'t connect with server.');
         setOpen(true);
       });
   };

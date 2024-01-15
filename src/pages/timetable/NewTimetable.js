@@ -24,7 +24,7 @@ function NewTimetable() {
     await axios
       .post(`${API_URL}/api/timetable`, timetable, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then((res) => {

@@ -88,7 +88,7 @@ function NewClasses() {
         { title, classHours, pricing, description, details, background, img, bookinglink, firstTermClass, termPrice, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )

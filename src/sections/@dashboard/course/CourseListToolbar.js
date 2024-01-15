@@ -51,7 +51,7 @@ export default function CourseListToolbar({ numSelected, filterName, onFilterNam
     axios
       .post(`${API_URL}/api/courses/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then(() => {

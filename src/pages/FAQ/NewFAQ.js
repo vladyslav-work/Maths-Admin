@@ -32,7 +32,7 @@ function NewFAQ() {
     await axios
       .post(`${API_URL}/api/FAQ`, testi, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then((res) => {

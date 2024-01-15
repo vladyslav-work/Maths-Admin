@@ -251,7 +251,7 @@ export default function TimetablePage() {
         { data: data },
         {
           headers: {
-            Authorization: cookies.get('token'),
+            Authorization: cookies.get('admin_token'),
           },
         }
       )
@@ -269,7 +269,7 @@ export default function TimetablePage() {
     await axios
       .post(`${API_URL}/api/timetable/title`, data, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then((res) => {
@@ -288,7 +288,7 @@ export default function TimetablePage() {
     await axios
       .patch(`${API_URL}/api/timetable/title/${data._id}`, data, {
         headers: {
-          Authorization: cookies.get('token'),
+          Authorization: cookies.get('admin_token'),
         },
       })
       .then((res) => {

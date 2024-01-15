@@ -18,10 +18,14 @@ import ChangePassword from './pages/ChangePassword';
 
 // ----------------------------------------------------------------------
 
-const cookies = new Cookies();
-const token = cookies.get('token');
+
 
 export default function Router() {
+  const cookies = new Cookies();
+  const token = cookies.get('admin_token');
+
+  console.log('admin_token', token, cookies);
+
   const routes = useRoutes([
     {
       path: '/',
@@ -71,10 +75,10 @@ export default function Router() {
       path: '/login',
       element: token ? <Navigate to="/class" /> : <LoginPage />,
     },
-    {
-      path: '/register',
-      element: <RegisterPage />,
-    },
+    // {
+    //   path: '/register',
+    //   element: <RegisterPage />,
+    // },
     {
       element: <Dashboard />,
       children: [
