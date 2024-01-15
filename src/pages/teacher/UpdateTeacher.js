@@ -34,7 +34,7 @@ function UpdateTeacher() {
         { name, frontDescription, longDescription, img, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

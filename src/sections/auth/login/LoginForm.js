@@ -36,12 +36,12 @@ export default function LoginForm() {
     axios
       .post(`${API_URL}/api/auth/login`, { email, password })
       .then((res) => {
-        cookies.set('TOKEN', res.data.token, {
+        cookies.set('token', res.data.token, {
           path: '/',
         });
         const decode = jwtDecode(res.data.token);
         setLoading(false);
-        // console.log(cookies.get("TOKEN"))
+        // console.log(cookies.get("token"))
         window.location.href = '/';
       })
       .catch((err) => {

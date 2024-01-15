@@ -230,7 +230,7 @@ export default function CoursePage() {
         { data: data },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

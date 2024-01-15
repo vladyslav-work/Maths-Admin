@@ -16,7 +16,7 @@ export default function AccountPopover() {
   const navigate = useNavigate();
   const [profilePic, setProfilePic] = useState(avatarDefault);
 
-  const decode = jwtDecode(cookies?.get('TOKEN'));
+  const decode = jwtDecode(cookies?.get('token'));
 
   useEffect(() => {
     fetch(`${API_URL}/api/auth/${decode?.userId}`, {
@@ -44,7 +44,7 @@ export default function AccountPopover() {
   };
 
   const handleLogout = () => {
-    cookies.remove('TOKEN', { path: '/' });
+    cookies.remove('token', { path: '/' });
     localStorage.removeItem("subject")
     window.location.href = '/';
   };

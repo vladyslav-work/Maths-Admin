@@ -233,7 +233,7 @@ export default function ClassPage() {
         { data: data },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

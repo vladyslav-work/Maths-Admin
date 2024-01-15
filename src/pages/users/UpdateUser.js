@@ -42,7 +42,7 @@ function UpdateUser() {
         { userName, email, img, status },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

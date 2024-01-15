@@ -80,7 +80,7 @@ function UpdateClasses() {
         { title, classHours, pricing, description, details, background, bookinglink, firstTermClass, termPrice, img, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

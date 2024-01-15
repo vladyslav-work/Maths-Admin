@@ -14,7 +14,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setJoinC
     await axios
       .delete(`${API_URL}/api/join-courses/${id}`, {
         headers: {
-          Authorization: cookies.get('TOKEN'),
+          Authorization: cookies.get('token'),
         },
       })
       .then(

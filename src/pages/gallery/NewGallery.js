@@ -46,7 +46,7 @@ function NewGallery() {
         { title, details, img, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

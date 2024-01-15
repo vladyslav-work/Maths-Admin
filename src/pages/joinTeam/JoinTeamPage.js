@@ -241,7 +241,7 @@ export default function TimetablePage() {
         { data: data },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )
@@ -259,7 +259,7 @@ export default function TimetablePage() {
     await axios
       .post(`${API_URL}/api/join-team-title`, data, {
         headers: {
-          Authorization: cookies.get('TOKEN'),
+          Authorization: cookies.get('token'),
         },
       })
       .then((res) => {
@@ -278,7 +278,7 @@ export default function TimetablePage() {
     await axios
       .post(`${API_URL}/api/join-team-title/${data._id}`, data, {
         headers: {
-          Authorization: cookies.get('TOKEN'),
+          Authorization: cookies.get('token'),
         },
       })
       .then((res) => {

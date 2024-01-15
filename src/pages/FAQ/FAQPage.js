@@ -233,7 +233,7 @@ export default function FAQPage() {
         { data: data },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

@@ -42,7 +42,7 @@ function UpadateAboutUs() {
         { ...aboutData, paragraph: paragraph },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

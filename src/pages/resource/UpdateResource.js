@@ -37,7 +37,7 @@ function UpdateResource() {
         { title, description, longDescription, background, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

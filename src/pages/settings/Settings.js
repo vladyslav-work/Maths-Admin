@@ -58,7 +58,7 @@ function Settings() {
         { data },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

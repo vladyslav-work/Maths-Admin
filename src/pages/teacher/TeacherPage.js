@@ -238,7 +238,7 @@ export default function TeacherPage() {
     await axios
       .post(`${API_URL}/api/team-detail`, data, {
         headers: {
-          Authorization: cookies.get('TOKEN'),
+          Authorization: cookies.get('token'),
         },
       })
       .then((res) => {
@@ -269,7 +269,7 @@ export default function TeacherPage() {
         { data: data },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

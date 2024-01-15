@@ -12,7 +12,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setConta
     await axios
       .delete(`${API_URL}/api/messages/${id}`, {
         headers: {
-          Authorization: cookies.get('TOKEN'),
+          Authorization: cookies.get('token'),
         },
       })
       .then(

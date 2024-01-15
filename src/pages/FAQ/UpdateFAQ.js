@@ -35,7 +35,7 @@ function UpdateFAQ() {
         { question, answer, subjectStatus },
         {
           headers: {
-            Authorization: cookies.get('TOKEN'),
+            Authorization: cookies.get('token'),
           },
         }
       )

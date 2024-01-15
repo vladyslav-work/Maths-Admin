@@ -51,7 +51,7 @@ export default function ResourceListToolbar({ numSelected, filterName, onFilterN
     axios
       .post(`${API_URL}/api/resources/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('TOKEN'),
+          Authorization: cookies.get('token'),
         },
       })
       .then(() => {

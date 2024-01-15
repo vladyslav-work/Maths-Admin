@@ -51,7 +51,7 @@ export default function TestimonialListToolbar({ numSelected, filterName, onFilt
     axios
       .post(`${API_URL}/api/testimonial/deletemany`, selected, {
         headers: {
-          Authorization: cookies.get('TOKEN'),
+          Authorization: cookies.get('token'),
         },
       })
       .then(() => {
