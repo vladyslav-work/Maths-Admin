@@ -47,7 +47,7 @@ export default function RegisterPage() {
   return (
     <>
       <Helmet>
-        <title> Register | English Teacher </title>
+        <title> Register | Maths Teacher </title>
       </Helmet>
 
       <StyledRoot>
@@ -71,7 +71,7 @@ export default function RegisterPage() {
         <Container maxWidth="sm">
           <StyledContent>
             <Typography variant="h4" gutterBottom>
-              Sign in to English Teacher
+              Sign in to Maths Teacher
             </Typography>
 
             <Typography variant="body2" sx={{ mb: 5 }}>

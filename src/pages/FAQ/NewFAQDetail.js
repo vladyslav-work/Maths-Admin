@@ -32,7 +32,7 @@ function NewFAQDetail() {
     // bannerText: '',
     faqHead: '',
     faqSubHead: '',
-    subjectStatus: "english"
+    subjectStatus: "maths"
     // bannerColor: '#FF5733',
     // bannerImg: '',
   });
@@ -40,7 +40,7 @@ function NewFAQDetail() {
     // bannerText: '',
     faqHeadMath: '',
     faqSubHeadMath: '',
-    subjectStatus: "math"
+    subjectStatus: "maths"
     // bannerColor: '#FF5733',
     // bannerImg: '',
   });
@@ -91,7 +91,7 @@ function NewFAQDetail() {
     //   toast.error('Banner Img is required');
     //   return;
     // }
-    FAQDetailData.subjectStatus = "english"
+    FAQDetailData.subjectStatus = "maths"
     createFAQDetailData(FAQDetailData);
   };
   const handleSubmitMath = (e) => {
@@ -119,7 +119,7 @@ function NewFAQDetail() {
     let faqMath = {
       faqHead: FAQDetailDataMath.faqHeadMath,
       faqSubHead: FAQDetailDataMath.faqSubHeadMath,
-      subjectStatus: "math"
+      subjectStatus: "maths"
     }
     createFAQDetailData(faqMath);
   };
@@ -149,7 +149,7 @@ function NewFAQDetail() {
       .then(async (result) => {
         if (result.length) {
           result.map((x) => {
-            if (x.subjectStatus == "math") {
+            if (x.subjectStatus == "maths") {
               let data = {
                 // bannerText: result.bannerText,
                 faqHeadMath: x.faqHead,
@@ -159,7 +159,7 @@ function NewFAQDetail() {
               };
               setFAQDetailDatamMath(data);
             }
-            else if (x.subjectStatus == "english") {
+            else if (x.subjectStatus == "maths") {
               let data = {
                 // bannerText: result.bannerText,
                 faqHead: x.faqHead,
@@ -186,7 +186,7 @@ function NewFAQDetail() {
 
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
         <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
-          FAQ Details English
+          FAQ Details Maths
         </Typography>
       </Stack>
       <Box
@@ -316,7 +316,7 @@ function NewFAQDetail() {
       </Box>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>
         <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
-          FAQ Details Math
+          FAQ Details Maths
         </Typography>
       </Stack>
       <Box

@@ -16,7 +16,7 @@ function UpdateTimetable() {
   const classes = useStyles();
   const { id } = useParams();
   const [tutoringClass, setTutoringClass] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const [day, setDay] = useState('');
   const [time, setTime] = useState('');
@@ -103,8 +103,8 @@ function UpdateTimetable() {
           // label="Subject"
           onChange={(e) => setSubjectStatus(e.target.value)}
         >
-          <MenuItem value={"english"}>English</MenuItem>
-          <MenuItem value={"math"}>Math</MenuItem>
+          <MenuItem value={"maths"}>Maths</MenuItem>
+          <MenuItem value={"maths"}>Maths</MenuItem>
         </Select>
         <TextField
           className={classes.formFields}

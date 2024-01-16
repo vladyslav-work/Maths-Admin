@@ -109,7 +109,7 @@ export default function GalleryPage() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -128,7 +128,7 @@ export default function GalleryPage() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
     getListGallery(subject)
   }, [plus]);
 
@@ -192,7 +192,7 @@ export default function GalleryPage() {
   return (
     <>
       <Helmet>
-        <title> Gallery | English Teacher </title>
+        <title> Gallery | Maths Teacher </title>
       </Helmet>
 
       <Container>

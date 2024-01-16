@@ -24,7 +24,7 @@ function UpdateResource() {
   const [longDescription, setLongDescription] = useState('');
   const [background, setBackground] = useState('');
   const [background2, setBackground2] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
 
   const [open, setOpen] = useState(false);

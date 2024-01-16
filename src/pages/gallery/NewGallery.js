@@ -29,7 +29,7 @@ const cookies = new Cookies();
 function NewGallery() {
   const classes = useStyles();
   const [open, setOpen] = useState(false);
-  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english")
+  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths")
   const [title, setTitle] = useState('');
   const [details, setDetails] = useState('');
   // const [background, setBackground] = useState('#FF5733');

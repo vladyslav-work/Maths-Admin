@@ -28,7 +28,7 @@ function UpadateAboutUs() {
     id: id,
     heading: '',
     subHeading: '',
-    subjectStatus: "english"
+    subjectStatus: "maths"
     // paragraph: '',
   });
   const [paragraph, setParagraph] = useState('');

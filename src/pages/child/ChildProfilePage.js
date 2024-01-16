@@ -158,7 +158,7 @@ export default function ChildProfilePage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - child?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - child?.length) : 0;
 
   const filteredChildProfiles = applySortFilter(child, getComparator(order, orderBy), filterName);
 
@@ -170,7 +170,7 @@ export default function ChildProfilePage() {
   return (
     <>
       <Helmet>
-        <title> Child Profile Form | English Teacher </title>
+        <title> Child Profile Form | Maths Teacher </title>
       </Helmet>
 
       <Container>

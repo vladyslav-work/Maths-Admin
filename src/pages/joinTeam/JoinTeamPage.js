@@ -214,7 +214,7 @@ export default function TimetablePage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - timetable?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - timetable?.length) : 0;
 
   const filteredTimetables = applySortFilter(timetable, getComparator(order, orderBy), filterName);
 
@@ -314,7 +314,7 @@ export default function TimetablePage() {
   return (
     <>
       <Helmet>
-        <title> Timetable | English Teacher </title>
+        <title> Timetable | Maths Teacher </title>
       </Helmet>
 
       <Container>

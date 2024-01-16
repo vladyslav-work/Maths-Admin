@@ -45,7 +45,7 @@ function NewClasses() {
   const [background, setBackground] = useState('#FF5733');
   const [background2, setBackground2] = useState('');
   const [img, setImg] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english")
+  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths")
   const navigate = useNavigate();
 
   const handleclassHoursChange = (i, e) => {

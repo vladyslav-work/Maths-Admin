@@ -127,7 +127,7 @@ export default function AboutUsPage() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
     getListAboutUs(subject)
   }, [plus]);
 
@@ -191,7 +191,7 @@ export default function AboutUsPage() {
   return (
     <>
       <Helmet>
-        <title> About Us | English Teacher </title>
+        <title> About Us | Maths Teacher </title>
       </Helmet>
 
       <Container>

@@ -58,7 +58,7 @@ export default function Subscriber() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
     setDeleteModal(!deleteModal);
@@ -75,7 +75,7 @@ export default function Subscriber() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
 
     getListPayment(subject)
   }, [plus]);
@@ -91,7 +91,7 @@ export default function Subscriber() {
   return (
     <>
       <Helmet>
-        <title> Payments | English Teacher </title>
+        <title> Payments | Maths Teacher </title>
       </Helmet>
 
       <Container>

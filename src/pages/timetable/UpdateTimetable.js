@@ -18,7 +18,7 @@ function UpdateTimetable() {
   const [tutoringClass, setTutoringClass] = useState('');
   const [day, setDay] = useState('');
   const [time, setTime] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const navigate = useNavigate();
 

@@ -21,7 +21,7 @@ function UpdateTeacher() {
   const [name, setName] = useState('');
   const [frontDescription, setFrontDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
   const [img, setImg] = useState('');
 
   const navigate = useNavigate();

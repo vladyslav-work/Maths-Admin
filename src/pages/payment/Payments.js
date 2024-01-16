@@ -131,7 +131,7 @@ export default function Payments() {
     setRowsPerPage(parseInt(event.target.value, 10));
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - users.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - users.length) : 0;
 
   const createNew = (e) => {
     e.preventDefault();

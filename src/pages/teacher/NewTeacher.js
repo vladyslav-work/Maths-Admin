@@ -22,7 +22,7 @@ function NewTeacher() {
   const [name, setName] = useState('');
   const [frontDescription, setFrontDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english")
+  const [subjectStatus, setSubjectStatus] = useState(localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths")
   const [img, setImg] = useState('');
 
   const navigate = useNavigate();

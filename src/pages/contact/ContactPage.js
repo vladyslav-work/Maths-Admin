@@ -114,7 +114,7 @@ export default function ContactPage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - displayData?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - displayData?.length) : 0;
 
   const isNotFound = !displayData?.length && !!filterName;
 

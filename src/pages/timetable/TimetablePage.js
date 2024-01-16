@@ -119,7 +119,7 @@ export default function TimetablePage() {
   const [titleData, setTitleData] = useState([]);
   const [pageTitle, setPageTitle] = useState('');
   const [pageSubTitle, setPageSubTitle] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
@@ -141,7 +141,7 @@ export default function TimetablePage() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
     getListTimable(subject)
   }, [plus]);
   const getListTimable = (parm) => {
@@ -219,7 +219,7 @@ export default function TimetablePage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - timetable?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - timetable?.length) : 0;
 
   const filteredTimetables = applySortFilter(timetable, getComparator(order, orderBy), filterName);
 
@@ -324,7 +324,7 @@ export default function TimetablePage() {
   return (
     <>
       <Helmet>
-        <title> Timetable | English Teacher </title>
+        <title> Timetable | Maths Teacher </title>
       </Helmet>
 
       <Container>

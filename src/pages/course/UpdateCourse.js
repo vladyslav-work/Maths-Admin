@@ -23,7 +23,7 @@ function UpdateCourse() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [longDescription, setLongDescription] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');

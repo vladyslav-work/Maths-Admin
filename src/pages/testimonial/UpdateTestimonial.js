@@ -27,7 +27,7 @@ function UpdateTestimonial() {
   const [background2, setBackground2] = useState('');
   const [img, setImg] = useState('');
   const [open, setOpen] = useState(false);
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const updateTesti = async (title, background, img, subjectStatus) => {
     showLoader(true);

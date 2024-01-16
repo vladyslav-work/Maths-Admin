@@ -20,7 +20,7 @@ function NewTestimonial() {
   const classes = useStyles();
   const navigate = useNavigate();
 
-  const [testi, setTesti] = useState({ title: '', background: '#FF5733', img: '', subjectStatus: localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english" });
+  const [testi, setTesti] = useState({ title: '', background: '#FF5733', img: '', subjectStatus: localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths" });
   const [background2, setBackground2] = useState('');
   const [open, setOpen] = useState(false);
 

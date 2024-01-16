@@ -17,7 +17,7 @@ const cookies = new Cookies();
 function UpdateGallery() {
   const { id } = useParams();
   const classes = useStyles();
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
   const [title, setTitle] = useState('');
   const [details, setDetails] = useState('');
   // const [background, setBackground] = useState('');

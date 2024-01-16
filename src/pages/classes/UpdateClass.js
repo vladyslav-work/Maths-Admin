@@ -23,7 +23,7 @@ function UpdateClasses() {
   const { id } = useParams();
   const classes = useStyles();
   const [bookinglink, setBookinglink] = useState('');
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
   const [firstTermClass, setFirstTermClass] = useState('');
   const [termPrice, setTermPrice] = useState('');
 

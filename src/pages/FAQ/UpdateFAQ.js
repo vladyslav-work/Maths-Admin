@@ -21,7 +21,7 @@ function UpdateFAQ() {
   const classes = useStyles();
   const { id } = useParams();
   const navigate = useNavigate();
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');

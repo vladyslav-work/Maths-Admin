@@ -108,7 +108,7 @@ export default function FAQPage() {
   const [testi, setTesti] = useState([]);
   const [currentId, setCurrentId] = useState(null);
   const [plus, setPlus] = useState(0);
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
@@ -130,7 +130,7 @@ export default function FAQPage() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
 
     getListFaq(subject)
   }, [plus]);
@@ -197,7 +197,7 @@ export default function FAQPage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - testi?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - testi?.length) : 0;
 
   const filteredTestimonials = applySortFilter(testi, getComparator(order, orderBy), filterName);
 
@@ -249,7 +249,7 @@ export default function FAQPage() {
   return (
     <>
       <Helmet>
-        <title> Testimonials | English Teacher </title>
+        <title> Testimonials | Maths Teacher </title>
       </Helmet>
       <Container>
         <Stack className="stacky">

@@ -22,7 +22,7 @@ function NewFAQ() {
   const [testi, setTesti] = useState({
     question: '',
     answer: '',
-    subjectStatus: localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    subjectStatus: localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
 
   });
   const [open, setOpen] = useState(false);

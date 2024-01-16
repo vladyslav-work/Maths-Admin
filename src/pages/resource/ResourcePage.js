@@ -110,7 +110,7 @@ export default function ResourcePage() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -129,7 +129,7 @@ export default function ResourcePage() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
     getListResource(subject)
   }, [plus]);
 
@@ -195,7 +195,7 @@ export default function ResourcePage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - resources?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - resources?.length) : 0;
 
   const filteredResources = applySortFilter(resources, getComparator(order, orderBy), filterName);
 
@@ -242,7 +242,7 @@ export default function ResourcePage() {
   return (
     <>
       <Helmet>
-        <title> Resourcees | English Teacher </title>
+        <title> Resourcees | Maths Teacher </title>
       </Helmet>
 
       <Container>

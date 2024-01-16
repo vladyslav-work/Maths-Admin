@@ -114,7 +114,7 @@ export default function CoursePage() {
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -133,7 +133,7 @@ export default function CoursePage() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
     getListCourrse(subject)
   }, [plus]);
   const getListCourrse = (parm) => {
@@ -198,7 +198,7 @@ export default function CoursePage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - courses?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - courses?.length) : 0;
 
   const filteredCourses = applySortFilter(courses, getComparator(order, orderBy), filterName);
 
@@ -246,7 +246,7 @@ export default function CoursePage() {
   return (
     <>
       <Helmet>
-        <title> Courses | English Teacher </title>
+        <title> Courses | Maths Teacher </title>
       </Helmet>
 
       <Container>

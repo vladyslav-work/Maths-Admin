@@ -1,7 +1,7 @@
 // ----------------------------------------------------------------------
 
 export function remToPx(value) {
-  return Math.round(parseFloat(value) * 16);
+  return Maths.round(parseFloat(value) * 16);
 }
 
 export function pxToRem(value) {

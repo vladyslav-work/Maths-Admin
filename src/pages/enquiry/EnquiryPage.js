@@ -166,7 +166,7 @@ export default function EnquiryPage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - enq?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - enq?.length) : 0;
 
   const filteredEnquiry = applySortFilter(enq, getComparator(order, orderBy), filterName);
 
@@ -180,7 +180,7 @@ export default function EnquiryPage() {
   return (
     <>
       <Helmet>
-        <title> Enquiry | English Teacher </title>
+        <title> Enquiry | Maths Teacher </title>
       </Helmet>
       <Container>
         <Stack className="stacky">

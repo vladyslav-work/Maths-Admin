@@ -115,7 +115,7 @@ export default function ClassPage() {
   const [plus, setPlus] = useState(0);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
-  const [subjectStatus, setSubjectStatus] = useState("english")
+  const [subjectStatus, setSubjectStatus] = useState("maths")
 
 
   const handleDeleteModal = (id) => {
@@ -135,7 +135,7 @@ export default function ClassPage() {
   // };
 
   useEffect(() => {
-    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "english"
+    let subject = localStorage.getItem("subject") !== null && localStorage.getItem("subject") !== undefined ? localStorage.getItem("subject") : "maths"
     getListclass(subject)
 
   }, [plus]);
@@ -201,7 +201,7 @@ export default function ClassPage() {
     setFilterName(event.target.value);
   };
 
-  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - clas?.length) : 0;
+  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - clas?.length) : 0;
 
   const filteredClasss = applySortFilter(clas, getComparator(order, orderBy), filterName);
 
@@ -248,7 +248,7 @@ export default function ClassPage() {
   return (
     <>
       <Helmet>
-        <title> Classes | English Teacher </title>
+        <title> Classes | Maths Teacher </title>
       </Helmet>
 
       <Container>
@@ -273,8 +273,8 @@ export default function ClassPage() {
               // label="Subject"
               onChange={(e) => { setSubjectStatus(e.target.value); getListclass(e.target.value) }}
             >
-              <MenuItem value={"english"}>English</MenuItem>
-              <MenuItem value={"math"}>Math</MenuItem>
+              <MenuItem value={"maths"}>Maths</MenuItem>
+              <MenuItem value={"maths"}>Maths</MenuItem>
             </Select> */}
           </div>
         </Stack>
