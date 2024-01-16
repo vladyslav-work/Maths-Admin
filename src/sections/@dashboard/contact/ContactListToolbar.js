@@ -44,18 +44,16 @@ ContactListToolbar.propTypes = {
   setContact: PropTypes.func,
 };
 
-export default function ContactListToolbar({ numSelected, filterName, onFilterName, selected, setContact }) {
-  const deleteMany = (selected) => {
+export default function ContactListToolbar({ numSelected, filterName, onFilterName, selected, contacts, setContacts }) {
+  const deleteMany = () => {
     axios
-      .post(`${API_URL}/api/messages/deletemany`, selected, {
-        headers: {
-          Authorization: cookies.get('admin_token'),
-        },
-      })
+      .post(`${API_URL}/api/contacts/${selected.join(',')}`)
       .then(() => {
         axios
           .get(`${API_URL}/api/messages/`)
-          .then((res) => setContact(res.data))
+          .then((res) => {
+            setContacts(contacts.filter(contact => res.data.findIndex(id => id === contact._id) < 0))
+          })
           .catch((error) => console.log(error));
       })
       .catch((err) => console.log(err));

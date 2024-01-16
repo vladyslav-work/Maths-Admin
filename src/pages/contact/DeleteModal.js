@@ -6,32 +6,19 @@ import { toast } from 'react-toastify';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 const cookies = new Cookies();
-export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setContact, setPlus, plus }) => {
+export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setContacts, contacts}) => {
   // ** Function to delete single role
-  const deleteContact = async (id) => {
+  const deleteContact = async () => {
     await axios
-      .delete(`${API_URL}/api/messages/${id}`, {
-        headers: {
-          Authorization: cookies.get('admin_token'),
-        },
-      })
-      .then(
-        () => {
-          setPlus(plus + 1);
-        },
-        axios
-          .get(`${API_URL}/api/messages/`)
-          .then((res) => {
-            handleDeleteModal();
-            setContact(res?.data);
-            toast.success(res?.data?.message || 'Contact Deleted Successfully.');
-          })
-          .catch((error) => {
-            console.log(error);
-            handleDeleteModal();
-            toast.error(err?.response?.data?.message || 'Something went wrong');
-          })
-      );
+      .delete(`${API_URL}/api/contacts/${deleteId}`)
+      .then((res) => {
+        setContacts(contacts.filter(contact => res.data.indexOf(id => contact._id === id) < 0))
+        handleDeleteModal()
+      }
+      ).catch(err => {
+        console.log(err);
+        toast.error(err.response?.data?.message || 'Contact Delete failed.')
+      });
   };
 
   return (
@@ -47,9 +34,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setConta
           variant="contained"
           type="submit"
           style={{ fontFamily: 'Open Sans', minWidth: '90px' }}
-          onClick={() => {
-            deleteContact(deleteId);
-          }}
+          onClick={deleteContact}
         >
           Confirm
         </Button>
