@@ -21,22 +21,22 @@ import { Menu, MenuItem } from '@mui/material';
 
 export const mainListItems = (
   <>
-    <Link to="/teacher">
+  <Link to="/user">
+      <ListItemButton>
+        <ListItemIcon>
+          <SupervisorAccountRoundedIcon />
+        </ListItemIcon>
+        <ListItemText primary="Users" />
+      </ListItemButton>
+    </Link>
+    {/* <Link to="/teacher">
       <ListItemButton>
         <ListItemIcon>
           <Groups2RoundedIcon />
         </ListItemIcon>
         <ListItemText primary="Teachers" />
       </ListItemButton>
-    </Link>
-    <Link to="/contact">
-      <ListItemButton>
-        <ListItemIcon>
-          <AlternateEmailRoundedIcon />
-        </ListItemIcon>
-        <ListItemText primary="Contact Us" />
-      </ListItemButton>
-    </Link>
+    </Link> */}
     <Link to="/payment">
       <ListItemButton>
         <ListItemIcon>
@@ -46,12 +46,12 @@ export const mainListItems = (
         <ListItemText primary="Payments" />
       </ListItemButton>
     </Link>
-    <Link to="/user">
+    <Link to="/contact">
       <ListItemButton>
         <ListItemIcon>
-          <SupervisorAccountRoundedIcon />
+          <AlternateEmailRoundedIcon />
         </ListItemIcon>
-        <ListItemText primary="Users" />
+        <ListItemText primary="Contact Us" />
       </ListItemButton>
     </Link>
   </>

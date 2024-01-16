@@ -31,7 +31,6 @@ import Scrollbar from '../../components/scrollbar';
 import { UserListHead } from '../../sections/@dashboard/user';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
-import avatarDefault from '../../assets/images/avatars/avatarDefault.jpg';
 import { toast } from 'react-toastify';
 // ----------------------------------------------------------------------
 
@@ -39,6 +38,8 @@ const TABLE_HEAD = [
   { id: 'name', label: 'Name', alignRight: false },
   { id: 'email', label: 'Email', alignRight: false },
   { id: 'status', label: 'Status', alignRight: false },
+  { id: 'profile', label: 'Profile', alignRight: false},
+  { id: 'payment', label: 'Payment', alignRight: false},
   { id: 'actions', label: 'Actions', alignRight: true },
 ];
 
@@ -52,10 +53,38 @@ export default function Users() {
   const [orderBy, setOrderBy] = useState('name');
   const [rowsPerPage, setRowsPerPage] = useState(25);
   const [users, setUsers] = useState([]);
+  const [teachers, setTeachers] = useState([]);
   const [currentId, setCurrentId] = useState(null);
-
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const displayData = users.map(user => {
+      const { _id, firstName, lastName, email, status, billedAt } = user;
+      const name = `${firstName} ${lastName}`
+      const payment = billedAt ? new Date(billedAt).toLocaleDateString('en-GB') : 'Not Paid';
+      const profileIndex = teachers.findIndex(teacher => teacher.user === _id)
+      let profile = ''
+      if(profileIndex < 0) {
+        profile = 'No profile'
+      } else {
+        if(teachers[profileIndex].status < 0) profile = 'Draft'
+        else if(teachers[profileIndex].status === 1) profile = 'Active'
+        else if(teachers[profileIndex].status === 0) profile = 'Inactive'
+      }
+      return {
+        _id,
+        name,
+        payment,
+        profile,
+        email,
+        status
+      }
+  }).sort((a, b) => {
+    const aValue = a[orderBy]
+    const bValue = b[orderBy]
+    return order === 'asc'
+      ? aValue > bValue ? -1 : 1
+      : aValue < bValue ? -1 : 1
+  })
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -127,12 +156,18 @@ export default function Users() {
       console.log(err);
       toast.error(err.response?.data?.message || 'Users fetch failed.')
     })
+    axios.get(`${API_URL}/api/teachers/all`).then(res => {
+      setTeachers(res.data)
+    }).catch(err => {
+      console.log(err);
+      toast.error(err.response?.data?.message || 'Profiles fetch failed.')
+    })
   }, [])
 
   return (
     <>
       <Helmet>
-        <title>English Teacher</title>
+        <title>Maths Teacher</title>
       </Helmet>
 
       <Container>
@@ -152,7 +187,7 @@ export default function Users() {
 
         <Card sx={{ borderRadius: '12px' }}>
           <Scrollbar>
-            <TableContainer sx={{ minWidth: 800 }}>
+            <TableContainer sx={{ minWidth: 800, overflow: 'hidden' }}>
               <Table>
                 <UserListHead
                   order={order}
@@ -164,24 +199,16 @@ export default function Users() {
                   onSelectAllClick={handleSelectAllClick}
                 />
                 <TableBody>
-                  {Array.isArray(users) &&
-                    users?.sort((a, b) => {
-                      const aValue = orderBy === 'name' ? a.firstName + a.lastName : a[orderBy]
-                      const bValue = orderBy === 'name' ? b.firstName + b.lastName : b[orderBy]
-                      return order === 'asc'
-                        ? aValue > bValue ? -1 : 1
-                        : aValue < bValue ? -1 : 1
-                    }).map((user, index) => {
-                      const { _id, firstName, lastName, email, status } = user;
-                      const selectedUser = selected.indexOf(_id) > -1;
-                      const userName = `${firstName} ${lastName}`
+                  {Array.isArray(displayData) &&
+                    displayData?.map((user, index) => {
+                      const { _id, name, email, status, payment, profile } = user;
+                      const selectedUser = selected.findIndex(selectedId => selectedId === _id) > -1
 
                       return (
                         <TableRow hover key={index} tabIndex={-1} role="checkbox" selected={selectedUser}>
                           <TableCell padding="checkbox">
                             <Checkbox checked={selectedUser} onChange={(event) => handleClick(event, _id)} />
                           </TableCell>
-
                           <TableCell component="th" scope="row" padding="none">
                             <Stack direction="row" alignItems="center" spacing={2}>
                               <Typography
@@ -189,15 +216,13 @@ export default function Users() {
                                 sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}
                                 noWrap
                               >
-                                {userName}
+                                {name}
                               </Typography>
                             </Stack>
                           </TableCell>
-
                           <TableCell align="left" sx={{ fontFamily: 'Open Sans' }}>
                             {email}
                           </TableCell>
-
                           <TableCell align="left">
                             <Label
                               color={status === 1 ? 'primary' : status === 0 ? 'secondary' : 'warning'}
@@ -206,7 +231,17 @@ export default function Users() {
                               {status === 1 ? 'Active' : status === 0 ? 'Inactive' : 'Pending'}
                             </Label>
                           </TableCell>
-
+                          <TableCell align="left" sx={{ fontFamily: 'Open Sans' }}>
+                            <Label
+                                color={profile === 'Active' ? 'primary' : profile === 'No Profile' ? 'secondary' : 'warning'}
+                                sx={{ fontFamily: 'Open Sans' }}
+                              >
+                              {profile}
+                            </Label>
+                          </TableCell>
+                          <TableCell align="left" sx={{ fontFamily: 'Open Sans' }}>
+                            {payment}
+                          </TableCell>
                           <TableCell align="right">
                             <IconButton size="large" color="inherit" onClick={(e) => handleOpenMenu(e, _id)}>
                               <Iconify icon={'eva:more-vertical-fill'} />
@@ -260,7 +295,7 @@ export default function Users() {
           <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
-            count={users?.length}
+            count={displayData?.length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={handleChangePage}
