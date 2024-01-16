@@ -9,105 +9,45 @@ import { API_URL } from '../api';
 import { toast } from 'react-toastify';
 import showLoader from 'src/components/loader';
 
-const cookies = new Cookies();
-
 function ChangePassword() {
   const classes = useStyles();
   const navigate = useNavigate();
-
-  const decode = jwtDecode(cookies?.get('admin_token'));
-
-  const userId = decode?.userId;
-
-  const [password, setPassword] = useState('');
+  const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  const [open, setOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [userName, setUserName] = useState('');
-  const [email, setEmail] = useState('');
-  const [img, setImage] = useState('');
-  const [status, setStatus] = useState('');
-  const [error, setError] = useState('');
-  const handleClose = () => setModalOpen(false);
 
-  const checkPassword = async (userId, password) => {
+  const updatePassword = async () => {
     showLoader(true);
     await axios
-      .post(
-        `${API_URL}/api/auth/passwordCheck`,
-        { userId, password },
-        {
-          headers: {
-            Authorization: cookies.get('admin_token'),
-          },
-        }
+      .patch(
+        `${API_URL}/api/auth/changePassword`,
+        { oldPassword, newPassword }
       )
       .then((res) => {
-        if (res?.data?.message === 'Password matched') {
-          setOpen(true);
-        } else {
-          setModalOpen(true);
-          setError(res?.data?.message);
-        }
-      });
-    showLoader(false);
-  };
-  const handleCheck = (e) => {
-    e.preventDefault();
-    if (password === '') {
-      toast.error('Password is required');
-      return;
-    }
-    checkPassword(userId, password);
-  };
-
-  useEffect(() => {
-    fetch(`${API_URL}/api/auth/${userId}`, {
-      method: 'GET',
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        setUserName(result?.userName);
-        setEmail(result?.email);
-        setImage(result?.img);
-        setStatus(result?.status);
-      })
-      .catch((error) => console.log('error', error));
-  }, [userId]);
-
-  const updatePassword = async (userName, email, password, img, status) => {
-    showLoader(true);
-    await axios
-      .post(
-        `${API_URL}/api/auth/updatePassword/${userId}`,
-        { userName, email, password, img, status },
-        {
-          headers: {
-            Authorization: cookies.get('admin_token'),
-          },
-        }
-      )
-      .then((res) => {
-        navigate('/class');
+        toast.success('Password changed successfully.')
+        navigate('/user');
       })
       .catch((err) => {
         console.log(err);
+        toast.error(err.response?.data?.message || 'Password change failed.')
       });
-
     showLoader(false);
   };
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (newPassword === '') {
-      toast.error('New Password is required');
+    if (oldPassword === '') {
+      toast.error('Old Password is required.');
       return;
     }
-    updatePassword(userName, email, newPassword, img, status);
+    if (newPassword === '') {
+      toast.error('New Password is required.');
+      return;
+    }
+    updatePassword();
   };
 
   const back = (e) => {
     e.preventDefault();
-    navigate('/');
+    navigate('/user');
   };
 
   const style = {
@@ -133,49 +73,27 @@ function ChangePassword() {
         className={classes.form}
         onSubmit={handleSubmit}
         sx={{
-          '& > :not(style)': { m: 1, width: '' },
+          '& > :not(style)': { m: 1 },
         }}
       >
-        {!open ? (
-          <>
-            <TextField
-              className={classes.formFields}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              label="Old Password"
-              type="text"
-              margin="normal"
-            />
-            <Button variant="contained" onClick={handleCheck} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
-              Check
-            </Button>
-          </>
-        ) : (
-          <>
-            <TextField
-              className={classes.formFields}
-              value={newPassword}
-              onChange={(e) => setNewPassword(e.target.value)}
-              label="New Password"
-              type="text"
-              margin="normal"
-            />
-          </>
-        )}
-        {modalOpen ? (
-          <Modal
-            open={modalOpen}
-            onClose={handleClose}
-            aria-labelledby="modal-modal-title"
-            aria-describedby="modal-modal-description"
-          >
-            <Box sx={style}>
-              <Alert severity="error">{error}</Alert>
-            </Box>
-          </Modal>
-        ) : (
-          ''
-        )}
+        <TextField
+          className={classes.formFields}
+          value={oldPassword}
+          onChange={(e) => setOldPassword(e.target.value)}
+          label="Old Password"
+          type="text"
+          margin="normal"
+          fullWidth
+        />
+        <TextField
+          className={classes.formFields}
+          value={newPassword}
+          onChange={(e) => setNewPassword(e.target.value)}
+          label="New Password"
+          type="text"
+          margin="normal"
+          fullWidth
+        />
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
           <Button onClick={(e) => back(e)} style={{ fontFamily: 'Open Sans', minWidth: '90px' }}>
             Back
@@ -198,7 +116,6 @@ const useStyles = makeStyles((theme) =>
       flexWrap: 'wrap',
     },
     formFields: {
-      flexBasis: '45%',
       margin: '10px',
       [theme.breakpoints.down('sm')]: {
         flexBasis: '90%',
@@ -211,7 +128,7 @@ const useStyles = makeStyles((theme) =>
       },
     },
     buttons: {
-      flexBasis: '91.5%',
+      flexBasis: '100%',
       justifyContent: 'flex-end',
     },
   })
