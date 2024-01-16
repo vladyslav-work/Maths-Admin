@@ -167,7 +167,7 @@ export default function Users() {
   return (
     <>
       <Helmet>
-        <title>Maths Teacher</title>
+        <title>Users | Maths Teacher</title>
       </Helmet>
 
       <Container>
@@ -264,6 +264,7 @@ export default function Users() {
                                 },
                               },
                             }}
+                            onClick={handleCloseMenu}
                           >
                             <Link to={`/user/updateUser/${currentId}`}>
                               <MenuItem sx={{ fontFamily: 'Open Sans' }}>

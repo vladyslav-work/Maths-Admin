@@ -15,6 +15,8 @@ import RegisterPage from './pages/RegisterPage';
 import ContactDetails from './pages/contact/ContactDetails';
 import AddNewUser from './pages/users/AddNewUser';
 import ChangePassword from './pages/ChangePassword';
+import Payments from './pages/payment/Payments';
+import AddNewPayment from './pages/payment/AddNewPayment';
 
 // ----------------------------------------------------------------------
 
@@ -47,16 +49,12 @@ export default function Router() {
           element: <ChangePassword />,
         },
         {
-          path: '/teacher',
-          element: <TeacherPage />,
+          path: '/payment',
+          element: <Payments />,
         },
         {
-          path: '/teacher/newTeacher',
-          element: <NewTeacher />,
-        },
-        {
-          path: '/teacher/updateTeacher/:id',
-          element: <UpdateTeacher />,
+          path: '/payment/new',
+          element: <AddNewPayment />,
         },
         {
           path: '/contact',
