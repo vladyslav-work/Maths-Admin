@@ -23,7 +23,6 @@ export default function AccountPopover() {
   };
 
   const handleClose = () => {
-    navigate('/teachers');
     setOpen(null);
   };
 
@@ -80,18 +79,13 @@ export default function AccountPopover() {
       >
         <Box sx={{ my: 1.5, px: 2.5 }}>
           <Typography variant="subtitle2" noWrap sx={{ fontWeight: '600' }}>
-            {decode?.userName}
+            {decode?.firstName} {decode?.lastName}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-            {decode?.userEmail}
+            {decode?.email}
           </Typography>
         </Box>
 
-        <Divider sx={{ borderStyle: 'dashed' }} />
-
-        <Stack sx={{ p: 1 }}>
-          <MenuItem onClick={handleClose}>Home</MenuItem>
-        </Stack>
         <Divider sx={{ borderStyle: 'dashed' }} />
 
         <MenuItem onClick={handlePassword} sx={{ m: 1 }}>

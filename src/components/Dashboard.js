@@ -136,7 +136,6 @@ function DashboardContent() {
           </Toolbar>
         </AppBar>
         <Drawer variant="permanent" open={open}>
-
           <Toolbar
             sx={{
               display: 'flex',
@@ -145,10 +144,7 @@ function DashboardContent() {
               p: 1,
             }}
           >
-
             <img src={"/assets/logo.svg"} height={60} alt='Logo' />
-
-
           </Toolbar>
           <List component="nav">
             {mainListItems}
