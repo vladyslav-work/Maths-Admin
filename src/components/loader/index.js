@@ -17,19 +17,7 @@ export const LoaderComponent = () => {
           zIndex: 1000000,
         }}
       >
-        {/* <img
-          className="fallback-logo"
-          // src={themeConfig.app.appIcon}
-          height="60px"
-          alt="logo"
-        /> */}
         <CircularProgress variant="indeterminate" />
-
-        {/* <div className="loading">
-          <div className="effect-1 effects"></div>
-          <div className="effect-2 effects"></div>
-          <div className="effect-3 effects"></div>
-        </div> */}
       </div>
     </div>
   );

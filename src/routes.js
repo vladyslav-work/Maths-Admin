@@ -5,13 +5,12 @@ import UserPage from './pages/users/UserPage';
 import TeacherPage from './pages/teacher/TeacherPage';
 import ContactPage from './pages/contact/ContactPage';
 
-import LoginPage from './pages/LoginPage';
+import LoginPage from './pages/login/LoginPage';
 import Page404 from './pages/Page404';
-import Dashboard from './components/Dashboard';
+import Layout from './layouts/Layout';
 import NewTeacher from './pages/teacher/NewTeacher';
 import UpdateTeacher from './pages/teacher/UpdateTeacher';
 import UpdateUser from './pages/users/UpdateUser';
-import RegisterPage from './pages/RegisterPage';
 import ContactDetails from './pages/contact/ContactDetails';
 import AddNewUser from './pages/users/AddNewUser';
 import ChangePassword from './pages/ChangePassword';
@@ -29,7 +28,7 @@ export default function Router() {
   const routes = useRoutes([
     {
       path: '/',
-      element: token ? <Dashboard /> : <Navigate to="/login" />,
+      element: token ? <Layout /> : <Navigate to="/login" />,
       children: [
         { element: <Navigate to="/user" />, index: true },
         {
@@ -66,17 +65,12 @@ export default function Router() {
         },
       ],
     },
-
     {
       path: '/login',
       element: token ? <Navigate to="/user" /> : <LoginPage />,
-    },
-    // {
-    //   path: '/register',
-    //   element: <RegisterPage />,
-    // },
+    },,
     {
-      element: <Dashboard />,
+      element: <Layout />,
       children: [
         { element: <Navigate to="/user" />, index: true },
         { path: '404', element: <Page404 /> },
@@ -87,14 +81,6 @@ export default function Router() {
       path: '*',
       element: <Navigate to="/404" replace />,
     },
-
-    // {
-    //   children: [
-    //     { element: <Navigate to="/user" />, index: true },
-    //     { path: '404', element: <Page404 /> },
-    //     { path: '*', element: <Navigate to="/404" /> },
-    //   ],
-    // },
     {
       path: '*',
       element: <Navigate to="/404" replace />,

@@ -2,10 +2,12 @@ import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import axios from 'axios';
+import { Provider } from 'react-redux';
 import './index.css';
 import App from './App';
 import * as serviceWorker from './serviceWorker';
 import reportWebVitals from './reportWebVitals';
+import store from './store';
 
 // ** Spinner (Splash Screen)
 // import Spinner from './@core/components/spinner/Fallback-spinner';
@@ -17,12 +19,14 @@ axios.defaults.withCredentials = true;
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
-  <HelmetProvider>
-    <BrowserRouter>
-      <LoaderComponent />
-      <App />
-    </BrowserRouter>
-  </HelmetProvider>
+  <Provider store={store}>
+    <HelmetProvider>
+      <BrowserRouter>
+        <LoaderComponent />
+        <App />
+      </BrowserRouter>
+    </HelmetProvider>
+  </Provider>,
 );
 
 // If you want to enable client cache, register instead.

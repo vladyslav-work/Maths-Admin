@@ -1,15 +1,14 @@
 import { Helmet } from 'react-helmet-async';
 // @mui
-import { Link } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import { Container, Typography } from '@mui/material';
 // hooks
-import useResponsive from '../hooks/useResponsive';
+import useResponsive from '../../hooks/useResponsive';
 // components
-import Logo from '../components/logo';
+import Logo from '../../components/logo';
 // sections
-import { LoginForm } from '../sections/auth/login';
-import LoginImage from '../assets/illustrations/illustration_login.png'
+import LoginForm from './LoginForm';
+import LoginImage from '../../assets/illustrations/illustration_login.png'
 
 // ----------------------------------------------------------------------
 
@@ -49,7 +48,6 @@ export default function LoginPage() {
       <Helmet>
         <title> Login | Maths Teacher </title>
       </Helmet>
-
       <StyledRoot>
         <Logo
           sx={{

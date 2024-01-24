@@ -15,8 +15,8 @@ import { LoadingButton } from '@mui/lab';
 import axios from 'axios';
 import Cookies from 'universal-cookie';
 // components
-import Iconify from '../../../components/iconify';
-import { API_URL } from '../../../api';
+import Iconify from '../../components/iconify';
+import { API_URL } from '../../api';
 import { useNavigate } from 'react-router-dom';
 
 // ----------------------------------------------------------------------
@@ -33,7 +33,8 @@ export default function LoginForm() {
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
 
-  const handleClick = () => {
+  const handleClick = (event) => {
+    event.preventDefault()
     setLoading(true);
     axios
       .post(`${API_URL}/api/auth/login_admin`, { email, password })
@@ -65,7 +66,7 @@ export default function LoginForm() {
   };
 
   return (
-    <>
+    <Box component='form' onSubmit={handleClick}>
       <Stack spacing={3}>
         <TextField name="email" label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} />
 
@@ -107,9 +108,9 @@ export default function LoginForm() {
       ) : (
         ''
       )}
-      <LoadingButton fullWidth size="large" type="submit" variant="contained" onClick={handleClick}>
+      <LoadingButton fullWidth size="large" type="submit" variant="contained">
         Login
       </LoadingButton>
-    </>
+    </Box>
   );
 }
