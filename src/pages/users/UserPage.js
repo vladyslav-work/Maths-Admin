@@ -82,6 +82,10 @@ export default function Users() {
         profileColor = 'primary'
       }
       else if (profiles[profileIndex].status === 0) {
+        profile = 'Submitted'
+        profileColor = 'green'
+      }
+      else if (profiles[profileIndex].status === 2) {
         profile = 'Disabled'
         profileColor = 'error'
       }

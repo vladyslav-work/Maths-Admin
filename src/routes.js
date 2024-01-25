@@ -16,6 +16,7 @@ import AddNewUser from './pages/users/AddNewUser';
 import ChangePassword from './pages/ChangePassword';
 import Payments from './pages/payment/Payments';
 import AddNewPayment from './pages/payment/AddNewPayment';
+import UpdateProfile from './pages/users/UpdateProfile';
 
 // ----------------------------------------------------------------------
 
@@ -42,6 +43,10 @@ export default function Router() {
         {
           path: '/user/:id',
           element: <UpdateUser />,
+        },
+        {
+          path: '/user/profile/:id',
+          element: <UpdateProfile />,
         },
         {
           path: '/changePassword',
