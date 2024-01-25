@@ -22,7 +22,7 @@ function Layout() {
   const [openMenu, setOpenMenu] = React.useState(true);
   const dispatch = useDispatch()
 
-  useEffect(() => {
+  React.useEffect(() => {
     const cookies = new Cookies()
     const token = cookies.get('admin_token')
     if(token){
