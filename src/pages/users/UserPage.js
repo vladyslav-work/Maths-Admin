@@ -252,7 +252,7 @@ export default function Users() {
                     })}
                   {displayData.length === 0 && (
                     <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} style={{textAlign: "center"}}><em>No User</em></TableCell>
+                      <TableCell colSpan={7} style={{textAlign: "center"}}><em>No User</em></TableCell>
                     </TableRow>
                   )}
                 </TableBody>

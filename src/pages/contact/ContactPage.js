@@ -192,7 +192,7 @@ export default function ContactPage() {
                   })}
                   {displayData.length === 0 && (
                     <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} style={{ textAlign: "center" }}><em>No Contact</em></TableCell>
+                      <TableCell colSpan={5} style={{ textAlign: "center" }}><em>No Contact</em></TableCell>
                     </TableRow>
                   )}
                 </TableBody>
