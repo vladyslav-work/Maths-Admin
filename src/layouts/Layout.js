@@ -13,6 +13,8 @@ import Header from './Components/Header';
 import Menu from './Components/Menu';
 import Cookies from 'universal-cookie';
 import { useDispatch } from 'react-redux';
+import { login } from 'src/store/mainReducer';
+import { fetchContacts, fetchPayments, fetchProfiles, fetchUsers } from 'src/store/data/dataAsyncThunks';
 const drawerWidth = 240;
 
 
