@@ -431,7 +431,7 @@ function UpdateProfile() {
           <Select
             labelId="status-select"
             value={publish}
-            onChange={(e) => setStatus(parseInt(e.target.value))}
+            onChange={(e) => setPublish(parseInt(e.target.value))}
           >
             <MenuItem value={-1}>Not Answered</MenuItem>
             <MenuItem value={0}>No</MenuItem>
