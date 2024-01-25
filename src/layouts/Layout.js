@@ -8,6 +8,7 @@ import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import { Outlet } from 'react-router-dom';
 import { useNavigate, useLocation } from 'react-router-dom'
+import jwtDecode from 'jwt-decode';
 import Header from './Components/Header';
 import Menu from './Components/Menu';
 import Cookies from 'universal-cookie';

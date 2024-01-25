@@ -9,7 +9,7 @@ import ThemeProvider from './theme';
 import ScrollToTop from './components/scroll-to-top';
 import { useEffect } from 'react';
 
-import jwtDecode from 'jwt-decode';
+
 import { useDispatch } from 'react-redux';
 import { login } from './store/mainReducer';
 import { fetchContacts, fetchPayments, fetchProfiles, fetchUsers } from './store/data/dataAsyncThunks';
