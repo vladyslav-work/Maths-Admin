@@ -61,7 +61,7 @@ export default function ContactPage() {
   })
 
   const handleDeleteModal = (e, id) => {
-    e.stopPropagation()
+    e?.stopPropagation()
     deleteId ? setDeleteId() : setDeleteId(id);
     console.log(id);
     setDeleteModal(!deleteModal);
