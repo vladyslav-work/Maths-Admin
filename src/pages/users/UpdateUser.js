@@ -18,10 +18,12 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 
 import { API_URL } from '../../api';
-import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
-const cookies = new Cookies();
-function UpdateUser(props) {
+import { useDispatch, useSelector } from 'react-redux';
+import { setUsers } from 'src/store/data/dataReducer';
+
+function UpdateUser() {
+  const { users } = useSelector(state => state.data)
   const classes = useStyles();
   const { id: userId } = useParams()
   const [firstName, setFirstName] = useState('');
@@ -30,47 +32,49 @@ function UpdateUser(props) {
   const [status, setStatus] = useState(-1);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const updateUserStatus = async () => {
     showLoader(true);
-    await axios
-      .patch(
-        `${API_URL}/api/auth/${userId}`,
-        { firstName, lastName, email, status }
-      )
-      .then((res) => {
-        toast.success(res.data?.message || 'Data of the user updated successfully.');
-        navigate('/user');
-      })
-      .catch((err) => console.log(err));
+    try {
+      const response = await axios.patch(`${API_URL}/api/auth/${userId}`, { firstName, lastName, email, status })
+      const userIndex = users.findIndex(user => user._id === response.data._id)
+      if(userIndex > -1) {
+        let newUsers = [...users];
+        newUsers.splice(userIndex, 1, response.data)
+        dispatch(setUsers([...newUsers]))
+      } else {
+        dispatch(setUsers([...users, response.data]))
+      }
+      toast.success('Data of the user updated successfully.');
+      navigate('/user');
+    } catch (error) {
+      console.log(error);
+    }
     showLoader(false);
   };
 
-  useEffect(() => {
-    axios.get(`${API_URL}/api/auth/${userId}`)
-      .then((res) => {
-        setFirstName(res.data?.firstName);
-        setLastName(res.data?.lastName);
-        setEmail(res.data?.email);
-        setStatus(res.data?.status);
-      })
-      .catch((error) => console.log('error', error));
-  }, [userId]);
+  const fetchUser = async () => {
+    showLoader(true);
+    try {
+      const res = await axios.get(`${API_URL}/api/auth/${userId}`)
+      setFirstName(res.data?.firstName);
+      setLastName(res.data?.lastName);
+      setEmail(res.data?.email);
+      setStatus(res.data?.status);
+    } catch (error) {
+      console.log('error', error)
+    }
+    showLoader(false);
+  }
+
+  useEffect(() => {fetchUser()}, [userId]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (firstName === '') {
-      toast.error('First Name is required');
-      return;
-    }
-    if (lastName === '') {
-      toast.error('Last Name is required');
-      return;
-    }
-    if (email === '') {
-      toast.error('Email is required');
-      return;
-    }
+    if (firstName === '') return toast.error('First Name is required');
+    if (lastName === '') return toast.error('Last Name is required');
+    if (email === '') return toast.error('Email is required');
     updateUserStatus();
   };
 
@@ -127,7 +131,7 @@ function UpdateUser(props) {
             onChange={(e) => setStatus(parseInt(e.target.value))}
           >
             <MenuItem value={-1}>Pending</MenuItem>
-            <MenuItem value={0}>Inactive</MenuItem>
+            <MenuItem value={0}>Disabled</MenuItem>
             <MenuItem value={1}>Active</MenuItem>
           </Select>
         </FormControl>

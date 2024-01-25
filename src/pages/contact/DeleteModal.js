@@ -5,14 +5,18 @@ import { toast } from 'react-toastify';
 // mock
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
-const cookies = new Cookies();
-export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, setContacts, contacts}) => {
+import { useDispatch, useSelector } from 'react-redux';
+import { setContacts } from 'src/store/data/dataReducer';
+
+export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId}) => {
+  const { contacts } = useSelector(state => state.data)
+  const dispatch = useDispatch()
   // ** Function to delete single role
   const deleteContact = async () => {
     await axios
       .delete(`${API_URL}/api/contacts/${deleteId}`)
       .then((res) => {
-        setContacts(contacts.filter(contact => res.data.indexOf(id => contact._id === id) < 0))
+        dispatch(setContacts(contacts.filter(contact => contact._id === deleteId)))
         handleDeleteModal()
       }
       ).catch(err => {

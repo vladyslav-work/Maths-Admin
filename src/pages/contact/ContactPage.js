@@ -29,6 +29,7 @@ import Scrollbar from '../../components/scrollbar';
 import { ContactListHead, ContactListToolbar } from '../../sections/@dashboard/contact';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
+import { useSelector } from 'react-redux';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -45,12 +46,13 @@ export default function ContactPage() {
   const [orderBy, setOrderBy] = useState('name');
   const [filterName, setFilterName] = useState('');
   const [rowsPerPage, setRowsPerPage] = useState(25);
-  const [contacts, setContacts] = useState([]);
+  
+  const {contacts} = useSelector(state => state.data)
 
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
 
-  const displayData = contacts.map(({_id, fullName, email, createdAt}) => ({_id, name : fullName, email, date: new Date(createdAt).toLocaleDateString('en-GB')})).filter(contact => contact?.name?.toLowerCase()?.indexOf(filterName?.toLowerCase()) !== -1).sort((a, b) => {
+  const displayData = contacts.slice(rowsPerPage * page, rowsPerPage * (page + 1)).map(({ _id, fullName, email, createdAt }) => ({ _id, name: fullName, email, date: new Date(createdAt).toLocaleDateString('en-GB') })).filter(contact => contact?.name?.toLowerCase()?.indexOf(filterName?.toLowerCase()) !== -1).sort((a, b) => {
     const aValue = a[orderBy]
     const bValue = b[orderBy]
     return order === 'asc'
@@ -66,15 +68,6 @@ export default function ContactPage() {
   };
 
   const navigate = useNavigate();
-
-  useEffect(() => {
-    axios
-      .get(`${API_URL}/api/contacts/`)
-      .then((res) => {
-        setContacts(res.data);
-      })
-      .catch((error) => console.log(error));
-  }, []);
 
   const handleRequestSort = (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
@@ -122,11 +115,6 @@ export default function ContactPage() {
     navigate(`/contact/details/${id}`);
   }
 
-  const enquiryList = (e) => {
-    e.preventDefault();
-    navigate('/enquiry');
-  };
-
   return (
     <>
       <Helmet>
@@ -138,27 +126,17 @@ export default function ContactPage() {
           <Typography variant="h4" gutterBottom sx={{ fontFamily: 'Open Sans', fontWeight: '600' }}>
             Contacts
           </Typography>
-          {/* <Button
-            onClick={(e) => enquiryList(e)}
-            variant="contained"
-            style={{ padding: '8px 22px', borderRadius: '35px', fontFamily: 'Open Sans', fontWeight: '500' }}
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            Enquiry List
-          </Button> */}
         </Stack>
 
         <Card sx={{ borderRadius: '12px' }}>
           <ContactListToolbar
             selected={selected}
-            contacts={contacts}
-            setContacts={setContacts}
             numSelected={selected?.length}
             filterName={filterName}
             onFilterName={handleFilterByName}
           />
           <Scrollbar>
-            <TableContainer>
+            <TableContainer sx={{ overflow: 'visible' }}>
               <Table>
                 <ContactListHead
                   order={order}
@@ -169,55 +147,55 @@ export default function ContactPage() {
                   onRequestSort={handleRequestSort}
                   onSelectAllClick={handleSelectAllClick}
                 />
-                  <TableBody>
-                    {displayData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((contact, index) => {
-                      const { _id, name, email, date } = contact;
-                      const selectedContact = selected?.indexOf(_id) !== -1;
+                <TableBody>
+                  {displayData?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((contact, index) => {
+                    const { _id, name, email, date } = contact;
+                    const selectedContact = selected?.indexOf(_id) !== -1;
 
-                      return (
-                        <TableRow hover key={index} tabIndex={-1} role="checkbox" selected={selectedContact}>
-                          <TableCell padding="checkbox">
-                            <Checkbox
-                              checked={selectedContact}
-                              onChange={(event) => handleClick(event, _id)}
-                              sx={{ mr: 4 }}
-                            />
-                          </TableCell>
-                          <TableCell
-                            align="left"
-                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '600' }}
-                            onClick={() => detailsPage(_id)}
-                          >
-                            {name}
-                          </TableCell>
-                          <TableCell
-                            align="left"
-                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
-                            onClick={() => detailsPage(_id)}
-                          >
-                            {email}
-                          </TableCell>
-                          <TableCell
-                            align="left"
-                            sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
-                            onClick={() => detailsPage(_id)}
-                          >
-                            {date}
-                          </TableCell>
-                          <TableCell align="left">
-                            <MenuItem onClick={(e) => handleDeleteModal(e, _id)} sx={{ color: 'error.main' }}>
-                              <Iconify icon={'eva:trash-2-outline'} />
-                            </MenuItem>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
-                    {emptyRows > 0 && (
-                      <TableRow style={{ height: 53 * emptyRows }}>
-                        <TableCell colSpan={6} />
+                    return (
+                      <TableRow hover key={index} tabIndex={-1} role="checkbox" selected={selectedContact}>
+                        <TableCell padding="checkbox">
+                          <Checkbox
+                            checked={selectedContact}
+                            onChange={(event) => handleClick(event, _id)}
+                            sx={{ mr: 4 }}
+                          />
+                        </TableCell>
+                        <TableCell
+                          align="left"
+                          sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '600' }}
+                          onClick={() => detailsPage(_id)}
+                        >
+                          {name}
+                        </TableCell>
+                        <TableCell
+                          align="left"
+                          sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                          onClick={() => detailsPage(_id)}
+                        >
+                          {email}
+                        </TableCell>
+                        <TableCell
+                          align="left"
+                          sx={{ cursor: 'pointer', fontFamily: 'Open Sans', fontWeight: '400' }}
+                          onClick={() => detailsPage(_id)}
+                        >
+                          {date}
+                        </TableCell>
+                        <TableCell align="left">
+                          <MenuItem onClick={(e) => handleDeleteModal(e, _id)} sx={{ color: 'error.main' }}>
+                            <Iconify icon={'eva:trash-2-outline'} />
+                          </MenuItem>
+                        </TableCell>
                       </TableRow>
-                    )}
-                  </TableBody>
+                    );
+                  })}
+                  {displayData.length === 0 && (
+                    <TableRow style={{ height: 53 * emptyRows }}>
+                      <TableCell colSpan={6} style={{ textAlign: "center" }}><em>No Contact</em></TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
                 {isNotFound && (
                   <TableBody>
                     <TableRow>
@@ -247,7 +225,7 @@ export default function ContactPage() {
           <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
-            count={displayData?.length}
+            count={contacts?.length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={(e, page) => setPage(page)}
@@ -258,8 +236,6 @@ export default function ContactPage() {
           deleteModal={deleteModal}
           handleDeleteModal={handleDeleteModal}
           deleteId={deleteId}
-          setContacts={setContacts}
-          contacts={contacts}
         />
       </Container>
     </>

@@ -32,6 +32,8 @@ import { UserListHead } from '../../sections/@dashboard/user';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
 import { toast } from 'react-toastify';
+import { useDispatch, useSelector } from 'react-redux';
+import { setPayments } from 'src/store/data/dataReducer';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -45,17 +47,19 @@ const TABLE_HEAD = [
 // ----------------------------------------------------------------------
 
 export default function Payments() {
+  const dispatch = useDispatch()
+  const { payments } = useSelector(state => state.data)
+
   const [open, setOpen] = useState(null);
   const [page, setPage] = useState(0);
   const [order, setOrder] = useState('asc');
   const [selected, setSelected] = useState([]);
   const [orderBy, setOrderBy] = useState('name');
   const [rowsPerPage, setRowsPerPage] = useState(25);
-  const [payments, setPayments] = useState([]);
   const [currentId, setCurrentId] = useState(null);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
-  const displayData = payments.map(payment => {
+  const displayData = payments.slice(rowsPerPage * page, rowsPerPage * (page + 1)).map(payment => {
       const { _id, user, status, createdAt } = payment;
       const name = `${user?.firstName || ''} ${user?.lastName || ''}`
       const email = user?.email || ''
@@ -127,11 +131,11 @@ export default function Payments() {
   };
 
   const handleChangeRowsPerPage = (event) => {
-    setPage(0);set
+    setPage(0);
     setRowsPerPage(parseInt(event.target.value, 10));
   };
 
-  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - users.length) : 0;
+  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - payments.length) : 0;
 
   const createNew = (e) => {
     e.preventDefault();
@@ -140,12 +144,12 @@ export default function Payments() {
 
   useEffect(() => {
     axios.get(`${API_URL}/api/billings/all`).then(res => {
-      setPayments(res.data)
+      dispatch(setPayments(res.data))
     }).catch(err => {
       console.log(err);
       toast.error(err.response?.data?.message || 'Payments fetch failed.')
     })
-  }, [])
+  }, [dispatch])
 
   return (
     <>
@@ -170,7 +174,7 @@ export default function Payments() {
 
         <Card sx={{ borderRadius: '12px' }}>
           <Scrollbar>
-            <TableContainer sx={{ minWidth: 800, overflow: 'hidden' }}>
+            <TableContainer  sx={{ overflow: 'visible' }}>
               <Table>
                 <UserListHead
                   order={order}
@@ -251,9 +255,9 @@ export default function Payments() {
                         </TableRow>
                       );
                     })}
-                  {emptyRows > 0 && (
+                  {displayData.length === 0 && (
                     <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} />
+                      <TableCell colSpan={6} style={{textAlign: "center"}}><em>No Payment</em></TableCell>
                     </TableRow>
                   )}
                 </TableBody>
@@ -264,7 +268,7 @@ export default function Payments() {
           <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
-            count={displayData?.length}
+            count={payments?.length}
             rowsPerPage={rowsPerPage}
             page={page}
             onPageChange={handleChangePage}

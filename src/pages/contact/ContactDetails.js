@@ -2,32 +2,14 @@ import { Button, ButtonGroup, Card, Container, Stack, Typography } from '@mui/ma
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { API_URL } from '../../api';
+import { useSelector } from 'react-redux';
 
 function ContactDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [aboutUs, setAboutUs] = useState('');
-  const [enquiry, setEnquiry] = useState('');
-  const [aboutEnquiry, setAboutEnquiry] = useState('');
+  const { contacts } = useSelector()
 
-  useEffect(() => {
-    fetch(`${API_URL}/api/messages/${id}`, {
-      method: 'GET',
-    })
-      .then((response) => response.json())
-      .then((result) => {
-        setName(result?.name);
-        setEmail(result?.email);
-        setPhone(result?.phone);
-        setAboutUs(result?.aboutUs);
-        setEnquiry(result?.enquiry);
-        setAboutEnquiry(result?.aboutEnquiry);
-      })
-      .catch((error) => console.log('error', error));
-  }, [id]);
+  const contact = contacts.find(contact = contact._id === id)
 
   const back = (e) => {
     e.preventDefault();
@@ -53,7 +35,7 @@ function ContactDetails() {
             borderRadius: '10px',
           }}
         >
-          Name: <span style={{ fontWeight: '400', fontSize: '17px' }}> {name}</span>{' '}
+          Name: <span style={{ fontWeight: '400', fontSize: '17px' }}> {contact?.fullName}</span>
         </Typography>
 
         <Typography
@@ -67,7 +49,7 @@ function ContactDetails() {
             borderRadius: '10px',
           }}
         >
-          Email: <span style={{ fontWeight: '400', fontSize: '17px' }}> {email}</span>{' '}
+          Email: <span style={{ fontWeight: '400', fontSize: '17px' }}> {contact?.email}</span>
         </Typography>
         <Typography
           variant="h6"
@@ -80,47 +62,8 @@ function ContactDetails() {
             borderRadius: '10px',
           }}
         >
-          Phone: <span style={{ fontWeight: '400', fontSize: '17px' }}> {phone}</span>{' '}
-        </Typography>
-        <Typography
-          variant="h6"
-          sx={{
-            fontFamily: 'Open Sans',
-            fontWeight: '500',
-            margin: '3px',
-            padding: '8px',
-            border: '1px solid whitesmoke',
-            borderRadius: '10px',
-          }}
-        >
-          How did you hear about us? <span style={{ fontWeight: '400', fontSize: '17px' }}> {aboutUs}</span>{' '}
-        </Typography>
-        <Typography
-          variant="h6"
-          sx={{
-            fontFamily: 'Open Sans',
-            fontWeight: '500',
-            margin: '3px',
-            padding: '8px',
-            border: '1px solid whitesmoke',
-            borderRadius: '10px',
-          }}
-        >
-          Enquiry About: <span style={{ fontWeight: '400', fontSize: '17px' }}> {aboutEnquiry}</span>{' '}
-        </Typography>
-        <Typography
-          variant="h6"
-          sx={{
-            fontFamily: 'Open Sans',
-            fontWeight: '500',
-            margin: '3px',
-            padding: '8px',
-            border: '1px solid whitesmoke',
-            borderRadius: '10px',
-            minHeight: '140px',
-          }}
-        >
-          Enquiry: <span style={{ fontWeight: '400', fontSize: '17px' }}> {enquiry}</span>{' '}
+          Message: <br/>
+          <pre style={{ fontWeight: '400', fontSize: '17px', width: '100%' }}> {contact?.message}</pre>
         </Typography>
       </Card>
       <ButtonGroup aria-label="outlined primary button group">

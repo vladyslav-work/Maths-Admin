@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { sentenceCase } from 'change-case';
 // @mui
 import {
@@ -32,14 +32,15 @@ import { UserListHead } from '../../sections/@dashboard/user';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
 import { toast } from 'react-toastify';
+import { useSelector } from 'react-redux';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
   { id: 'name', label: 'Name', alignRight: false },
   { id: 'email', label: 'Email', alignRight: false },
   { id: 'status', label: 'Status', alignRight: false },
-  { id: 'profile', label: 'Profile', alignRight: false},
-  { id: 'payment', label: 'Payment', alignRight: false},
+  { id: 'profile', label: 'Profile', alignRight: false },
+  { id: 'payment', label: 'Payment', alignRight: false },
   { id: 'actions', label: 'Actions', alignRight: true },
 ];
 
@@ -52,32 +53,49 @@ export default function Users() {
   const [selected, setSelected] = useState([]);
   const [orderBy, setOrderBy] = useState('name');
   const [rowsPerPage, setRowsPerPage] = useState(25);
-  const [users, setUsers] = useState([]);
-  const [teachers, setTeachers] = useState([]);
   const [currentId, setCurrentId] = useState(null);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
-  const displayData = users.map(user => {
-      const { _id, firstName, lastName, email, status, billedAt } = user;
-      const name = `${firstName} ${lastName}`
-      const payment = billedAt ? new Date(billedAt).toLocaleDateString('en-GB') : 'Not Paid';
-      const profileIndex = teachers.findIndex(teacher => teacher.user === _id)
-      let profile = ''
-      if(profileIndex < 0) {
-        profile = 'No profile'
-      } else {
-        if(teachers[profileIndex].status < 0) profile = 'Draft'
-        else if(teachers[profileIndex].status === 1) profile = 'Active'
-        else if(teachers[profileIndex].status === 0) profile = 'Inactive'
+
+  const { users, profiles } = useSelector(state => state.data)
+
+  const usersOnPage = useMemo(() => users.slice(page * rowsPerPage, (page + 1) * rowsPerPage)
+    , [page, rowsPerPage, users])
+
+  const displayData = usersOnPage.map(user => {
+    const { _id, firstName, lastName, email, status, billedAt } = user;
+    const name = `${firstName} ${lastName}`
+    const payment = billedAt ? new Date(billedAt).toLocaleDateString('en-GB') : 'Not Paid';
+    const profileIndex = profiles.findIndex(teacher => teacher.user === _id)
+    let profile = '', profileColor = '', hasProfile = true
+    if (profileIndex < 0) {
+      profile = 'No profile'
+      profileColor = 'warning'
+      hasProfile = false
+    } else {
+      if (profiles[profileIndex].status < 0) {
+        profile = 'Draft'
+        profileColor = 'secondary'
       }
-      return {
-        _id,
-        name,
-        payment,
-        profile,
-        email,
-        status
+      else if (profiles[profileIndex].status === 1) {
+        profile = 'Active'
+        profileColor = 'primary'
       }
+      else if (profiles[profileIndex].status === 0) {
+        profile = 'Disabled'
+        profileColor = 'error'
+      }
+    }
+    return {
+      _id,
+      name,
+      payment,
+      profile,
+      email,
+      status,
+      profileColor,
+      hasProfile
+    }
   }).sort((a, b) => {
     const aValue = a[orderBy]
     const bValue = b[orderBy]
@@ -129,40 +147,18 @@ export default function Users() {
     setCurrentId(userId);
   };
 
-  const handleCloseMenu = () => {
-    setOpen(null);
-  };
-
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
-
   const handleChangeRowsPerPage = (event) => {
     setPage(0);
     setRowsPerPage(parseInt(event.target.value, 10));
   };
 
-  const emptyRows = page > 0 ? Maths.max(0, (1 + page) * rowsPerPage - users.length) : 0;
+  const emptyRows = page > 0 ? Math.max(0, (1 + page) * rowsPerPage - users.length) : 0;
 
   const createNew = (e) => {
     e.preventDefault();
-    navigate('/user/newUser');
+    navigate('/user/new');
   };
 
-  useEffect(() => {
-    axios.get(`${API_URL}/api/auth/all`).then(res => {
-      setUsers(res.data)
-    }).catch(err => {
-      console.log(err);
-      toast.error(err.response?.data?.message || 'Users fetch failed.')
-    })
-    axios.get(`${API_URL}/api/teachers/all`).then(res => {
-      setTeachers(res.data)
-    }).catch(err => {
-      console.log(err);
-      toast.error(err.response?.data?.message || 'Profiles fetch failed.')
-    })
-  }, [])
 
   return (
     <>
@@ -187,7 +183,7 @@ export default function Users() {
 
         <Card sx={{ borderRadius: '12px' }}>
           <Scrollbar>
-            <TableContainer sx={{ minWidth: 800, overflow: 'hidden' }}>
+            <TableContainer sx={{ overflow: 'visible' }}>
               <Table>
                 <UserListHead
                   order={order}
@@ -201,7 +197,7 @@ export default function Users() {
                 <TableBody>
                   {Array.isArray(displayData) &&
                     displayData?.map((user, index) => {
-                      const { _id, name, email, status, payment, profile } = user;
+                      const { _id, name, email, status, payment, profile, profileColor } = user;
                       const selectedUser = selected.findIndex(selectedId => selectedId === _id) > -1
 
                       return (
@@ -225,17 +221,17 @@ export default function Users() {
                           </TableCell>
                           <TableCell align="left">
                             <Label
-                              color={status === 1 ? 'primary' : status === 0 ? 'secondary' : 'warning'}
+                              color={status === 1 ? 'primary' : status === 0 ? 'error' : 'secondary'}
                               sx={{ fontFamily: 'Open Sans' }}
                             >
-                              {status === 1 ? 'Active' : status === 0 ? 'Inactive' : 'Pending'}
+                              {status === 1 ? 'Active' : status === 0 ? 'Disabled' : 'Pending'}
                             </Label>
                           </TableCell>
                           <TableCell align="left" sx={{ fontFamily: 'Open Sans' }}>
                             <Label
-                                color={profile === 'Active' ? 'primary' : profile === 'No Profile' ? 'secondary' : 'warning'}
-                                sx={{ fontFamily: 'Open Sans' }}
-                              >
+                              color={profileColor}
+                              sx={{ fontFamily: 'Open Sans' }}
+                            >
                               {profile}
                             </Label>
                           </TableCell>
@@ -247,59 +243,65 @@ export default function Users() {
                               <Iconify icon={'eva:more-vertical-fill'} />
                             </IconButton>
                           </TableCell>
-                          <Popover
-                            open={Boolean(open)}
-                            anchorEl={open}
-                            onClose={handleCloseMenu}
-                            anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
-                            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-                            PaperProps={{
-                              sx: {
-                                p: 1,
-                                width: 140,
-                                '& .MuiMenuItem-root': {
-                                  px: 1,
-                                  typography: 'body2',
-                                  borderRadius: 0.75,
-                                },
-                              },
-                            }}
-                            onClick={handleCloseMenu}
-                          >
-                            <Link to={`/user/updateUser/${currentId}`}>
-                              <MenuItem sx={{ fontFamily: 'Open Sans' }}>
-                                <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
-                                Edit
-                              </MenuItem>
-                            </Link>
-                            <MenuItem
-                              onClick={() => handleDeleteModal(currentId)}
-                              sx={{ color: 'error.main', fontFamily: 'Open Sans' }}
-                            >
-                              <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
-                              Delete
-                            </MenuItem>
-                          </Popover>
                         </TableRow>
                       );
                     })}
-                  {emptyRows > 0 && (
+                  {displayData.length === 0 && (
                     <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={6} />
+                      <TableCell colSpan={6} style={{textAlign: "center"}}><em>No User</em></TableCell>
                     </TableRow>
                   )}
                 </TableBody>
               </Table>
             </TableContainer>
           </Scrollbar>
+          <Popover
+            open={Boolean(open)}
+            anchorEl={open}
+            onClose={() => setOpen(null)}
+            anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+            PaperProps={{
+              sx: {
+                p: 1,
+                width: 160,
+                '& .MuiMenuItem-root': {
+                  px: 1,
+                  typography: 'body2',
+                  borderRadius: 0.75,
+                },
+              },
+            }}
+            onClick={() => setOpen(null)}
+          >
+            <Link to={`/user/${currentId}`}>
+              <MenuItem sx={{ fontFamily: 'Open Sans' }}>
+                <Iconify icon={'eva:person-fill'} sx={{ mr: 2 }} />
+                Edit User
+              </MenuItem>
+            </Link>
+            <Link to={`/user/profile/${currentId}`}>
+              <MenuItem sx={{ fontFamily: 'Open Sans' }}>
+                <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
+                {displayData.find(user => user._id === currentId)?.hasProfile ? 'Edit' : 'Create'} Profile
+              </MenuItem>
+            </Link>
+            <MenuItem
+              onClick={() => handleDeleteModal(currentId)}
+              sx={{ color: 'error.main', fontFamily: 'Open Sans' }}
+            >
+              <Iconify icon={'eva:trash-2-outline'} sx={{ mr: 2 }} />
+              Delete
+            </MenuItem>
+          </Popover>
 
           <TablePagination
             rowsPerPageOptions={[5, 10, 25]}
             component="div"
-            count={displayData?.length}
+            count={users?.length}
             rowsPerPage={rowsPerPage}
             page={page}
-            onPageChange={handleChangePage}
+            onPageChange={(_, newPage) => setPage(newPage)}
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
         </Card>
@@ -307,8 +309,6 @@ export default function Users() {
           deleteModal={deleteModal}
           handleDeleteModal={handleDeleteModal}
           deleteId={deleteId}
-          users={users}
-          setUsers={setUsers}
         />
       </Container>
     </>

@@ -5,18 +5,22 @@ import { useNavigate } from 'react-router-dom';
 // @mui
 import { alpha } from '@mui/material/styles';
 import { Box, Divider, Typography, Stack, MenuItem, Avatar, IconButton, Popover } from '@mui/material';
-import { API_URL } from '../api/index';
+import { API_URL } from '../../api/index';
 // ----------------------------------------------------------------------
-import avatarDefault from '../assets/images/avatars/avatarDefault.jpg';
+import avatarDefault from '../../assets/images/avatars/avatarDefault.jpg';
+import { useDispatch, useSelector } from 'react-redux';
+import { logout } from 'src/store/mainReducer';
+import axios from 'axios';
 // ----------------------------------------------------------------------
 const cookies = new Cookies();
 
 export default function AccountPopover() {
   const [open, setOpen] = useState(null);
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const profilePic = avatarDefault;
 
-  const decode = jwtDecode(cookies?.get('admin_token'));
+  const {firstName, lastName, email} = useSelector(state => state.main);
 
   const handleOpen = (event) => {
     setOpen(event.currentTarget);
@@ -31,9 +35,15 @@ export default function AccountPopover() {
     setOpen(null);
   };
 
-  const handleLogout = () => {
-    cookies.remove('admin_token', { path: '/' });
-    window.location.href = '/';
+  const handleLogout = async () => {
+    dispatch(logout())
+    navigate('/')
+    try {
+      await axios.post(`${API_URL}/api/auth/logout`)
+      
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   return (
@@ -55,7 +65,7 @@ export default function AccountPopover() {
           }),
         }}
       >
-        <Avatar src={profilePic} alt={decode?.userName} />
+        <Avatar src={profilePic} alt={email} />
       </IconButton>
 
       <Popover
@@ -79,10 +89,10 @@ export default function AccountPopover() {
       >
         <Box sx={{ my: 1.5, px: 2.5 }}>
           <Typography variant="subtitle2" noWrap sx={{ fontWeight: '600' }}>
-            {decode?.firstName} {decode?.lastName}
+            {firstName} {lastName}
           </Typography>
           <Typography variant="body2" sx={{ color: 'text.secondary' }} noWrap>
-            {decode?.email}
+            {email}
           </Typography>
         </Box>
 

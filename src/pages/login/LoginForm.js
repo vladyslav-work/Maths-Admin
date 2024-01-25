@@ -18,11 +18,14 @@ import Cookies from 'universal-cookie';
 import Iconify from '../../components/iconify';
 import { API_URL } from '../../api';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { login } from 'src/store/mainReducer';
 
 // ----------------------------------------------------------------------
 const cookies = new Cookies();
 
 export default function LoginForm() {
+  const dispatch = useDispatch()
   const navigate = useNavigate()
 
   const [showPassword, setShowPassword] = useState(false);
@@ -39,10 +42,11 @@ export default function LoginForm() {
     axios
       .post(`${API_URL}/api/auth/login_admin`, { email, password })
       .then((res) => {
-        cookies.set('admin_token', res.data, {
+        cookies.set('admin_token', res.data.token, {
           path: '/',
         });
         setLoading(false);
+        dispatch(login(res.data.userInfo))
         // console.log(cookies.get("token"))
         navigate('/')
       })
@@ -69,7 +73,6 @@ export default function LoginForm() {
     <Box component='form' onSubmit={handleClick}>
       <Stack spacing={3}>
         <TextField name="email" label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} />
-
         <TextField
           name="password"
           label="Password"

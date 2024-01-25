@@ -5,8 +5,12 @@ import { toast } from 'react-toastify';
 // mock
 import { API_URL } from '../../api';
 import showLoader from 'src/components/loader';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUsers } from 'src/store/data/dataReducer';
 
-export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, users, setUsers }) => {
+export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId}) => {
+  const dispatch = useDispatch()
+  const { users } = useSelector(state => state.data)
   // ** Function to delete single role
   const deleteUser = async (id) => {
     showLoader(true);
@@ -15,7 +19,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId, users, s
       .then(
         (res) => {
           toast.success(res.data?.message || 'User deleted successfully.');
-          setUsers(users.filter(user => user._id !== deleteId));
+          dispatch(setUsers(users.filter(user => user._id !== deleteId)));
           handleDeleteModal();
         }
       ).catch(err => {

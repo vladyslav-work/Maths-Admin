@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import Cookies from 'universal-cookie';
 
 const initialState = {
-  userId: null,
+  _id: null,
   email: '',
   firstName: '',
   lastName: '',
@@ -37,6 +37,6 @@ const mainSlice = createSlice({
   }
 });
 
-export const { login, setBilledAt, getCurrentUser } = mainSlice.actions;
+export const { login, logout, getCurrentUser } = mainSlice.actions;
 
 export default mainSlice.reducer;

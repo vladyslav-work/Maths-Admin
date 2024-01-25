@@ -7,10 +7,13 @@ import { useNavigate } from 'react-router-dom';
 
 import { API_URL } from '../../api';
 import showLoader from 'src/components/loader';
+import { useDispatch, useSelector } from 'react-redux';
+import { setPayments, setUsers } from 'src/store/data/dataReducer';
 function AddNewPayment() {
   const classes = useStyles();
   const navigate = useNavigate();
-  const [users, setUsers] = useState([])
+  const dispatch = useDispatch();
+  const { payments, users } = useSelector(state => state.data)
   const [userId, setUserId] = useState('');
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
@@ -31,7 +34,17 @@ function AddNewPayment() {
         { userId },
       )
       .then((res) => {
-        toast.success(res.data?.message || 'Payment created successfully.');
+        dispatch(setPayments([...payments, res.data]))
+        let userIndex = users.findIndex(u => u._id === res.data.user)
+        if(userIndex > -1) {
+          let user = {...users[userIndex]}
+          console.log(user);
+          user.billedAt = res.data.createdAt
+          let newUsers = [...users]
+          newUsers.splice(userIndex, 1, user)
+          dispatch(setUsers([...users]))
+        }
+        toast.success('Payment created successfully.');
         navigate('/payment');
       })
       .catch((err) => {
@@ -58,14 +71,6 @@ function AddNewPayment() {
     navigate('/payment');
   };
 
-  useEffect(() => {
-    axios.get(`${API_URL}/api/auth/all`).then(res => {
-      setUsers(res.data)
-    }).catch(err => {
-      console.log(err);
-      toast.error(err.response?.data?.message || 'Users fetch failed.')
-    })
-  }, [])
   return (
     <Container>
       <Stack direction="row" alignItems="center" justifyContent="space-between" mb={5}>

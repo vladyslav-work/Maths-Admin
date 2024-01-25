@@ -36,11 +36,11 @@ export default function Router() {
           element: <UserPage />,
         },
         {
-          path: '/user/newUser',
+          path: '/user/new',
           element: <AddNewUser />,
         },
         {
-          path: '/user/updateUser/:id',
+          path: '/user/:id',
           element: <UpdateUser />,
         },
         {

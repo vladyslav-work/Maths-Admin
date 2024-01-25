@@ -7,6 +7,8 @@ import { Toolbar, Tooltip, IconButton, Typography, OutlinedInput, InputAdornment
 import { API_URL } from '../../../api';
 import Iconify from '../../../components/iconify';
 import Cookies from 'universal-cookie';
+import { useDispatch } from 'react-redux';
+import { fetchContacts } from 'src/store/data/dataAsyncThunks';
 const cookies = new Cookies();
 
 // ----------------------------------------------------------------------
@@ -44,17 +46,13 @@ ContactListToolbar.propTypes = {
   setContact: PropTypes.func,
 };
 
-export default function ContactListToolbar({ numSelected, filterName, onFilterName, selected, contacts, setContacts }) {
+export default function ContactListToolbar({ numSelected, filterName, onFilterName, selected}) {
+  const dispatch = useDispatch()
   const deleteMany = () => {
     axios
-      .post(`${API_URL}/api/contacts/${selected.join(',')}`)
+      .delete(`${API_URL}/api/contacts/${selected.join(',')}`)
       .then(() => {
-        axios
-          .get(`${API_URL}/api/messages/`)
-          .then((res) => {
-            setContacts(contacts.filter(contact => res.data.findIndex(id => id === contact._id) < 0))
-          })
-          .catch((error) => console.log(error));
+        dispatch(fetchContacts())
       })
       .catch((err) => console.log(err));
   };
@@ -91,11 +89,6 @@ export default function ContactListToolbar({ numSelected, filterName, onFilterNa
           </IconButton>
         </Tooltip>
       ) : (
-        // <Tooltip title="Filter list">
-        //   <IconButton>
-        //     <Iconify icon="ic:round-filter-list" />
-        //   </IconButton>
-        // </Tooltip>
         ''
       )}
     </StyledRoot>

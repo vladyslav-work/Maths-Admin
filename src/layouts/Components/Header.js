@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import moment from 'moment';
-import AccountPopover from '../../components/AccountPopover';
+import AccountPopover from './AccountPopover';
 const drawerWidth = 240;
 
 const AppBar = styled(MuiAppBar, {

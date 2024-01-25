@@ -8,10 +8,15 @@ import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../../api';
 import Cookies from 'universal-cookie';
 import showLoader from 'src/components/loader';
+import { useDispatch, useSelector } from 'react-redux';
+import { setUsers } from 'src/store/data/dataReducer';
 const cookies = new Cookies();
 function AddNewUser() {
   const classes = useStyles();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const {users} = useSelector(state => state.data) 
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -49,6 +54,8 @@ function AddNewUser() {
       )
       .then((res) => {
         toast.success(res.data?.message || 'User created successfully.');
+        console.log([...users, res.data]);
+        dispatch(setUsers([...users, res.data]))
         navigate('/user');
       })
       .catch((err) => {
