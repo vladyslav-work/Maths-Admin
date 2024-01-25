@@ -10,6 +10,8 @@ import { Outlet } from 'react-router-dom';
 import { useNavigate, useLocation } from 'react-router-dom'
 import Header from './Components/Header';
 import Menu from './Components/Menu';
+import Cookies from 'universal-cookie';
+import { useDispatch } from 'react-redux';
 const drawerWidth = 240;
 
 
@@ -18,6 +20,27 @@ const mdTheme = createTheme();
 
 function Layout() {
   const [openMenu, setOpenMenu] = React.useState(true);
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    const cookies = new Cookies()
+    const token = cookies.get('admin_token')
+    if(token){
+      try {
+        const decoded = jwtDecode(token)
+        if(decoded._id) {
+          dispatch(login(decoded))
+          dispatch(fetchUsers())
+          dispatch(fetchProfiles())
+          dispatch(fetchPayments())
+          dispatch(fetchContacts())
+        }
+        
+      } catch (error) {
+        console.log(error);
+      }
+    }
+  }, [dispatch])
   return (
     <ThemeProvider theme={mdTheme}>
       <Box sx={{ display: 'flex' }}>
