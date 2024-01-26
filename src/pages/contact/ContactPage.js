@@ -29,7 +29,7 @@ import Scrollbar from '../../components/scrollbar';
 import { ContactListHead, ContactListToolbar } from '../../sections/@dashboard/contact';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { fetchContacts } from 'src/store/data/dataAsyncThunks';
 // ----------------------------------------------------------------------
 
