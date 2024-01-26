@@ -1,79 +1,72 @@
 import * as React from 'react';
+import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
+import parse from 'autosuggest-highlight/parse';
 import { debounce } from '@mui/material/utils';
-import API_URL, { createAxiosInstance } from '../../api';
 import './PostcodeSelect.css'
-import axios from 'axios';
 
+// This key was created specifically for the demo in mui.com.
+// You need to create a new one for your application.
+const GOOGLE_MAPS_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY;
 
-export default function PostcodeSelect(props) {
-  const {value : propsValue, onChange, setLocation, setLatitude, setLongitude} = props
+function loadScript(src, position, id) {
+  if (!position) {
+    return;
+  }
+
+  const script = document.createElement('script'), div = document.createElement('div');
+  script.setAttribute('async', '');
+  script.setAttribute('id', id);
+  script.src = src;
+  position.appendChild(script);
+
+  div.setAttribute('id', 'map')
+  let bodyComponent = document.querySelector('body')
+  bodyComponent.appendChild(div)
+}
+
+const autocompleteService = { current: null };
+const placesService = { current: null };
+
+export default function PlaceSelect(props) {
+  const { onChange } = props;
   const [value, setValue] = React.useState(null);
   const [inputValue, setInputValue] = React.useState('');
   const [options, setOptions] = React.useState([]);
   const loaded = React.useRef(false);
 
-  React.useEffect(() => {
-    if(!loaded.current) return
-    onChange({target:{value: value? value.postcode : ''}})
-    setLocation({target:{value: value? value.location : null}})
-    setLatitude({target:{value: value? value.latitude : -1}})
-    setLongitude({target:{value: value? value.longitude : -1}})
-  }, [value])
+  let map;
 
+  if (typeof window !== 'undefined' && !loaded.current) {
+    window.initMap = () => {
+      const sydney = new window.google.maps.LatLng(-33.867, 151.195);
 
-  React.useEffect(() => {
-    if(loaded.current) return
-    if (propsValue === '') {
-      loaded.current = true
-      setValue(null)
-      return
+      map = new window.google.maps.Map(document.getElementById('map'), {
+        center: sydney,
+        zoom: 15
+      });
+
+      placesService.current = new window.google.maps.places.PlacesService(map);
     }
-    const initComponent = async () => {
-      try {
-        if (propsValue.trim() === '') {
-          loaded.current = true
-          setValue(null)
-          return
-        }
-        const response = await axios.post(`${API_URL}/api/teachers/postcode`, {postcode: propsValue})
-        if (!response.data.ok) {
-          return
-        }
-        loaded.current = true
-        setOptions([response.data.position, ...options])
-        setValue(response.data.position)
-      } catch (error) {
-        console.log(error)
-        loaded.current = true
-        setValue(null)
-        return
-      }
+
+    if (!document.querySelector('#google-maps')) {
+      loadScript(
+        `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_API_KEY}&libraries=places&loading=async&callback=initMap`,
+        document.querySelector('head'),
+        'google-maps',
+      );
     }
-    initComponent()
-  }, [options, propsValue])
+    loaded.current = true;
+  }
 
   const fetch = React.useMemo(
     () =>
-      debounce(async (request, callback) => {
-        try {
-          if (request.input.trim() === '') {
-            callback([])
-            return
-          }
-          const response = await axios.get(`${API_URL}/api/teachers/postcodes/${request.input}`)
-          if (!response.data.ok) {
-            callback([])
-            return
-          }
-          callback(response.data.positions);
-        } catch (error) {
-          console.log(error)
-          callback([])
-        }
+      debounce((request, callback) => {
+        autocompleteService.current.getPlacePredictions(request, callback);
       }, 400),
     [],
   );
@@ -81,9 +74,16 @@ export default function PostcodeSelect(props) {
   React.useEffect(() => {
     let active = true;
 
+    if (!autocompleteService.current && window.google) {
+      autocompleteService.current =
+        new window.google.maps.places.AutocompleteService();
+    }
+    if (!autocompleteService.current) {
+      return undefined;
+    }
+
     if (inputValue === '') {
-      // setOptions(value ? [value] : []);
-      setOptions([]);
+      setOptions(value ? [value] : []);
       return undefined;
     }
 
@@ -108,37 +108,103 @@ export default function PostcodeSelect(props) {
     };
   }, [value, inputValue, fetch]);
 
+  const getLocation = (newValue) => {
+    if (!placesService.current) {
+      if (!map) {
+        let sydney = new window.google.maps.LatLng(-33.867, 151.195);
+        map = new window.google.maps.Map(document.getElementById('map'), {
+          center: sydney,
+          zoom: 15
+        });
+      }
+      placesService.current = new window.google.maps.places.PlacesService(map);
+    }
+    if (!newValue?.place_id) {
+      return undefined
+    }
+
+    placesService.current.getDetails({
+      placeId: newValue.place_id,
+      fields: ['name', 'geometry', 'formatted_address']
+    }, (place, status) => {
+      if (status === window.google.maps.places.PlacesServiceStatus.OK) {
+        const location = place.geometry.location;
+        const addressList = newValue.description.split(',');
+        let address = ''
+        // if (addressList.length > 2) address = addressList.reverse().slice(0, 3).reverse().join(',')
+        // else 
+        address = addressList.join(',')
+        onChange({
+          target: {
+            value: {
+              placeId: newValue.place_id,
+              address: address,
+              latitude: location.lat(),
+              longitude: location.lng()
+            }
+          }
+        })
+        // Use the location for whatever you need
+      } else {
+        console.error('Place details request failed due to ', status);
+        return undefined
+      }
+    });
+  }
+
   return (
     <Autocomplete
       id="google-map-demo"
       className='postcode-select'
       getOptionLabel={(option) =>
-        typeof option === 'string' ? option : option.postcode
+        typeof option === 'string' ? option : option.description
       }
       filterOptions={(x) => x}
       options={options}
       autoComplete
+      fullWidth
       includeInputInList
       filterSelectedOptions
       value={value}
-      noOptionsText="No Postcode"
+      noOptionsText="No locations"
       onChange={(event, newValue) => {
         setOptions(newValue ? [newValue, ...options] : options);
         setValue(newValue);
+        getLocation(newValue);
       }}
       onInputChange={(event, newInputValue) => {
         setInputValue(newInputValue);
       }}
       renderInput={(params) => (
-        <TextField {...params} fullWidth placeholder='Input a postcode'/>
+        <TextField {...params} fullWidth placeholder='Select other location'/>
       )}
       renderOption={(props, option) => {
+        const matches =
+          option.structured_formatting.main_text_matched_substrings || [];
+
+        const parts = parse(
+          option.structured_formatting.main_text,
+          matches.map((match) => [match.offset, match.offset + match.length]),
+        );
+
         return (
           <li {...props}>
             <Grid container alignItems="center">
-              <Grid item sx={{ width: '100%', wordWrap: 'break-word' }}>
-                <Typography variant="body2" >
-                  {option.postcode} ( {option.location} )
+              <Grid item sx={{ display: 'flex', width: 44 }}>
+                <LocationOnIcon sx={{ color: 'text.secondary' }} />
+              </Grid>
+              <Grid item sx={{ width: 'calc(100% - 44px)', wordWrap: 'break-word' }}>
+                {parts.map((part, index) => (
+                  <Box
+                    key={index}
+                    component="span"
+                    sx={{ fontWeight: part.highlight ? 'bold' : 'regular' }}
+                  >
+                    {part.text}
+                  </Box>
+                ))}
+                <Typography variant="body2" color="text.secondary">
+                  {option.structured_formatting.secondary_text}
                 </Typography>
               </Grid>
             </Grid>

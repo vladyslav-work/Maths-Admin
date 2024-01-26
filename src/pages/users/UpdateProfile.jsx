@@ -25,12 +25,11 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { API_URL } from '../../api';
 import showLoader from 'src/components/loader';
 import { useDispatch, useSelector } from 'react-redux';
-import { setUsers } from 'src/store/data/dataReducer';
 import PriceSlider from 'src/components/PriceSlider';
-import PostcodeSelect from 'src/components/PostcodeSelect/PostcodeSelect';
 import DistanceSlider from 'src/components/DistanceSlider';
 import UploadAvatar from 'src/components/UploadAvatar/UploadAvatar';
 import { fetchProfiles } from 'src/store/data/dataAsyncThunks';
+import PlaceSelect from 'src/components/PostcodeSelect/PostcodeSelect';
 
 function UpdateProfile() {
   const classes = useStyles();
@@ -45,7 +44,6 @@ function UpdateProfile() {
   const [price, setPrice] = useState([0, 100])
   const [online, setOnline] = useState(false)
   const [faceToFace, setFaceToFace] = useState(false)
-  const [postcode, setPostcode] = useState('')
   const [distance, setDistance] = useState(3)
   const [title, setTitle] = useState('')
   const [avatar, setAvatar] = useState('')
@@ -74,7 +72,7 @@ function UpdateProfile() {
   const [exam, setExam] = useState(-1)
   const [latitude, setLatitude] = useState(-1)
   const [longitude, setLongitude] = useState(-1)
-  const [location, setLocation] = useState(null)
+  const [address, setAddress] = useState(null)
   const [status, setStatus] = useState(-2);// -1:draft, 0:submitted, 1:approved, 2:deleted
 
   useEffect(() => {
@@ -83,7 +81,6 @@ function UpdateProfile() {
       setPrice(profile.price)
       setOnline(profile.online)
       setFaceToFace(profile.faceToFace)
-      setPostcode(profile.postcode)
       setDistance(profile.distance)
       setTitle(profile.title)
       setAvatar(profile.avatar)
@@ -99,7 +96,7 @@ function UpdateProfile() {
       setExam(profile.exam)
       setLatitude(profile.latitude)
       setLongitude(profile.longitude)
-      setLocation(profile.location)
+      setAddress(profile.address)
       setStatus(profile.status)
     }
     console.log(profile);
@@ -109,7 +106,7 @@ function UpdateProfile() {
     showLoader(true);
 
     const newProfile = {
-      level, price, online, faceToFace, postcode, distance, title, avatar, about, gender, qualifications, phone, email, count, isAgency, links, publish, exam, latitude, longitude, location, user: userId, status
+      level, price, online, faceToFace, distance, title, avatar, about, gender, qualifications, phone, email, count, isAgency, links, publish, exam, latitude, longitude, location, user: userId, status, address
     }
     try {
       const response = await axios.put(`${API_URL}/api/teachers/`, newProfile)
@@ -125,7 +122,7 @@ function UpdateProfile() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (faceToFace && postcode === '') return toast.error('Please enter postcode.');
+    if (faceToFace && address === '') return toast.error('Please enter address.');
     UpdateProfileStatus();
   };
 
@@ -200,9 +197,23 @@ function UpdateProfile() {
         </FormControl>
         {faceToFace && <>
           <FormControl fullWidth>
-            {formLabel('Postcode')}
-            <PostcodeSelect label="Postcode" variant="outlined" className='name-box' value={postcode} onChange={e => setPostcode(e.target.value)} setLocation={setLocation} setLatitude={setLatitude} setLongitude={setLongitude}/>
+            {formLabel('Address')}
+            <TextField
+            value={address}
+            onChange={(e) => setAddress(e.target.value)}
+            type="text"
+            margin="none"
+            fullWidth
+            placeholder='Edit address'
+          />
           </FormControl>
+          <PlaceSelect onChange={(e) => {
+            console.log(e.target.value);
+            if(!e.target.value) return
+            setAddress(e.target.value.address)
+            setLatitude(e.target.value.latitude)
+            setLongitude(e.target.value.longitude)
+          }}/>
           <DistanceSlider distance={distance} setDistance={setDistance} />
         </>}
         <FormControl className={classes.formFields} fullWidth>
@@ -261,7 +272,7 @@ function UpdateProfile() {
             style={{ justifyContent: "space-between" }}
           >
             <div style={{ display: 'flex', width: '100%' }}>
-              <FormControlLabel control={<Checkbox checked={links.faceBook !== null} onChange={e => handleLink('faceBook', e.target.checked)} />} label="FaceBook" style={{ width: '150px' }} />
+              <FormControlLabel control={<Checkbox checked={links.faceBook !== null} onChange={e => handleLink('faceBook', e.target.checked)} />} label="FaceBook" style={{ width: '100px' }} />
               {links.faceBook !== null && <TextField
                 value={links.faceBook}
                 onChange={(e) => setLinks({ ...links, faceBook: e.target.value })}
@@ -271,7 +282,7 @@ function UpdateProfile() {
               />}
             </div>
             <div style={{ display: 'flex', width: '100%' }}>
-              <FormControlLabel control={<Checkbox checked={links.linkedin !== null} onChange={e => handleLink('linkedin', e.target.checked)} />} label="Linkedin" style={{ width: '150px' }} />
+              <FormControlLabel control={<Checkbox checked={links.linkedin !== null} onChange={e => handleLink('linkedin', e.target.checked)} />} label="Linkedin" style={{ width: '100px' }} />
               {links.linkedin !== null && <TextField
                 value={links.linkedin}
                 onChange={(e) => setLinks({ ...links, linkedin: e.target.value })}
@@ -281,7 +292,7 @@ function UpdateProfile() {
               />}
             </div>
             <div style={{ display: 'flex', width: '100%' }}>
-              <FormControlLabel control={<Checkbox checked={links.twitter !== null} onChange={e => handleLink('twitter', e.target.checked)} />} label="Twitter" style={{ width: '150px' }} />
+              <FormControlLabel control={<Checkbox checked={links.twitter !== null} onChange={e => handleLink('twitter', e.target.checked)} />} label="Twitter" style={{ width: '100px' }} />
               {links.twitter !== null && <TextField
                 value={links.twitter}
                 onChange={(e) => setLinks({ ...links, twitter: e.target.value })}
@@ -291,7 +302,7 @@ function UpdateProfile() {
               />}
             </div>
             <div style={{ display: 'flex', width: '100%' }}>
-              <FormControlLabel control={<Checkbox checked={links.instagram !== null} onChange={e => handleLink('instagram', e.target.checked)} />} label="Instagram" style={{ width: '150px' }} />
+              <FormControlLabel control={<Checkbox checked={links.instagram !== null} onChange={e => handleLink('instagram', e.target.checked)} />} label="Instagram" style={{ width: '100px' }} />
               {links.instagram !== null && <TextField
                 value={links.instagram}
                 onChange={(e) => setLinks({ ...links, instagram: e.target.value })}
@@ -301,7 +312,7 @@ function UpdateProfile() {
               />}
             </div>
             <div style={{ display: 'flex', width: '100%' }}>
-              <FormControlLabel control={<Checkbox checked={links.website !== null} onChange={e => handleLink('website', e.target.checked)} />} label="Website" style={{ width: '150px' }} />
+              <FormControlLabel control={<Checkbox checked={links.website !== null} onChange={e => handleLink('website', e.target.checked)} />} label="Website" style={{ width: '100px' }} />
               {links.website !== null && <TextField
                 value={links.website}
                 onChange={(e) => setLinks({ ...links, website: e.target.value })}

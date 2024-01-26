@@ -75,7 +75,7 @@ export default function Users() {
     } else {
       if (profiles[profileIndex].status < 0) {
         profile = 'Draft'
-        profileColor = 'secondary'
+        profileColor = 'default'
       }
       else if (profiles[profileIndex].status === 1) {
         profile = 'Active'
@@ -83,7 +83,7 @@ export default function Users() {
       }
       else if (profiles[profileIndex].status === 0) {
         profile = 'Submitted'
-        profileColor = 'green'
+        profileColor = 'secondary'
       }
       else if (profiles[profileIndex].status === 2) {
         profile = 'Disabled'
