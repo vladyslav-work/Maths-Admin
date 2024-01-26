@@ -34,6 +34,7 @@ import { DeleteModal } from './DeleteModal';
 import { toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
 import { setPayments } from 'src/store/data/dataReducer';
+import { fetchPayments } from 'src/store/data/dataAsyncThunks';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -143,12 +144,7 @@ export default function Payments() {
   };
 
   useEffect(() => {
-    axios.get(`${API_URL}/api/billings/all`).then(res => {
-      dispatch(setPayments(res.data))
-    }).catch(err => {
-      console.log(err);
-      toast.error(err.response?.data?.message || 'Payments fetch failed.')
-    })
+      dispatch(fetchPayments())
   }, [dispatch])
 
   return (

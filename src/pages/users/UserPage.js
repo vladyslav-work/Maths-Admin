@@ -32,7 +32,8 @@ import { UserListHead } from '../../sections/@dashboard/user';
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
 import { toast } from 'react-toastify';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchProfiles, fetchUsers } from 'src/store/data/dataAsyncThunks';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -162,6 +163,13 @@ export default function Users() {
     e.preventDefault();
     navigate('/user/new');
   };
+
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(fetchUsers())
+    dispatch(fetchProfiles())
+}, [dispatch])
 
 
   return (

@@ -30,6 +30,7 @@ import { ContactListHead, ContactListToolbar } from '../../sections/@dashboard/c
 import { API_URL } from '../../api';
 import { DeleteModal } from './DeleteModal';
 import { useSelector } from 'react-redux';
+import { fetchContacts } from 'src/store/data/dataAsyncThunks';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -114,6 +115,12 @@ export default function ContactPage() {
   function detailsPage(id) {
     navigate(`/contact/details/${id}`);
   }
+
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    dispatch(fetchContacts())
+}, [dispatch])
 
   return (
     <>
