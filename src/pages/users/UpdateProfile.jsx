@@ -69,10 +69,11 @@ function UpdateProfile() {
   const [count, setCount] = useState(0)
   const [isAgency, setIsAgency] = useState(-1)
   const [publish, setPublish] = useState(-1)
-  const [exam, setExam] = useState(-1)
+  const [exam, setExam] = useState({ 'AQA': false, 'OCR': false, 'Edexcel': false, 'WJEC': false, 'CCEA': false, 'Other': false })
   const [latitude, setLatitude] = useState(-1)
   const [longitude, setLongitude] = useState(-1)
   const [address, setAddress] = useState(null)
+  const [postcode, setPostcode] = useState(null)
   const [status, setStatus] = useState(-2);// -1:draft, 0:submitted, 1:approved, 2:deleted
 
   useEffect(() => {
@@ -97,6 +98,7 @@ function UpdateProfile() {
       setLatitude(profile.latitude)
       setLongitude(profile.longitude)
       setAddress(profile.address)
+      setPostcode(profile.postcode)
       setStatus(profile.status)
     }
     console.log(profile);
@@ -166,22 +168,15 @@ function UpdateProfile() {
           <FormControlLabel control={<Checkbox checked={level['A-Level']} onChange={(e) => setLevel({ ...level, 'A-Level': e.target.checked })} />} label="Maths( A-Level )" />
           <FormControlLabel control={<Checkbox checked={level['Degree/Adult']} onChange={(e) => setLevel({ ...level, 'Degree/Adult': e.target.checked })} />} label="Maths( Degree/Adult )" />
         </FormGroup>
-        <FormControl className={classes.formFields} fullWidth>
-          {formLabel('Exam Board')}
-          <Select
-            labelId="status-select"
-            value={exam}
-            onChange={(e) => setExam(parseInt(e.target.value))}
-          >
-            <MenuItem value={-1}>Not Selected</MenuItem>
-            <MenuItem value={0}>AQA</MenuItem>
-            <MenuItem value={1}>OCR</MenuItem>
-            <MenuItem value={2}>Edexcel</MenuItem>
-            <MenuItem value={3}>WJEC</MenuItem>
-            <MenuItem value={4}>CCEA</MenuItem>
-            <MenuItem value={5}>Other</MenuItem>
-          </Select>
-        </FormControl>
+        <FormGroup fullWidth>
+          <FormLabel style={{ color: 'black' }}><strong>Exam Board</strong></FormLabel>
+          <FormControlLabel control={<Checkbox checked={level['AQA']} onChange={(e) => setExam({ ...level, 'AQA': e.target.checked })} />} label="AQA" />
+          <FormControlLabel control={<Checkbox checked={level['OCR']} onChange={(e) => setExam({ ...level, 'OCR': e.target.checked })} />} label="OCR" />
+          <FormControlLabel control={<Checkbox checked={level['Edexcel']} onChange={(e) => setExam({ ...level, 'Edexcel': e.target.checked })} />} label="Edexcel" />
+          <FormControlLabel control={<Checkbox checked={level['WJEC']} onChange={(e) => setExam({ ...level, 'WJEC': e.target.checked })} />} label="WJEC" />
+          <FormControlLabel control={<Checkbox checked={level['CCEA']} onChange={(e) => setExam({ ...level, 'CCEA': e.target.checked })} />} label="CCEA" />
+          <FormControlLabel control={<Checkbox checked={level['Other']} onChange={(e) => setExam({ ...level, 'Other': e.target.checked })} />} label="Other" />
+        </FormGroup>
         <PriceSlider price={price} setPrice={setPrice} />
         <FormControl style={{ marginTop: '1rem' }} fullWidth>
           {formLabel('Private tutoring options')}
@@ -207,12 +202,24 @@ function UpdateProfile() {
             placeholder='Edit address'
           />
           </FormControl>
+          <FormControl fullWidth>
+            {formLabel('Postcode')}
+            <TextField
+            value={postcode}
+            onChange={(e) => setPostcode(e.target.value)}
+            type="text"
+            margin="none"
+            fullWidth
+            placeholder='Edit Postcode'
+          />
+          </FormControl>
           <PlaceSelect onChange={(e) => {
             console.log(e.target.value);
             if(!e.target.value) return
             setAddress(e.target.value.address)
             setLatitude(e.target.value.latitude)
             setLongitude(e.target.value.longitude)
+            setPostcode(e.target.value.postcode)
           }}/>
           <DistanceSlider distance={distance} setDistance={setDistance} />
         </>}
