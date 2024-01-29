@@ -24,7 +24,7 @@ import UpdateProfile from './pages/users/UpdateProfile';
 
 export default function Router() {
   const cookies = new Cookies();
-  const token = cookies.get('token');
+  const token = cookies.get('admin_token');
 
   const routes = useRoutes([
     {
