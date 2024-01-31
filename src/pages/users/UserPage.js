@@ -34,6 +34,7 @@ import { DeleteModal } from './DeleteModal';
 import { toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProfiles, fetchUsers } from 'src/store/data/dataAsyncThunks';
+import { setUsers } from 'src/store/data/dataReducer';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
@@ -57,57 +58,63 @@ export default function Users() {
   const [currentId, setCurrentId] = useState(null);
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
+  const [currentUser, setCurrentUser] = useState({});
 
-  const { users, profiles } = useSelector(state => state.data)
+  useEffect(() => {
+    setCurrentUser(users.find((user) => user._id === currentId) || {});
+  }, [currentId]);
 
-  const usersOnPage = useMemo(() => users.slice(page * rowsPerPage, (page + 1) * rowsPerPage)
-    , [page, rowsPerPage, users])
+  const { users, profiles } = useSelector((state) => state.data);
 
-  const displayData = usersOnPage.map(user => {
-    const { _id, firstName, lastName, email, status, billedAt } = user;
-    const name = `${firstName} ${lastName}`
-    const payment = billedAt ? new Date(billedAt).toLocaleDateString('en-GB') : 'Not Paid';
-    const profileIndex = profiles.findIndex(teacher => teacher.user === _id)
-    let profile = '', profileColor = '', hasProfile = true
-    if (profileIndex < 0) {
-      profile = 'No profile'
-      profileColor = 'warning'
-      hasProfile = false
-    } else {
-      if (profiles[profileIndex].status < 0) {
-        profile = 'Draft'
-        profileColor = 'default'
+  const usersOnPage = useMemo(
+    () => users.slice(page * rowsPerPage, (page + 1) * rowsPerPage),
+    [page, rowsPerPage, users]
+  );
+
+  const displayData = usersOnPage
+    .map((user) => {
+      const { _id, firstName, lastName, email, status, billedAt } = user;
+      const name = `${firstName} ${lastName}`;
+      const payment = billedAt ? new Date(billedAt).toLocaleDateString('en-GB') : 'Not Paid';
+      const profileIndex = profiles.findIndex((teacher) => teacher.user === _id);
+      let profile = '',
+        profileColor = '',
+        hasProfile = true;
+      if (profileIndex < 0) {
+        profile = 'No profile';
+        profileColor = 'warning';
+        hasProfile = false;
+      } else {
+        if (profiles[profileIndex].status < 0) {
+          profile = 'Draft';
+          profileColor = 'default';
+        } else if (profiles[profileIndex].status === 1) {
+          profile = 'Active';
+          profileColor = 'primary';
+        } else if (profiles[profileIndex].status === 0) {
+          profile = 'Submitted';
+          profileColor = 'secondary';
+        } else if (profiles[profileIndex].status === 2) {
+          profile = 'Disabled';
+          profileColor = 'error';
+        }
       }
-      else if (profiles[profileIndex].status === 1) {
-        profile = 'Active'
-        profileColor = 'primary'
-      }
-      else if (profiles[profileIndex].status === 0) {
-        profile = 'Submitted'
-        profileColor = 'secondary'
-      }
-      else if (profiles[profileIndex].status === 2) {
-        profile = 'Disabled'
-        profileColor = 'error'
-      }
-    }
-    return {
-      _id,
-      name,
-      payment,
-      profile,
-      email,
-      status,
-      profileColor,
-      hasProfile
-    }
-  }).sort((a, b) => {
-    const aValue = a[orderBy]
-    const bValue = b[orderBy]
-    return order === 'asc'
-      ? aValue > bValue ? -1 : 1
-      : aValue < bValue ? -1 : 1
-  })
+      return {
+        _id,
+        name,
+        payment,
+        profile,
+        email,
+        status,
+        profileColor,
+        hasProfile,
+      };
+    })
+    .sort((a, b) => {
+      const aValue = a[orderBy];
+      const bValue = b[orderBy];
+      return order === 'asc' ? (aValue > bValue ? -1 : 1) : aValue < bValue ? -1 : 1;
+    });
 
   const handleDeleteModal = (id) => {
     deleteId ? setDeleteId() : setDeleteId(id);
@@ -141,9 +148,7 @@ export default function Users() {
       setSelected((prevSelected) => [...prevSelected, userId]);
     } else {
       // Remove the userId from the selected array
-      setSelected((prevSelected) =>
-        prevSelected.filter((id) => id !== userId)
-      );
+      setSelected((prevSelected) => prevSelected.filter((id) => id !== userId));
     }
   };
 
@@ -164,13 +169,46 @@ export default function Users() {
     navigate('/user/new');
   };
 
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(fetchUsers())
-    dispatch(fetchProfiles())
-}, [dispatch])
+    dispatch(fetchUsers());
+    dispatch(fetchProfiles());
+  }, [dispatch]);
 
+  const handleActivate = async () => {
+    if (currentUser.status === 1) {
+      try {
+        await axios.post(`${API_URL}/api/auth/deactivate`, { userId : currentId })
+        setCurrentUser({...currentUser, status: 2})
+        const userIndex = users.findIndex(user => user._id === currentId)
+        if(userIndex < 0) return
+        let newUser = {...users[userIndex]}
+        newUser.status = 2
+        let newUsers = [...users]
+        newUsers.splice(userIndex, 1, newUser)
+        dispatch(setUsers(newUsers))
+      } catch (error) {
+        console.log(error);
+        toast.error(error.response?.data?.message || 'Deactivating user failed.')
+      }
+    } else {
+      try {
+        await axios.post(`${API_URL}/api/auth/activate`, { userId : currentId })
+        setCurrentUser({...currentUser, status: 1})
+        const userIndex = users.findIndex(user => user._id === currentId)
+        if(userIndex < 0) return
+        let newUser = {...users[userIndex]}
+        newUser.status = 1
+        let newUsers = [...users]
+        newUsers.splice(userIndex, 1, newUser)
+        dispatch(setUsers(newUsers))
+      } catch (error) {
+        console.log(error);
+        toast.error(error.response?.data?.message || 'Activating user failed.')
+      }
+    }
+  }
 
   return (
     <>
@@ -210,7 +248,7 @@ export default function Users() {
                   {Array.isArray(displayData) &&
                     displayData?.map((user, index) => {
                       const { _id, name, email, status, payment, profile, profileColor } = user;
-                      const selectedUser = selected.findIndex(selectedId => selectedId === _id) > -1
+                      const selectedUser = selected.findIndex((selectedId) => selectedId === _id) > -1;
 
                       return (
                         <TableRow hover key={index} tabIndex={-1} role="checkbox" selected={selectedUser}>
@@ -233,17 +271,14 @@ export default function Users() {
                           </TableCell>
                           <TableCell align="left">
                             <Label
-                              color={status === 1 ? 'primary' : status === 0 ? 'error' : 'secondary'}
+                              color={status === 1 ? 'primary' : status === 2 ? 'error' : 'secondary'}
                               sx={{ fontFamily: 'Open Sans' }}
                             >
-                              {status === 1 ? 'Active' : status === 0 ? 'Disabled' : 'Pending'}
+                              {status === 1 ? 'Active' : status === 2 ? 'Disabled' : 'Pending'}
                             </Label>
                           </TableCell>
                           <TableCell align="left" sx={{ fontFamily: 'Open Sans' }}>
-                            <Label
-                              color={profileColor}
-                              sx={{ fontFamily: 'Open Sans' }}
-                            >
+                            <Label color={profileColor} sx={{ fontFamily: 'Open Sans' }}>
                               {profile}
                             </Label>
                           </TableCell>
@@ -260,7 +295,9 @@ export default function Users() {
                     })}
                   {displayData.length === 0 && (
                     <TableRow style={{ height: 53 * emptyRows }}>
-                      <TableCell colSpan={7} style={{textAlign: "center"}}><em>No User</em></TableCell>
+                      <TableCell colSpan={7} style={{ textAlign: 'center' }}>
+                        <em>No User</em>
+                      </TableCell>
                     </TableRow>
                   )}
                 </TableBody>
@@ -295,9 +332,13 @@ export default function Users() {
             <Link to={`/user/profile/${currentId}`}>
               <MenuItem sx={{ fontFamily: 'Open Sans' }}>
                 <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
-                {displayData.find(user => user._id === currentId)?.hasProfile ? 'Edit' : 'Create'} Profile
+                {displayData.find((user) => user._id === currentId)?.hasProfile ? 'Edit' : 'Create'} Profile
               </MenuItem>
             </Link>
+            <MenuItem onClick={() => handleActivate(currentId)} sx={{fontFamily: 'Open Sans' }}>
+              <Iconify icon={'eva:checkmark-outline'} sx={{ mr: 2 }} />
+              {currentUser.status !== 1 ? 'Activate' : 'Deactivate'}
+            </MenuItem>
             <MenuItem
               onClick={() => handleDeleteModal(currentId)}
               sx={{ color: 'error.main', fontFamily: 'Open Sans' }}
@@ -317,11 +358,7 @@ export default function Users() {
             onRowsPerPageChange={handleChangeRowsPerPage}
           />
         </Card>
-        <DeleteModal
-          deleteModal={deleteModal}
-          handleDeleteModal={handleDeleteModal}
-          deleteId={deleteId}
-        />
+        <DeleteModal deleteModal={deleteModal} handleDeleteModal={handleDeleteModal} deleteId={deleteId} />
       </Container>
     </>
   );
