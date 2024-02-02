@@ -30,6 +30,7 @@ function UpdateUser() {
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState(-1);
+  const [isGuest, setIsGuest] = useState(false)
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -37,7 +38,7 @@ function UpdateUser() {
   const updateUserStatus = async () => {
     showLoader(true);
     try {
-      const response = await axios.patch(`${API_URL}/api/auth/${userId}`, { firstName, lastName, email, status })
+      const response = await axios.patch(`${API_URL}/api/auth/${userId}`, { firstName, lastName, email, status, isGuest })
       const userIndex = users.findIndex(user => user._id === response.data._id)
       if(userIndex > -1) {
         let newUsers = [...users];
@@ -62,6 +63,7 @@ function UpdateUser() {
       setLastName(res.data?.lastName);
       setEmail(res.data?.email);
       setStatus(res.data?.status);
+      setIsGuest(res.data?.isGuest)
     } catch (error) {
       console.log('error', error)
     }
@@ -133,6 +135,18 @@ function UpdateUser() {
             <MenuItem value={-1}>Pending</MenuItem>
             <MenuItem value={0}>Disabled</MenuItem>
             <MenuItem value={1}>Active</MenuItem>
+          </Select>
+        </FormControl>
+        <FormControl className={classes.formFields}>
+          <InputLabel id="type-select">Account Type</InputLabel>
+          <Select
+            labelId="type-select"
+            value={isGuest ? 'guest' : 'tutor'}
+            label="Account Type"
+            onChange={(e) => setIsGuest(e.target.value === 'guest')}
+          >
+            <MenuItem value="guest">Guest</MenuItem>
+            <MenuItem value="tutor">Tutor</MenuItem>
           </Select>
         </FormControl>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">

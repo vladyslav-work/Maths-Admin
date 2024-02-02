@@ -73,14 +73,19 @@ export default function Users() {
 
   const displayData = usersOnPage
     .map((user) => {
-      const { _id, firstName, lastName, email, status, billedAt } = user;
+      const { _id, firstName, lastName, email, status, billedAt, isGuest } = user;
       const name = `${firstName} ${lastName}`;
       const payment = billedAt ? new Date(billedAt).toLocaleDateString('en-GB') : 'Not Paid';
       const profileIndex = profiles.findIndex((teacher) => teacher.user === _id);
       let profile = '',
         profileColor = '',
         hasProfile = true;
-      if (profileIndex < 0) {
+      if(isGuest) {
+        profile = 'Guest'
+        profileColor = 'info'
+        hasProfile = false;
+      }
+      else if (profileIndex < 0) {
         profile = 'No profile';
         profileColor = 'warning';
         hasProfile = false;
@@ -89,7 +94,7 @@ export default function Users() {
           profile = 'Draft';
           profileColor = 'default';
         } else if (profiles[profileIndex].status === 1) {
-          profile = 'Active';
+          profile = 'Approved';
           profileColor = 'primary';
         } else if (profiles[profileIndex].status === 0) {
           profile = 'Submitted';
@@ -329,12 +334,12 @@ export default function Users() {
                 Edit User
               </MenuItem>
             </Link>
-            <Link to={`/user/profile/${currentId}`}>
+            {currentUser.isGuest || <Link to={`/user/profile/${currentId}`}>
               <MenuItem sx={{ fontFamily: 'Open Sans' }}>
                 <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
                 {displayData.find((user) => user._id === currentId)?.hasProfile ? 'Edit' : 'Create'} Profile
               </MenuItem>
-            </Link>
+            </Link>}
             <MenuItem onClick={() => handleActivate(currentId)} sx={{fontFamily: 'Open Sans' }}>
               <Iconify icon={'eva:checkmark-outline'} sx={{ mr: 2 }} />
               {currentUser.status !== 1 ? 'Activate' : 'Deactivate'}
