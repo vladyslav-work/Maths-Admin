@@ -34,14 +34,13 @@ import { DeleteModal } from './DeleteModal';
 import { toast } from 'react-toastify';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProfiles, fetchUsers } from 'src/store/data/dataAsyncThunks';
-import { setUsers } from 'src/store/data/dataReducer';
+import { setProfiles } from 'src/store/data/dataReducer';
 // ----------------------------------------------------------------------
 
 const TABLE_HEAD = [
   { id: 'name', label: 'Name', alignRight: false },
   { id: 'email', label: 'Email', alignRight: false },
   { id: 'status', label: 'Status', alignRight: false },
-  { id: 'profile', label: 'Profile', alignRight: false },
   { id: 'payment', label: 'Payment', alignRight: false },
   { id: 'actions', label: 'Actions', alignRight: true },
 ];
@@ -59,12 +58,14 @@ export default function Users() {
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
   const [currentUser, setCurrentUser] = useState({});
+  const [currentProfile, setCurrentProfile] = useState({});
+
+  const { users, profiles } = useSelector((state) => state.data);
 
   useEffect(() => {
     setCurrentUser(users.find((user) => user._id === currentId) || {});
+    setCurrentProfile(profiles.find((profile) => profile.user === currentId) || {});
   }, [currentId]);
-
-  const { users, profiles } = useSelector((state) => state.data);
 
   const usersOnPage = useMemo(
     () => users.slice(page * rowsPerPage, (page + 1) * rowsPerPage),
@@ -79,29 +80,35 @@ export default function Users() {
       const profileIndex = profiles.findIndex((teacher) => teacher.user === _id);
       let profile = '',
         profileColor = '',
-        hasProfile = true;
-      if(isGuest) {
-        profile = 'Guest'
-        profileColor = 'info'
         hasProfile = false;
-      }
-      else if (profileIndex < 0) {
-        profile = 'No profile';
-        profileColor = 'warning';
-        hasProfile = false;
+      if (status < 1) {
+        profile = 'Pending';
+        profileColor = 'primary';
+      } else if (status > 1) {
+        profile = 'Disabled';
+        profileColor = 'error';
+      } else if (isGuest) {
+        profile = 'Parent/Student';
+        profileColor = 'info';
       } else {
-        if (profiles[profileIndex].status < 0) {
-          profile = 'Draft';
-          profileColor = 'default';
-        } else if (profiles[profileIndex].status === 1) {
-          profile = 'Approved';
-          profileColor = 'primary';
-        } else if (profiles[profileIndex].status === 0) {
-          profile = 'Submitted';
-          profileColor = 'secondary';
-        } else if (profiles[profileIndex].status === 2) {
-          profile = 'Disabled';
-          profileColor = 'error';
+        if (profileIndex < 0) {
+          profile = 'No profile';
+          profileColor = 'warning';
+        } else {
+          hasProfile = true;
+          if (profiles[profileIndex].status < 0) {
+            profile = 'Draft';
+            profileColor = 'default';
+          } else if (profiles[profileIndex].status === 0) {
+            profile = 'Submitted';
+            profileColor = 'secondary';
+          } else if (profiles[profileIndex].status === 1) {
+            profile = 'Approved';
+            profileColor = 'success';
+          } else if (profiles[profileIndex].status === 2) {
+            profile = 'Not activated';
+            profileColor = 'error';
+          }
         }
       }
       return {
@@ -110,7 +117,6 @@ export default function Users() {
         payment,
         profile,
         email,
-        status,
         profileColor,
         hasProfile,
       };
@@ -182,38 +188,38 @@ export default function Users() {
   }, [dispatch]);
 
   const handleActivate = async () => {
-    if (currentUser.status === 1) {
+    if (currentProfile.status === 1) {
       try {
-        await axios.post(`${API_URL}/api/auth/deactivate`, { userId : currentId })
-        setCurrentUser({...currentUser, status: 2})
-        const userIndex = users.findIndex(user => user._id === currentId)
-        if(userIndex < 0) return
-        let newUser = {...users[userIndex]}
-        newUser.status = 2
-        let newUsers = [...users]
-        newUsers.splice(userIndex, 1, newUser)
-        dispatch(setUsers(newUsers))
+        await axios.post(`${API_URL}/api/teachers/deactivate`, { userId: currentId });
+        setCurrentProfile({ ...currentProfile, status: 2 });
+        const profileIndex = profiles.findIndex((profile) => profile.user === currentId);
+        if (profileIndex < 0) return;
+        let newProfile = { ...profiles[profileIndex] };
+        newProfile.status = 2;
+        let newProfiles = [...profiles];
+        newProfiles.splice(profileIndex, 1, newProfile);
+        dispatch(setProfiles(newProfiles));
       } catch (error) {
         console.log(error);
-        toast.error(error.response?.data?.message || 'Deactivating user failed.')
+        toast.error(error.response?.data?.message || 'Deactivating user failed.');
       }
     } else {
       try {
-        await axios.post(`${API_URL}/api/auth/activate`, { userId : currentId })
-        setCurrentUser({...currentUser, status: 1})
-        const userIndex = users.findIndex(user => user._id === currentId)
-        if(userIndex < 0) return
-        let newUser = {...users[userIndex]}
-        newUser.status = 1
-        let newUsers = [...users]
-        newUsers.splice(userIndex, 1, newUser)
-        dispatch(setUsers(newUsers))
+        await axios.post(`${API_URL}/api/teachers/activate`, { userId: currentId });
+        setCurrentProfile({ ...currentProfile, status: 1 });
+        const profileIndex = profiles.findIndex((profile) => profile.user === currentId);
+        if (profileIndex < 0) return;
+        let newProfile = { ...profiles[profileIndex] };
+        newProfile.status = 1;
+        let newProfiles = [...profiles];
+        newProfiles.splice(profileIndex, 1, newProfile);
+        dispatch(setProfiles(newProfiles));
       } catch (error) {
         console.log(error);
-        toast.error(error.response?.data?.message || 'Activating user failed.')
+        toast.error(error.response?.data?.message || 'Activating user failed.');
       }
     }
-  }
+  };
 
   return (
     <>
@@ -274,14 +280,6 @@ export default function Users() {
                           <TableCell align="left" sx={{ fontFamily: 'Open Sans' }}>
                             {email}
                           </TableCell>
-                          <TableCell align="left">
-                            <Label
-                              color={status === 1 ? 'primary' : status === 2 ? 'error' : 'secondary'}
-                              sx={{ fontFamily: 'Open Sans' }}
-                            >
-                              {status === 1 ? 'Active' : status === 2 ? 'Disabled' : 'Pending'}
-                            </Label>
-                          </TableCell>
                           <TableCell align="left" sx={{ fontFamily: 'Open Sans' }}>
                             <Label color={profileColor} sx={{ fontFamily: 'Open Sans' }}>
                               {profile}
@@ -334,16 +332,21 @@ export default function Users() {
                 Edit User
               </MenuItem>
             </Link>
-            {currentUser.isGuest || <Link to={`/user/profile/${currentId}`}>
-              <MenuItem sx={{ fontFamily: 'Open Sans' }}>
-                <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
-                {displayData.find((user) => user._id === currentId)?.hasProfile ? 'Edit' : 'Create'} Profile
-              </MenuItem>
-            </Link>}
-            <MenuItem onClick={() => handleActivate(currentId)} sx={{fontFamily: 'Open Sans' }}>
-              <Iconify icon={'eva:checkmark-outline'} sx={{ mr: 2 }} />
-              {currentUser.status !== 1 ? 'Activate' : 'Deactivate'}
-            </MenuItem>
+            {currentUser.isGuest || (
+              <>
+                <Link to={`/user/profile/${currentId}`}>
+                  <MenuItem sx={{ fontFamily: 'Open Sans' }}>
+                    <Iconify icon={'eva:edit-fill'} sx={{ mr: 2 }} />
+                    {displayData.find((user) => user._id === currentId)?.hasProfile ? 'Edit' : 'Create'} Profile
+                  </MenuItem>
+                </Link>
+                <MenuItem onClick={() => handleActivate(currentId)} sx={{ fontFamily: 'Open Sans' }}>
+                  <Iconify icon={'eva:checkmark-outline'} sx={{ mr: 2 }} />
+                  {currentProfile.status !== 1 ? 'Activate' : 'Deactivate'}
+                </MenuItem>
+              </>
+            )}
+
             <MenuItem
               onClick={() => handleDeleteModal(currentId)}
               sx={{ color: 'error.main', fontFamily: 'Open Sans' }}

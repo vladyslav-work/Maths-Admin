@@ -60,7 +60,7 @@ function AddNewUser() {
       })
       .catch((err) => {
         console.log(err);
-        setError(err?.response?.data?.message);
+        setError(err?.response?.data?.message || 'Internal server error, please try again.');
         setOpen(true);
       });
     showLoader(false);

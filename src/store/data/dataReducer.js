@@ -37,6 +37,6 @@ const mainSlice = createSlice({
     })
 });
 
-export const { setUsers, setContacts, setPayments } = mainSlice.actions;
+export const { setUsers, setContacts, setPayments, setProfiles } = mainSlice.actions;
 
 export default mainSlice.reducer;

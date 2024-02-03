@@ -66,6 +66,7 @@ function UpdateUser() {
       setIsGuest(res.data?.isGuest)
     } catch (error) {
       console.log('error', error)
+      toast.error(error.response?.data?.message || "Fetching info of user failed, please refresh the page")
     }
     showLoader(false);
   }
@@ -145,8 +146,8 @@ function UpdateUser() {
             label="Account Type"
             onChange={(e) => setIsGuest(e.target.value === 'guest')}
           >
-            <MenuItem value="guest">Guest</MenuItem>
-            <MenuItem value="tutor">Tutor</MenuItem>
+            <MenuItem value="guest">Parent/student</MenuItem>
+            <MenuItem value="tutor">Tutor or Agency</MenuItem>
           </Select>
         </FormControl>
         <ButtonGroup className={classes.buttons} aria-label="outlined primary button group">
