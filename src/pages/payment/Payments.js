@@ -61,9 +61,9 @@ export default function Payments() {
   const [deleteModal, setDeleteModal] = useState(false);
   const [deleteId, setDeleteId] = useState();
   const displayData = payments.slice(rowsPerPage * page, rowsPerPage * (page + 1)).map(payment => {
-      const { _id, user, status, createdAt } = payment;
-      const name = `${user?.firstName || ''} ${user?.lastName || ''}`
-      const email = user?.email || ''
+      const { _id, firstName, lastName, email : paymentEmail, status, createdAt } = payment;
+      const name = `${firstName || ''} ${lastName || ''}`
+      const email = paymentEmail || ''
       const date = new Date(createdAt).toLocaleDateString('en-GB')
       return {
         _id,
