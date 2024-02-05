@@ -21,7 +21,7 @@ export const DeleteModal = ({ deleteModal, handleDeleteModal, deleteId}) => {
         (res) => {
           toast.success(res.data?.message || 'Payment deleted successfully.');
           const paymentIndex = payments.findIndex(payment => payment._id === deleteId)
-          const userId = paymentIndex > -1 ? payments[paymentIndex].user._id : null
+          const userId = paymentIndex > -1 ? payments[paymentIndex].user?._id : null
           const newPayments = payments.filter(payment => payment._id !== deleteId)
           let billedAt = null
           if(userId) {
