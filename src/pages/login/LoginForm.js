@@ -92,7 +92,7 @@ export default function LoginForm() {
       </Stack>
 
       <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ my: 2 }}>
-        <Link variant="subtitle2" underline="hover">
+        <Link variant="subtitle2" underline="hover" href="https://www.mathsdirectory.co.uk/forgot_password">
           Forgot password?
         </Link>
         {loading ? <CircularProgress/> : ''}

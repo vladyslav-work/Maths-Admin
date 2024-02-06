@@ -1,5 +1,5 @@
 import { toast } from 'react-toastify';
-import { Alert, Box, Button, ButtonGroup, Container, Modal, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, ButtonGroup, Container, Modal, Stack, TextField, Typography, FormControl, Select, MenuItem, InputLabel } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
 import React, { useState } from 'react';
@@ -16,12 +16,13 @@ function AddNewUser() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const {users} = useSelector(state => state.data) 
+  const { users } = useSelector((state) => state.data);
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [isGuest, setIsGuest] = useState(false);
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
@@ -48,14 +49,11 @@ function AddNewUser() {
     showLoader(true);
 
     await axios
-      .post(
-        `${API_URL}/api/auth/`,
-        { firstName, lastName, email, password },
-      )
+      .post(`${API_URL}/api/auth/`, { firstName, lastName, email, password, isGuest })
       .then((res) => {
         toast.success(res.data?.message || 'User created successfully.');
         console.log([...users, res.data]);
-        dispatch(setUsers([...users, res.data]))
+        dispatch(setUsers([...users, res.data]));
         navigate('/user');
       })
       .catch((err) => {
@@ -128,6 +126,18 @@ function AddNewUser() {
           type="text"
           margin="normal"
         />
+        <FormControl className={classes.formFields}>
+          <InputLabel id="type-select">Account Type</InputLabel>
+          <Select
+            labelId="type-select"
+            value={isGuest ? 'guest' : 'tutor'}
+            label="Account Type"
+            onChange={(e) => setIsGuest(e.target.value === 'guest')}
+          >
+            <MenuItem value="guest">Parent/Student</MenuItem>
+            <MenuItem value="tutor">Tutor or Agency</MenuItem>
+          </Select>
+        </FormControl>
         {open ? (
           <Modal
             open={open}

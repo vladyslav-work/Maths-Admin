@@ -16,6 +16,8 @@ import {
   Checkbox,
   FormLabel,
   Slider,
+  TextareaAutosize,
+  FormHelperText,
 } from '@mui/material';
 import { createStyles, makeStyles } from '@mui/styles';
 import axios from 'axios';
@@ -362,18 +364,16 @@ function UpdateProfile() {
         </FormControl>
         <FormControl fullWidth>
           {formLabel('About')}
-          <TextField
+          <TextareaAutosize
             value={about}
             onChange={(e) => setAbout(e.target.value)}
             type="text"
             margin="none"
-            multiline
             fullWidth
             minRows={3}
-            maxRows={6}
-            helperText={1000 - about.length + ' characters left'}
-            error={1000 - about.length < 0}
+            style={{resize: 'vertical', borderColor: 1000 - about.length < 0 ? 'red' : 'lightgray', borderRadius: '5px', fontSize: "10pt"}}
           />
+          <FormHelperText error={1000 - about.length < 0}>{1000 - about.length + ' characters left'}</FormHelperText>
         </FormControl>
         <FormControl className={classes.formFields} fullWidth>
           {formLabel('Gender')}

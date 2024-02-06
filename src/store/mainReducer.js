@@ -24,6 +24,7 @@ const mainSlice = createSlice({
     getCurrentUser: (state) => {
       const cookies = new Cookies();
       const token = cookies.get('admin_token');
+      console.log('admin_token', cookies);
       if (token) {
         try {
           const decodedToken = jwtDecode(token);
