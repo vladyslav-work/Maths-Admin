@@ -17,6 +17,7 @@ const mainSlice = createSlice({
     },
     logout: () => {
       const cookies = new Cookies();
+      console.log('cookies', cookies);
       cookies.remove('admin_token')
       return initialState
     },

@@ -37,10 +37,9 @@ export default function AccountPopover() {
 
   const handleLogout = async () => {
     dispatch(logout())
-    navigate('/')
+    navigate('/login')
     try {
       await axios.post(`${API_URL}/api/auth/logout`)
-      
     } catch (error) {
       console.log(error);
     }

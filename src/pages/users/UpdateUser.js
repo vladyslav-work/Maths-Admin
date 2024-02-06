@@ -51,6 +51,7 @@ function UpdateUser() {
       navigate('/user');
     } catch (error) {
       console.log(error);
+      toast.error(err.response?.data?.message || 'Internal server error!')
     }
     showLoader(false);
   };
