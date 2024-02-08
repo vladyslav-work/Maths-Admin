@@ -80,7 +80,7 @@ export default function Users() {
       const profileIndex = profiles.findIndex((teacher) => teacher.user === _id);
       let profile = '',
         profileColor = '',
-        hasProfile = false;
+        hasProfile = profileIndex > -1;
       if (status < 0) {
         profile = 'Not verified';
         profileColor = 'primary';
